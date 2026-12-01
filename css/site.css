@@ -827,8 +827,16 @@ a:focus-visible {
 
 /* Install */
 
+.install-channel {
+  margin-top: 2.5rem;
+}
+
+.install-channel > h3 {
+  margin: 0 0 0.5rem;
+}
+
 .install-block {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
   border: 1px solid var(--border);
   border-radius: 1rem;
   overflow: hidden;
@@ -852,7 +860,7 @@ a:focus-visible {
   background: var(--accent-soft);
 }
 
-.install-step header h3 {
+.install-step header h4 {
   margin: 0;
   font-size: 0.8125rem;
   font-weight: 600;

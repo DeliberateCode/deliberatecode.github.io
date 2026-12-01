@@ -6,12 +6,12 @@
     <title>System2 — Deliberate Code</title>
     <meta
       name="description"
-      content="Multi-agent engineering workflows with spec-driven quality gates for Claude Code."
+      content="Multi-agent engineering workflows with spec-driven quality gates for Claude Code, Codex, and Pi."
     />
     <meta property="og:title" content="System2 — Deliberate Code" />
     <meta
       property="og:description"
-      content="Multi-agent engineering workflows with spec-driven quality gates for Claude Code."
+      content="Multi-agent engineering workflows with spec-driven quality gates for Claude Code, Codex, and Pi."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -51,7 +51,7 @@
 
     <main id="main">
       <section class="page-hero wrap">
-        <p class="hero-eyebrow">Claude Code plugin</p>
+        <p class="hero-eyebrow">Claude Code · Codex · Pi</p>
         <h1>System2</h1>
         <p class="hero-lede">
           A framework for deliberate, spec-driven, verification-first software
@@ -75,9 +75,9 @@
         <p class="section-label">Workflow</p>
         <h2 class="section-title">Eight stages, six approval gates</h2>
         <p class="section-intro">
-          Progress is deliberate: each planning artifact is reviewed before the
-          next stage unlocks. Implementation and verification run only after
-          tasks are approved.
+          Review each planning artifact before moving to the next stage.
+          System2 asks for approval of the task plan before implementation
+          begins, then verifies the work before asking for approval to ship.
         </p>
         <ol class="pipeline-track">
           <li class="pipeline-step">
@@ -136,24 +136,26 @@
             </p>
           </article>
           <article class="feature-card">
-            <h3>Safety hooks</h3>
+            <h3>Shared project specs</h3>
             <p>
-              Validation scripts guard dangerous commands, sensitive files, path
-              boundaries, and change budgets before work lands in your repo.
+              Claude Code, Codex, and Pi use the same <code>spec/</code> files.
+              To switch, start System2 in the same checkout and ask it to resume
+              from the specs, recorded approvals, and current diff.
             </p>
           </article>
           <article class="feature-card">
-            <h3>Per-agent allowlists</h3>
+            <h3>Harness-specific controls</h3>
             <p>
-              Regex-based file restrictions keep each agent in its lane—planners
-              don’t rewrite production code; executors don’t skip verification.
+              Claude Code adds plugin hooks and role-specific write restrictions.
+              In Codex and Pi, System2’s approval gates are instructions, not
+              programmatic checks. Each harness controls tool access and permissions.
             </p>
           </article>
           <article class="feature-card">
             <h3>Overlay-ready</h3>
             <p>
               Extend System2 with overlays that inject guidance into the agent
-              pipeline without forking the core plugin. Browse the
+              pipeline on any of the three harnesses. Browse the
               <a href="/overlays/">overlay library</a>, then save combinations as
               <a href="/overlays/#profiles">reusable profiles</a>.
             </p>
@@ -241,99 +243,128 @@ spec/
 
       <section class="section wrap" id="install">
         <p class="section-label">Install</p>
-        <h2 class="section-title">Add System2 to Claude Code</h2>
+        <h2 class="section-title">Choose your coding agent</h2>
         <p class="section-intro">
-          Install via the Claude Code plugin marketplace, restart to load agents
-          and hooks, then initialize orchestrator instructions in your project.
+          The workflow is the same across all three. Installation and startup
+          depend on which one you use.
         </p>
-
-        <div class="install-block">
-          <div class="install-step">
-            <header>
-              <h3>Quick start</h3>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy="install-oneliner"
-              >
-                Copy
-              </button>
-            </header>
-            <pre id="install-oneliner"><code>curl -fsSL https://deliberatecode.github.io/system2/install.sh | bash</code></pre>
-            <p class="install-step-note">
-              Or follow the manual steps below.
-            </p>
-          </div>
-          <div class="install-step">
-            <header>
-              <h3>Step 1 — Add marketplace</h3>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy="install-marketplace"
-              >
-                Copy
-              </button>
-            </header>
-            <pre id="install-marketplace"><code>/plugin marketplace add DeliberateCode/System2</code></pre>
-            <p class="install-step-note">
-              This only <strong>registers</strong> the System2 catalog—you’ll
-              see a confirmation that the marketplace was added. It does
-              <strong>not</strong> install the plugin yet; that’s Step&nbsp;2.
-            </p>
-          </div>
-          <div class="install-step">
-            <header>
-              <h3>Step 2 — Install plugin</h3>
-              <button type="button" class="copy-btn" data-copy="install-plugin">
-                Copy
-              </button>
-            </header>
-            <p class="install-step-note">
-              Now install the <code>system2</code> plugin from the catalog you
-              just added.
-            </p>
-            <pre id="install-plugin"><code>/plugin install system2@system2-marketplace</code></pre>
-          </div>
-          <div class="install-step">
-            <header>
-              <h3>Step 3 — Restart Claude Code</h3>
-            </header>
-            <p class="install-step-note">
-              Restart Claude Code so the new agents, hooks, and skills load.
-            </p>
-          </div>
-          <div class="install-step">
-            <header>
-              <h3>Step 4 — Initialize</h3>
-              <button type="button" class="copy-btn" data-copy="install-init">
-                Copy
-              </button>
-            </header>
-            <pre id="install-init"><code>/system2:init</code></pre>
-          </div>
-          <div class="install-step">
-            <header>
-              <h3>Step 5 — Restart Claude Code</h3>
-            </header>
-            <p class="install-step-note">
-              Restart again so the new <code>CLAUDE.md</code> orchestrator
-              instructions take effect.
-            </p>
-          </div>
-        </div>
-
         <p class="install-note">
-          Step 2 installs all 13 agents, hooks, allowlists, and the
-          <code>/system2:init</code>, <code>/system2:compose</code>, and
-          <code>/system2:doctor</code> skills. Run
-          <code>/system2:init</code> in your project root to write orchestrator
-          instructions to <code>CLAUDE.md</code>; use
-          <code>/system2:init --force</code> to replace an existing file.
-          Check plugin status with <code>/plugin list</code>. After plugin
-          updates, run <code>/system2:doctor</code> and recompose overlays with
-          <code>/system2:compose --from-lock</code> if needed.
+          Jump to <a href="#install-claude-code">Claude Code</a>,
+          <a href="#install-codex">Codex</a>, or <a href="#install-pi">Pi</a>.
         </p>
+
+        <section class="install-channel" id="install-claude-code">
+          <h3>Claude Code</h3>
+          <p class="section-intro">
+            Install the plugin from inside Claude Code. Have <code>python3</code>
+            available for hooks and overlay commands.
+          </p>
+          <div class="install-block">
+            <div class="install-step">
+              <header>
+                <h4>1. Add the marketplace</h4>
+                <button type="button" class="copy-btn" data-copy="install-marketplace">
+                  Copy
+                </button>
+              </header>
+              <pre id="install-marketplace"><code>/plugin marketplace add DeliberateCode/System2</code></pre>
+            </div>
+            <div class="install-step">
+              <header>
+                <h4>2. Install the plugin</h4>
+                <button type="button" class="copy-btn" data-copy="install-plugin">
+                  Copy
+                </button>
+              </header>
+              <pre id="install-plugin"><code>/plugin install system2@system2-marketplace</code></pre>
+            </div>
+            <div class="install-step">
+              <header>
+                <h4>3. Restart and initialize your project</h4>
+                <button type="button" class="copy-btn" data-copy="install-init">
+                  Copy
+                </button>
+              </header>
+              <pre id="install-init"><code>/system2:init</code></pre>
+              <p class="install-step-note">
+                Restart Claude Code, open your project, and run this command once
+                to write the workflow instructions to <code>CLAUDE.md</code>.
+                Restart again to load them, then describe your task.
+              </p>
+            </div>
+            <div class="install-step">
+              <header>
+                <h4>Alternative to steps 1 and 2: Claude Code terminal installer</h4>
+                <button type="button" class="copy-btn" data-copy="install-oneliner">
+                  Copy
+                </button>
+              </header>
+              <pre id="install-oneliner"><code>curl -fsSL https://deliberatecode.github.io/system2/install.sh | bash</code></pre>
+            </div>
+          </div>
+          <p class="install-note">
+            Check project status with <code>/system2:doctor</code>. See the
+            <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/claude-code.md">Claude Code installation guide</a>
+            for updates and setup in projects with an existing <code>CLAUDE.md</code>.
+          </p>
+        </section>
+
+        <section class="install-channel" id="install-codex">
+          <h3>Codex</h3>
+          <p class="section-intro">
+            Install the Codex plugin from your terminal. No separate System2
+            project setup is needed.
+          </p>
+          <div class="install-block">
+            <div class="install-step">
+              <header>
+                <h4>Install the plugin</h4>
+                <button type="button" class="copy-btn" data-copy="install-codex-commands">
+                  Copy
+                </button>
+              </header>
+              <pre id="install-codex-commands"><code>codex plugin marketplace add DeliberateCode/System2
+codex plugin add system2@system2-marketplace</code></pre>
+              <p class="install-step-note">
+                Restart Codex, open your project, and invoke
+                <code>$system2:system2</code> with your task.
+              </p>
+            </div>
+          </div>
+          <p class="install-note">
+            Check project status with <code>$system2:system2-doctor</code>. See the
+            <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/codex.md">Codex installation guide</a>
+            for updates and migration from the hook-based preview.
+          </p>
+        </section>
+
+        <section class="install-channel" id="install-pi">
+          <h3>Pi</h3>
+          <p class="section-intro">
+            Use Pi 1.6.0 or newer. Install the package from your terminal; Pi
+            sets up the System2 specialist automatically when the package loads.
+          </p>
+          <div class="install-block">
+            <div class="install-step">
+              <header>
+                <h4>Install the package</h4>
+                <button type="button" class="copy-btn" data-copy="install-pi-command">
+                  Copy
+                </button>
+              </header>
+              <pre id="install-pi-command"><code>pi install git:github.com/DeliberateCode/System2</code></pre>
+              <p class="install-step-note">
+                Restart Pi or run <code>/reload</code>, then start work in your
+                project with <code>/system2 &lt;your task&gt;</code>.
+              </p>
+            </div>
+          </div>
+          <p class="install-note">
+            Check project status with <code>/system2-doctor</code>. See the
+            <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/pi.md">Pi installation guide</a>
+            for updates and migration from the Pi preview.
+          </p>
+        </section>
       </section>
     </main>
 

@@ -57,11 +57,9 @@
         <p class="hero-eyebrow">System2 extensions</p>
         <h1>Overlays</h1>
         <p class="hero-lede section-intro--full">
-          Overlays extend <a href="/system2/">System2</a> without forking the
-          core plugin. Each overlay contributes guidance at declared points in
-          the orchestrator and agent pipeline; apply with
-          <code>/system2:compose</code> after previewing with
-          <code>--dry-run</code>.
+          Overlays add domain guidance to the <a href="/system2/">System2</a>
+          workflow on Claude Code, Codex, and Pi. Browse the library, then
+          <a href="#compose">preview an overlay</a> before applying it.
         </p>
       </section>
 
@@ -165,6 +163,35 @@
         </div>
       </section>
 
+      <section class="section wrap" id="compose">
+        <p class="section-label">Compose</p>
+        <h2 class="section-title">Preview and apply an overlay</h2>
+        <p class="section-intro">
+          In your project, preview the overlay with the command for your coding
+          agent. To apply it, run the same command without <code>--dry-run</code>,
+          review the proposed changes, and approve them.
+        </p>
+
+        <div class="spec-panel" aria-label="Overlay preview commands by coding agent">
+          <pre><span class="comment"># Claude Code</span>
+/system2:compose --dry-run /path/to/overlay
+
+<span class="comment"># Codex</span>
+$system2:system2-compose --dry-run /path/to/overlay
+
+<span class="comment"># Pi</span>
+/system2-compose --dry-run /path/to/overlay</pre>
+        </div>
+
+        <p class="install-note">
+          On Codex and Pi, the compiler is bundled and needs Python 3.11 or
+          newer. These integrations apply workflow guidance but don’t configure
+          tools, hooks, MCP servers, or permissions declared by an overlay.
+          Check the preview for anything your overlay needs that System2
+          won’t apply.
+        </p>
+      </section>
+
       <section class="section wrap" id="profiles">
         <p class="section-label">Reusable composition</p>
         <h2 class="section-title">Overlay profiles</h2>
@@ -172,14 +199,29 @@
           A profile is a named, reusable set of overlays. Settle on a useful
           combination once, then activate it by name in any project instead of
           retyping overlay paths. Profiles live at
-          <code>~/.system2/profiles.json</code>—user-level, shared across every
-          project on your machine, and independent of each project’s
-          <code>.system2/overlays.json</code>.
+          <code>~/.system2/profiles.json</code> and are shared across projects
+          and all three integrations on your machine. They’re independent of
+          each project’s <code>.system2/overlays.json</code>.
         </p>
 
-        <div class="spec-panel" aria-label="Overlay profile commands">
-          <pre><span class="comment"># Activate a profile in the current project (dry-run preview first)</span>
+        <div class="spec-panel" aria-label="Activate a profile by coding agent">
+          <pre><span class="comment"># Claude Code</span>
 /system2:compose --profile backend-stack
+
+<span class="comment"># Codex</span>
+$system2:system2-compose --profile backend-stack
+
+<span class="comment"># Pi</span>
+/system2-compose --profile backend-stack</pre>
+        </div>
+
+        <p class="install-note">
+          Activation previews the changes before applying them. If a profile
+          references an overlay that is missing or invalid, nothing is written.
+        </p>
+
+        <div class="spec-panel" aria-label="Manage profiles in Claude Code">
+          <pre><span class="comment"># Claude Code: save, edit, and inspect profiles</span>
 
 <span class="comment"># Save the project's current overlay set as a profile</span>
 /system2:compose --save-profile backend-stack
@@ -196,11 +238,11 @@
         </div>
 
         <p class="install-note">
-          The <code>/system2:compose</code> namespace creates, activates, and
-          changes profiles; <code>/system2:profile</code> is strictly read-only.
-          Activation is all-or-nothing—if a profile references an overlay path
-          that is missing or no longer valid, it fails cleanly, names the
-          offending path, and writes nothing.
+          On all three integrations, compose commands manage profiles and
+          profile commands are read-only. See the full guides for
+          <a href="https://github.com/DeliberateCode/System2/blob/main/docs/overlays/claude-code.md">Claude Code</a>
+          and
+          <a href="https://github.com/DeliberateCode/System2/blob/main/docs/overlays/codex-pi.md">Codex and Pi</a>.
         </p>
       </section>
     </main>
