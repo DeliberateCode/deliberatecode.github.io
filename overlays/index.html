@@ -3,31 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Overlays — Deliberate Code</title>
+    <title>System2 Overlays — Deliberate Code</title>
     <meta
       name="description"
-      content="System2 overlay library: extensions that inject domain guidance into the multi-agent pipeline."
+      content="Use the System2 Overlay Template to add project-specific rules, preview them before applying, and see System2 Design Exploration as a worked example."
     />
-    <meta property="og:title" content="Overlays — Deliberate Code" />
+    <meta property="og:title" content="System2 Overlays — Deliberate Code" />
     <meta
       property="og:description"
-      content="System2 overlay library: extensions that inject domain guidance into the multi-agent pipeline."
+      content="Add project-specific gate questions, role checklists, spec sections, or advisers to System2 without forking it."
     />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://deliberatecode.github.io/overlays/"
-    />
-    <meta
-      property="og:image"
-      content="https://deliberatecode.github.io/assets/apple-touch-icon.png"
-    />
+    <meta property="og:url" content="https://deliberatecode.github.io/overlays/" />
+    <meta property="og:image" content="https://deliberatecode.github.io/assets/apple-touch-icon.png" />
     <link rel="icon" href="../assets/favicon-96.png" type="image/png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/site.css" />
@@ -39,13 +33,7 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/">
-          <img
-            class="brand-mark"
-            src="../assets/favicon-96.png"
-            width="36"
-            height="36"
-            alt=""
-          />
+          <img class="brand-mark" src="../assets/favicon-96.png" width="36" height="36" alt="" />
           <span class="brand-text">Deliberate Code</span>
         </a>
         <nav class="site-nav" data-site-nav aria-label="Site"></nav>
@@ -53,197 +41,265 @@
     </header>
 
     <main id="main">
-      <section class="page-hero wrap">
-        <p class="hero-eyebrow">System2 extensions</p>
-        <h1>Overlays</h1>
-        <p class="hero-lede section-intro--full">
-          Overlays add domain guidance to the <a href="/system2/">System2</a>
-          workflow on Claude Code, Codex, and Pi. Browse the library, then
-          <a href="#compose">preview an overlay</a> before applying it.
-        </p>
+      <section class="page-hero page-hero--split wrap">
+        <div>
+          <p class="hero-eyebrow">Project-specific rules for System2</p>
+          <h1>Overlays</h1>
+          <p class="hero-lede">
+            Use an overlay when a project needs rules that base
+            <a href="/system2/">System2</a> does not include—for example, a design
+            consultation before Gate 3. Check the local source, preview exactly what it
+            adds, then apply it to Claude Code, Codex, or Pi.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#try">Preview an overlay</a>
+            <a class="btn btn-secondary" href="#design-exploration">See Design Exploration</a>
+          </div>
+        </div>
+        <aside class="definition-panel">
+          <p class="kicker">What an overlay is</p>
+          <blockquote>
+            A local directory containing <code>system2.overlay.json</code> and the
+            Markdown or agent files that manifest references.
+          </blockquote>
+          <p>System2 validates and composes it for Claude Code, Codex, or Pi.</p>
+        </aside>
       </section>
 
-      <section class="section wrap overlay-grid-section">
-        <div class="overlay-grid">
-          <article class="overlay-card overlay-card--dataarch">
-            <a
-              class="overlay-card-link external"
-              href="https://github.com/DeliberateCode/System2-DataArch"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="overlay-card-accent" aria-hidden="true"></span>
-              <span class="overlay-card-badge">overlay · ready for testing</span>
-              <h2 class="overlay-card-title">System2-DataArch</h2>
-              <p class="overlay-card-desc">
-                Data pipeline engineering with Apache Airflow—ELT/ETL jobs as
-                DAGs, plus versioned labeled-data delivery for ML
-                experimentation, validation, and evaluation.
-              </p>
-              <div class="tag-row overlay-card-tags">
-                <span class="tag">Data engineering</span>
-                <span class="tag">Airflow</span>
-                <span class="tag">ML data</span>
-              </div>
-              <span class="overlay-card-cta">View on GitHub</span>
-            </a>
-          </article>
+      <section class="section pipeline-section wrap" id="fit">
+        <div class="section-heading-grid">
+          <div>
+            <p class="section-label">What an overlay can change</p>
+            <h2 class="section-title">Add rules at specific points in System2.</h2>
+          </div>
+          <p class="section-intro section-intro--full">
+            An overlay can add instructions or an adviser where System2 provides an extension
+            point. It does not replace the workflow, its specialist roles, or your approval gates.
+          </p>
+        </div>
 
-          <article class="overlay-card overlay-card--domainarch">
-            <a
-              class="overlay-card-link external"
-              href="https://github.com/DeliberateCode/System2-DomainArch"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="overlay-card-accent" aria-hidden="true"></span>
-              <span class="overlay-card-badge">overlay</span>
-              <h2 class="overlay-card-title">System2-DomainArch</h2>
-              <p class="overlay-card-desc">
-                Domain-driven architecture across the pipeline—DDD boundaries,
-                Pike’s simplicity rules, and Reactive properties—from context
-                through code review.
-              </p>
-              <div class="tag-row overlay-card-tags">
-                <span class="tag">Architecture</span>
-                <span class="tag">DDD</span>
-                <span class="tag">Distributed systems</span>
-              </div>
-              <span class="overlay-card-cta">View on GitHub</span>
-            </a>
-          </article>
+        <div class="overlay-anatomy">
+          <article><span>01</span><h3>Ask a question at a gate</h3><p>Add a project-specific check before delegation or after a specialist finishes at Gates 1–5.</p></article>
+          <article><span>02</span><h3>Add a role checklist</h3><p>Give an existing specialist extra constraints or review points at a supported anchor.</p></article>
+          <article><span>03</span><h3>Require a spec section</h3><p>Name a section and its purpose in context, requirements, design, tasks, or security files.</p></article>
+          <article><span>04</span><h3>Offer an extra adviser</h3><p>Add a limited helper role or outside source without replacing the specialist who owns the work.</p></article>
+        </div>
 
-          <article class="overlay-card overlay-card--formalconstruct">
-            <a
-              class="overlay-card-link external"
-              href="https://github.com/DeliberateCode/System2-FormalConstruct"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="overlay-card-accent" aria-hidden="true"></span>
-              <span class="overlay-card-badge">overlay</span>
-              <h2 class="overlay-card-title">System2-FormalConstruct</h2>
-              <p class="overlay-card-desc">
-                Translates mathematical narratives into verified Lean&nbsp;4
-                proofs. Ships standalone or as an overlay; backed by the AXLE
-                MCP server for Lean compilation and verification.
-              </p>
-              <div class="tag-row overlay-card-tags">
-                <span class="tag">Lean 4</span>
-                <span class="tag">Formal proofs</span>
-                <span class="tag">MCP</span>
-              </div>
-              <span class="overlay-card-cta">View on GitHub</span>
-            </a>
-          </article>
-
-          <article class="overlay-card overlay-card--viewer">
-            <a
-              class="overlay-card-link external"
-              href="https://github.com/DeliberateCode/System2-Viewer"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="overlay-card-accent" aria-hidden="true"></span>
-              <span class="overlay-card-badge">overlay</span>
-              <h2 class="overlay-card-title">System2-Viewer</h2>
-              <p class="overlay-card-desc">
-                Evidence-backed codebase model—structure, symbols, blast radius,
-                and uncertainties—via MCP and CLI. Advisory, read-only;
-                hooks Gate&nbsp;1 and Gate&nbsp;3.
-              </p>
-              <div class="tag-row overlay-card-tags">
-                <span class="tag">MCP</span>
-                <span class="tag">Code intelligence</span>
-                <span class="tag">Advisory</span>
-              </div>
-              <span class="overlay-card-cta">View on GitHub</span>
-            </a>
-          </article>
+        <div class="notice">
+          <strong>An overlay does not grant tools or permissions.</strong>
+          <span>
+            Tool, hook, MCP, and permission declarations may be deferred; they do not install
+            or enable those capabilities. Claude Code, Codex, and Pi still control tools,
+            trust, permissions, isolation, and command execution.
+          </span>
         </div>
       </section>
 
-      <section class="section wrap" id="compose">
-        <p class="section-label">Compose</p>
-        <h2 class="section-title">Preview and apply an overlay</h2>
-        <p class="section-intro">
-          In your project, preview the overlay with the command for your coding
-          agent. To apply it, run the same command without <code>--dry-run</code>,
-          review the proposed changes, and approve them.
-        </p>
+      <section class="section section-band" id="composition">
+        <div class="wrap">
+          <div class="section-heading-grid">
+            <div>
+              <p class="section-label">Try an overlay safely</p>
+              <h2 class="section-title">Preview every change before you apply it.</h2>
+            </div>
+            <p class="section-intro section-intro--full">
+              The compiler checks the manifest, puts contributions in order, reports conflicts,
+              warnings, and anything it cannot apply, then records the version you reviewed
+              for the selected harness.
+            </p>
+          </div>
 
-        <div class="spec-panel" aria-label="Overlay preview commands by coding agent">
-          <pre><span class="comment"># Claude Code</span>
-/system2:compose --dry-run /path/to/overlay
+          <ol class="process-line">
+            <li><span>1</span><div><strong>Keep the source on local disk</strong><p>Use the directory containing <code>system2.overlay.json</code>; in these examples, that is <code>plugin/</code>.</p></div></li>
+            <li><span>2</span><div><strong>Preview it</strong><p>Check the overlay name and version, contributions, conflicts, warnings, deferred items, and planned files.</p></div></li>
+            <li><span>3</span><div><strong>Apply it</strong><p>Repeat the command without <code>--dry-run</code>. You still see a final preview before any project files change.</p></div></li>
+            <li><span>4</span><div><strong>Start a new System2 run</strong><p>Run doctor, open a fresh conversation, and invoke System2 for the real task.</p></div></li>
+          </ol>
+        </div>
+      </section>
 
-<span class="comment"># Codex</span>
-$system2:system2-compose --dry-run /path/to/overlay
-
-<span class="comment"># Pi</span>
-/system2-compose --dry-run /path/to/overlay</pre>
+      <section class="section wrap" id="template">
+        <div class="example-header">
+          <div>
+            <span class="project-card__type">Start your own overlay</span>
+            <h2>System2 Overlay Template</h2>
+            <p>
+              The starter is small on purpose. It carries one rule through planning,
+              implementation, and review: writing a rollback plan does not prove that
+              recovery works.
+            </p>
+          </div>
+          <a class="btn btn-secondary external" href="https://github.com/DeliberateCode/System2-OverlayTemplate" target="_blank" rel="noopener noreferrer">Open the template</a>
         </div>
 
+        <div class="worked-flow" aria-label="Rollback evidence overlay flow">
+          <article><span>Gate 4</span><h3>Say how you will test recovery</h3><p>For persisted-data work, name the recovery check and the result you expect to see.</p></article>
+          <span class="worked-flow__arrow" aria-hidden="true">→</span>
+          <article><span>Executor</span><h3>Run it and record the result</h3><p>Report what happened and where to find the output—or say why the check did not run.</p></article>
+          <span class="worked-flow__arrow" aria-hidden="true">→</span>
+          <article><span>Reviewer</span><h3>Compare the plan with the result</h3><p>Call out missing evidence, a failed recovery path, or a path that was never tested.</p></article>
+        </div>
+
+        <div class="two-column-notes">
+          <article>
+            <h3>What this example includes</h3>
+            <ul class="check-list">
+              <li>An orchestrator principle</li>
+              <li>A Gate 4 post-completion consultation</li>
+              <li>A required section in <code>spec/tasks.md</code></li>
+              <li>Executor and reviewer prompt contributions</li>
+              <li>An optional read-only <code>rollback-scout</code></li>
+            </ul>
+          </article>
+          <article>
+            <h3>Where to find every manifest option</h3>
+            <p>
+              The separate <code>examples/schema-reference/</code> overlay shows every
+              contribution type and supported role anchor. Use it as a lookup, not as a reason
+              to fill every extension point.
+            </p>
+            <a href="https://github.com/DeliberateCode/System2-OverlayTemplate/tree/main/examples/schema-reference">Browse the schema reference <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-band" id="design-exploration">
+        <div class="wrap">
+          <div class="example-header">
+            <div>
+              <span class="project-card__type">Worked example</span>
+              <h2>System2 Design Exploration</h2>
+              <p>
+                Suppose you're designing an import queue that can resume after interruption.
+                One approach may checkpoint each batch in the same transaction; another may
+                use stable row IDs so a batch can be replayed safely. Design Exploration asks
+                for independent proposals before the design architect writes <code>spec/design.md</code>.
+              </p>
+            </div>
+            <a class="btn btn-primary external" href="https://github.com/DeliberateCode/System2-Design-Exploration" target="_blank" rel="noopener noreferrer">Open Design Exploration</a>
+          </div>
+
+          <div class="design-example-grid">
+            <article class="design-example-card">
+              <span class="card-index">The design question</span>
+              <h3>Where should recovery state live?</h3>
+              <p>
+                A transactional checkpoint gives a clear resume point and keeps progress aligned
+                with committed rows, but ties recovery to that database transaction. Stable IDs
+                can make replay safe across boundaries, but every write needs a sound duplicate policy.
+              </p>
+            </article>
+            <article class="design-example-card">
+              <span class="card-index">What runs</span>
+              <h3>Explore alternatives without debate</h3>
+              <p>
+                The lead starts two read-only <code>design-explorer</code> runs by default and
+                never more than three. For this task, checkpointing and safe replay could seed
+                distinct hypotheses; the overlay doesn't prescribe or guarantee either proposal.
+              </p>
+            </article>
+            <article class="design-example-card">
+              <span class="card-index">What happens next</span>
+              <h3>Choose against the approved requirements</h3>
+              <p>
+                The design architect compares the proposals for correctness, throughput,
+                operations, and migration, then writes one design and records the alternatives.
+                You still approve Gate 3.
+              </p>
+            </article>
+          </div>
+
+          <div class="notice notice--accent">
+            <strong>Skip it for routine work.</strong>
+            <span>
+              Narrow fixes, maintenance, incomplete requirements, a design that is already
+              fixed, low-risk choices that are easy to reverse, and mostly sequential work do
+              not need extra proposals.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="try">
+        <div class="section-heading-grid">
+          <div>
+            <p class="section-label">Commands</p>
+            <h2 class="section-title">Preview an overlay from its <code>plugin/</code> directory.</h2>
+          </div>
+          <p class="section-intro section-intro--full">
+            Install base System2 first. In a separate target project you trust, run the
+            command for your coding agent. Replace the example with the absolute path to the
+            overlay's <code>plugin/</code> directory.
+          </p>
+        </div>
+
+        <div class="command-grid">
+          <article class="command-card">
+            <div><span>Claude Code</span><button type="button" class="copy-btn" data-copy="overlay-claude">Copy</button></div>
+            <pre id="overlay-claude"><code>/system2:compose --dry-run /absolute/path/to/overlay/plugin</code></pre>
+          </article>
+          <article class="command-card">
+            <div><span>Codex</span><button type="button" class="copy-btn" data-copy="overlay-codex">Copy</button></div>
+            <pre id="overlay-codex"><code>$system2:system2-compose --dry-run /absolute/path/to/overlay/plugin</code></pre>
+          </article>
+          <article class="command-card">
+            <div><span>Pi</span><button type="button" class="copy-btn" data-copy="overlay-pi">Copy</button></div>
+            <pre id="overlay-pi"><code>/system2-compose --dry-run /absolute/path/to/overlay/plugin</code></pre>
+          </article>
+        </div>
         <p class="install-note">
-          On Codex and Pi, the compiler is bundled and needs Python 3.11 or
-          newer. These integrations apply workflow guidance but don’t configure
-          tools, hooks, MCP servers, or permissions declared by an overlay.
-          Check the preview for anything your overlay needs that System2
-          won’t apply.
+          To apply, repeat the same command without <code>--dry-run</code>, review the write
+          preview, and approve. Codex and Pi overlay commands require Python 3.11 or newer.
+          See the current
+          <a href="https://github.com/DeliberateCode/System2/blob/main/docs/overlays.md">System2 overlay documentation</a>.
         </p>
       </section>
 
-      <section class="section wrap" id="profiles">
-        <p class="section-label">Reusable composition</p>
-        <h2 class="section-title">Overlay profiles</h2>
-        <p class="section-intro">
-          A profile is a named, reusable set of overlays. Settle on a useful
-          combination once, then activate it by name in any project instead of
-          retyping overlay paths. Profiles live at
-          <code>~/.system2/profiles.json</code> and are shared across projects
-          and all three integrations on your machine. They’re independent of
-          each project’s <code>.system2/overlays.json</code>.
-        </p>
+      <section class="section section-band" id="profiles">
+        <div class="wrap">
+          <div class="section-heading-grid">
+            <div>
+              <p class="section-label">Reuse a setup</p>
+              <h2 class="section-title">Save a set of overlay paths as a profile.</h2>
+            </div>
+            <p class="section-intro section-intro--full">
+              Profiles live in <code>~/.system2/profiles.json</code>. Supported harnesses that
+              use the same home directory can share them. Saving a profile does not apply it,
+              and choosing a default does not write anything into the project.
+            </p>
+          </div>
 
-        <div class="spec-panel" aria-label="Activate a profile by coding agent">
-          <pre><span class="comment"># Claude Code</span>
-/system2:compose --profile backend-stack
+          <div class="profile-layout">
+            <div class="spec-panel" aria-label="Claude Code example for a shared design profile">
+              <pre><span class="comment"># Save a local overlay path as a named profile</span>
+/system2:compose create design /absolute/path/to/System2-Design-Exploration/plugin
 
-<span class="comment"># Codex</span>
-$system2:system2-compose --profile backend-stack
+<span class="comment"># Review it and make it the default for new System2 runs</span>
+/system2:compose --set-default design
 
-<span class="comment"># Pi</span>
-/system2-compose --profile backend-stack</pre>
+<span class="comment"># Check which source System2 will use</span>
+/system2:profile --default
+/system2:doctor --default
+
+<span class="comment"># Start a new System2 run with this profile</span>
+/system2:run Design an import queue that can resume interrupted uploads</pre>
+            </div>
+            <div class="profile-notes">
+              <h3>Which source System2 uses</h3>
+              <ol>
+                <li>If the project already has a valid composition for that harness, System2 uses it.</li>
+                <li>If the project or harness opts out, System2 uses base System2.</li>
+                <li>A leading <code>--no-default</code> skips inheritance for one new run.</li>
+                <li>Otherwise System2 verifies the reviewed shared default and applies it in memory.</li>
+              </ol>
+              <p>
+                If the overlay files change, review them again. A missing or invalid source
+                stops the run instead of falling back silently. A profile stores a path, not a
+                copy of the overlay, so keep that trusted source available.
+              </p>
+            </div>
+          </div>
         </div>
-
-        <p class="install-note">
-          Activation previews the changes before applying them. If a profile
-          references an overlay that is missing or invalid, nothing is written.
-        </p>
-
-        <div class="spec-panel" aria-label="Manage profiles in Claude Code">
-          <pre><span class="comment"># Claude Code: save, edit, and inspect profiles</span>
-
-<span class="comment"># Save the project's current overlay set as a profile</span>
-/system2:compose --save-profile backend-stack
-
-<span class="comment"># Define a profile explicitly from overlay paths</span>
-/system2:compose create backend-stack /path/to/overlay-a /path/to/overlay-b
-
-<span class="comment"># Adjust a profile (flags are repeatable)</span>
-/system2:compose edit backend-stack --add /path/to/overlay-c --remove OverlayA
-
-<span class="comment"># Inspect, read-only — list profiles or show one profile's set</span>
-/system2:profile list
-/system2:profile list --profile backend-stack</pre>
-        </div>
-
-        <p class="install-note">
-          On all three integrations, compose commands manage profiles and
-          profile commands are read-only. See the full guides for
-          <a href="https://github.com/DeliberateCode/System2/blob/main/docs/overlays/claude-code.md">Claude Code</a>
-          and
-          <a href="https://github.com/DeliberateCode/System2/blob/main/docs/overlays/codex-pi.md">Codex and Pi</a>.
-        </p>
       </section>
     </main>
 
@@ -253,21 +309,11 @@ $system2:system2-compose --profile backend-stack
         <ul class="footer-links">
           <li><a href="/">Home</a></li>
           <li><a href="/system2/">System2</a></li>
-          <li><a href="/overlays/">Overlays</a></li>
+          <li><a href="/pi-skills/">Pi Skills</a></li>
           <li><a href="/philosophy/">Philosophy</a></li>
-          <li>
-            <a
-              class="external"
-              href="https://github.com/DeliberateCode"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub</a
-            >
-          </li>
+          <li><a class="external" href="https://github.com/DeliberateCode/System2-OverlayTemplate" target="_blank" rel="noopener noreferrer">Overlay Template</a></li>
         </ul>
-        <p class="footer-meta">
-          Install and compose steps live in each overlay’s README.
-        </p>
+        <p class="footer-meta">Start with the template; see Design Exploration for a complete example.</p>
       </div>
     </footer>
   </body>

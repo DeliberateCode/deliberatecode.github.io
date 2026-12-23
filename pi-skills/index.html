@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>System2-Pi-Skills — Deliberate Code</title>
+    <meta
+      name="description"
+      content="Three Pi skills: check whether an existing CSV writer already fits, ask a read-only worker to inspect parser code, or retry a parser fix with the same test."
+    />
+    <meta property="og:title" content="System2-Pi-Skills — Deliberate Code" />
+    <meta
+      property="og:description"
+      content="Question a proposed CSV exporter, request a read-only parser review, or let another worker retry the same parser fix in Pi."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://deliberatecode.github.io/pi-skills/" />
+    <meta property="og:image" content="https://deliberatecode.github.io/assets/apple-touch-icon.png" />
+    <link rel="icon" href="../assets/favicon-96.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/site.css" />
+    <script src="../js/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="../assets/favicon-96.png" width="36" height="36" alt="" />
+          <span class="brand-text">Deliberate Code</span>
+        </a>
+        <nav class="site-nav" data-site-nav aria-label="Site"></nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero page-hero--split wrap">
+        <div>
+          <p class="hero-eyebrow">A separate package for Pi 1.10+</p>
+          <h1>System2-Pi-Skills</h1>
+          <p class="hero-lede">
+            Install the package in Pi, then pick the job: ask whether the existing CSV
+            writer can handle large files, have a read-only worker inspect the parser,
+            or let another worker retry a parser fix and run the same test.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">Install for Pi</a>
+            <a class="btn btn-secondary external" href="https://github.com/DeliberateCode/System2-Pi-Skills" target="_blank" rel="noopener noreferrer">Repository</a>
+          </div>
+        </div>
+        <aside class="definition-panel definition-panel--skills">
+          <p class="kicker">Works with or without System2</p>
+          <p>
+            This package does not require <a href="/system2/">System2</a>. It does not
+            start a System2 run, move a gate forward, or replace Pi's <code>subagent</code> tool.
+          </p>
+          <p>
+            During a System2 run, the lead is the only role that starts these workers.
+            Specialists send any such request back to the lead.
+          </p>
+        </aside>
+      </section>
+
+      <section class="section pipeline-section wrap" id="choose">
+        <div class="section-heading-grid">
+          <div>
+            <p class="section-label">Three commands</p>
+            <h2 class="section-title">Which skill should I use?</h2>
+          </div>
+          <p class="section-intro section-intro--full">
+            Loading the package does not start a worker. You invoke each skill yourself,
+            and each one gets different context and file access.
+          </p>
+        </div>
+
+        <div class="skill-stack">
+          <article class="skill-feature" id="deliberate-inquiry">
+            <div class="skill-feature__label"><span>01</span><code>/skill:deliberate-inquiry</code></div>
+            <div class="skill-feature__body">
+              <div>
+                <h3>Question the plan before you act.</h3>
+                <p>
+                  Deliberate inquiry stays in the current conversation. It separates the
+                  outcome you want from the solution someone proposed, checks the assumptions
+                  on both sides, and asks you to decide anything the tool should not decide for you.
+                </p>
+              </div>
+              <dl class="skill-facts">
+                <div><dt>Worker</dt><dd>None required</dd></div>
+                <div><dt>Best for</dt><dd>A shaky premise, an important choice, or an unclear outcome</dd></div>
+                <div><dt>Not for</dt><dd>Clear, low-risk work with no open question that would change the task</dd></div>
+              </dl>
+            </div>
+            <div class="skill-example">
+              <span>Example</span>
+              <code>/skill:deliberate-inquiry Do we need a new CSV exporter? Read src/reports to see whether the existing writer can stream large files. No edits.</code>
+            </div>
+          </article>
+
+          <article class="skill-feature" id="consult">
+            <div class="skill-feature__label"><span>02</span><code>/skill:consult</code></div>
+            <div class="skill-feature__body">
+              <div>
+                <h3>Get a second opinion without allowing edits.</h3>
+                <p>
+                  Consult starts one Pi worker without the parent conversation. It can read,
+                  grep, find, and list files, but it can't run a shell command or edit them.
+                  Use the current model or name one configured <code>provider/model</code>.
+                </p>
+              </div>
+              <dl class="skill-facts">
+                <div><dt>Worker</dt><dd>One inspection-only Pi process with no parent chat</dd></div>
+                <div><dt>Best for</dt><dd>A review, a challenge, or an opinion from another model family</dd></div>
+                <div><dt>Limit</dt><dd>An answer is not proof, approval, or a test result</dd></div>
+              </dl>
+            </div>
+            <div class="skill-example">
+              <span>Example</span>
+              <code>/skill:consult Review src/parser.ts for off-by-one errors. Cite locations and explain the impact. Use a different configured family if available.</code>
+            </div>
+          </article>
+
+          <article class="skill-feature" id="stateless-loop">
+            <div class="skill-feature__label"><span>03</span><code>/skill:stateless-loop</code></div>
+            <div class="skill-feature__body">
+              <div>
+                <h3>Retry the parser fix without the earlier chat.</h3>
+                <p>
+                  Each pass gets the original task and current files. One worker at a time
+                  can read, edit, write, and run Bash. You may run the same command after each
+                  pass; the next worker gets that result and the latest summary.
+                </p>
+              </div>
+              <dl class="skill-facts">
+                <div><dt>Worker</dt><dd>Sequential Pi writers, one at a time</dd></div>
+                <div><dt>Best for</dt><dd>A repair where another attempt may catch what the first missed</dd></div>
+                <div><dt>Stops on</dt><dd>The pass limit, a blocker, a failure, cancellation, or a passing result</dd></div>
+              </dl>
+            </div>
+            <div class="skill-example">
+              <span>Example</span>
+              <code>/skill:stateless-loop Fix the failing parser cases. Change only src/parser.ts. Use node --test tests/parser.test.mjs as the fixed check. At most two passes.</code>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-band" id="results">
+        <div class="wrap">
+          <div class="section-heading-grid">
+            <div>
+              <p class="section-label">Result codes</p>
+              <h2 class="section-title">What each result means.</h2>
+            </div>
+            <p class="section-intro section-intro--full">
+              You still need to judge the advice, review any edits, and say exactly what
+              was checked. A skill result does not make the change ready to merge or release.
+            </p>
+          </div>
+
+          <div class="result-grid">
+            <article><code>completed</code><h3>Consult returned an answer</h3><p>Use the findings and note the uncertainty. A separate run of the same model is not a review by another model family.</p></article>
+            <article><code>check_passed</code><h3>The named command passed</h3><p>The worker said it was done and the command you supplied exited zero. That is the only check this result covers.</p></article>
+            <article><code>worker_reported_complete</code><h3>No command was supplied</h3><p>The final worker says it is done. Review the edits yourself before claiming more than that.</p></article>
+            <article><code>limit_reached</code><h3>The passes ran out</h3><p>A failing check or a request for another pass used the remaining attempts. Report what is still unfinished.</p></article>
+            <article><code>blocked</code><h3>Something needed is missing</h3><p>Report the named blocker. Do not widen the task, lower the acceptance bar, or restart on your own.</p></article>
+            <article><code>failed / cancelled</code><h3>The run stopped early</h3><p>Setup, protocol, timeout, output cap, or cancellation stopped the utility. Some edits may still be on disk.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="model-choice">
+        <div class="section-heading-grid">
+          <div>
+            <p class="section-label">Worker model</p>
+            <h2 class="section-title">Use the current model or name another one.</h2>
+          </div>
+          <p class="section-intro section-intro--full">
+            If you omit a model, the worker uses the current Pi session's model. To choose
+            another one, copy an exact available <code>provider/model</code> from
+            <code>pi --list-models</code> or Pi's <code>/model</code> menu. Pi will not silently substitute another model.
+          </p>
+        </div>
+
+        <div class="spec-panel" aria-label="Examples choosing a worker model">
+          <pre><span class="comment"># Read-only assessment with one exact configured model</span>
+/skill:consult Use my-provider/review-model to review src/parser.ts. Do not edit files.
+
+<span class="comment"># Every pass uses the same selected model</span>
+/skill:stateless-loop Use my-provider/coding-model to fix the parser tests.
+Edit only src/parser.ts. Check with node --test tests/parser.test.mjs. At most two passes.</pre>
+        </div>
+        <p class="install-note">
+          If the model is unavailable, ambiguous, virtual, or outside the session's model scope,
+          the tool fails instead of silently falling back. Worker calls may incur provider charges.
+        </p>
+      </section>
+
+      <section class="section section-band" id="boundaries">
+        <div class="wrap">
+          <div class="section-heading-grid">
+            <div>
+              <p class="section-label">Limits</p>
+              <h2 class="section-title">A separate chat is useful, but it isn't a sandbox.</h2>
+            </div>
+          </div>
+          <div class="boundary-grid">
+            <article><h3>A scope rule does not block file access</h3><p>Workers inherit Pi permissions and use the same working directory. Review the changes, and do not start another writer until the loop ends.</p></article>
+            <article><h3>Separate workers still share the same machine</h3><p>They share files, environment, trust, and available Pi resources. Trusted extensions can still change their behavior.</p></article>
+            <article><h3>Consult cannot run a diff command</h3><p>The consult worker has no shell. Include an approved diff excerpt or command output when the worker cannot inspect that evidence from a file.</p></article>
+            <article><h3>Stopping a run does not undo edits</h3><p>Failure, cancellation, or unloading the package leaves existing edits in place. Detached child processes may survive, so keep the work in the foreground.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="install">
+        <div class="section-heading-grid">
+          <div>
+            <p class="section-label">Install</p>
+            <h2 class="section-title">Install the package in Pi 1.10.0 or newer.</h2>
+          </div>
+          <p class="section-intro section-intro--full">
+            Pi loads the TypeScript extension directly. You do not need a build step,
+            extra configuration, or System2. Review the source before loading it because
+            extensions run with your permissions.
+          </p>
+        </div>
+
+        <div class="install-choice-grid">
+          <article class="install-choice">
+            <div class="install-choice__heading"><div><span class="project-card__type">GitHub</span><h3>Install for your user</h3></div><button type="button" class="copy-btn" data-copy="pi-skills-github">Copy</button></div>
+            <pre id="pi-skills-github"><code>pi install git:github.com/DeliberateCode/System2-Pi-Skills</code></pre>
+            <p>Use <code>--local</code> to install only for the current project. Project settings require project trust.</p>
+          </article>
+          <article class="install-choice">
+            <div class="install-choice__heading"><div><span class="project-card__type">Local checkout</span><h3>Load in place</h3></div><button type="button" class="copy-btn" data-copy="pi-skills-local">Copy</button></div>
+            <pre id="pi-skills-local"><code>pi -e /path/to/System2-Pi-Skills
+pi install /path/to/System2-Pi-Skills
+pi install /path/to/System2-Pi-Skills --local</code></pre>
+            <p>The first command applies to one invocation; the others persist at user or project scope.</p>
+          </article>
+        </div>
+
+        <div class="notice notice--accent">
+          <strong>After installation:</strong>
+          <span>
+            Start Pi or run <code>/reload</code>. If a skill is missing from the slash menu,
+            check startup warnings, duplicate names, resource filters, and
+            <code>enableSkillCommands</code>.
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span class="footer-brand">Deliberate Code</span>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/system2/">System2</a></li>
+          <li><a href="/overlays/">Overlays</a></li>
+          <li><a href="/philosophy/">Philosophy</a></li>
+          <li><a class="external" href="https://github.com/DeliberateCode/System2-Pi-Skills" target="_blank" rel="noopener noreferrer">Pi Skills on GitHub</a></li>
+        </ul>
+        <p class="footer-meta">Three Pi skills for questions, read-only reviews, and repeat editing passes.</p>
+      </div>
+    </footer>
+  </body>
+</html>

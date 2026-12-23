@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Deliberate Code</title>
+    <title>Deliberate Code — Plan and verify software changes with System2</title>
     <meta
       name="description"
-      content="Open tools for deliberate, spec-driven software engineering with AI agents."
+      content="Give System2 a software task, review the plan, let specialist agents implement and check it, then inspect the diff and decide whether it is ready."
     />
     <meta property="og:title" content="Deliberate Code" />
     <meta
       property="og:description"
-      content="Open tools for deliberate, spec-driven software engineering with AI agents."
+      content="Use System2 to turn a software task into a plan you can review, an implemented change, and a clear record of the checks that ran."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://deliberatecode.github.io/" />
@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/site.css" />
@@ -33,13 +33,7 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/">
-          <img
-            class="brand-mark"
-            src="assets/favicon-96.png"
-            width="36"
-            height="36"
-            alt=""
-          />
+          <img class="brand-mark" src="assets/favicon-96.png" width="36" height="36" alt="" />
           <span class="brand-text">Deliberate Code</span>
         </a>
         <nav class="site-nav" data-site-nav aria-label="Site"></nav>
@@ -47,138 +41,195 @@
     </header>
 
     <main id="main">
-      <section class="hero wrap">
+      <section class="hero wrap hero--home">
         <div class="hero-inner">
           <div>
-            <h1>Slow thinking, shipped software.</h1>
+            <p class="hero-eyebrow">System2 for Claude Code, Codex, and Pi</p>
+            <h1>Plan, build, and verify a software change with System2.</h1>
             <p class="hero-lede">
-              Deliberate Code builds frameworks for spec-driven, verification-first
-              work with AI agents—where planning artifacts are the contract and
-              quality gates keep execution honest.
+              You ask your coding agent to let people resume a failed import. What happens
+              to the rows it already saved? With System2, you settle questions like that in
+              the plan, before the agent starts editing code.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="system2/">Explore System2</a>
-              <a
-                class="btn btn-secondary external"
-                href="https://github.com/DeliberateCode"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View organization</a
-              >
+              <a class="btn btn-primary" href="system2/#start">Start with System2</a>
+              <a class="btn btn-secondary" href="system2/">See how it works</a>
             </div>
           </div>
-          <aside class="hero-aside" aria-label="System2 workflow summary">
-            <h2>System2 pipeline</h2>
-            <ul class="pipeline-mini">
-              <li>Scope</li>
-              <li>Context</li>
-              <li>Requirements</li>
-              <li>Design</li>
-              <li>Tasks</li>
-              <li>Build</li>
-              <li>Verify</li>
-              <li>Ship</li>
-            </ul>
-            <p>
-              Named after Kahneman’s System&nbsp;2: analytical, deliberate, and
-              risk-aware—not fast intuition alone.
-            </p>
+          <aside class="hero-aside hero-aside--workflow" aria-label="System2 workflow summary">
+            <p class="kicker">What you do</p>
+            <ol class="compact-steps">
+              <li><span>01</span><strong>Describe the task and boundaries</strong></li>
+              <li><span>02</span><strong>Review the requirements and design</strong></li>
+              <li><span>03</span><strong>Approve the task list</strong></li>
+              <li><span>04</span><strong>Read the diff and check results</strong></li>
+              <li><span>05</span><strong>Decide whether the change is ready</strong></li>
+            </ol>
+            <div class="aside-meta" aria-label="Supported coding agents">
+              <span>Claude Code</span><span>Codex</span><span>Pi</span>
+            </div>
           </aside>
         </div>
       </section>
 
-      <section class="section wrap" id="philosophy">
-        <p class="section-label">Philosophy</p>
-        <h2 class="section-title">Intuition is fast. Engineering should be slow.</h2>
-        <p class="section-intro section-intro--full">
-          Agent-assisted coding defaults to System&nbsp;1 thinking: quick guesses,
-          implicit requirements, and “looks done” diffs. Deliberate Code tools
-          encode System&nbsp;2 habits—explicit scope, written specs, and checkpoints
-          before merge.
-        </p>
-        <div class="dual-grid">
-          <article class="dual-card dual-card--fast">
-            <h3>System 1</h3>
-            <p>
-              Fast, automatic, pattern-matching. Great for exploration; risky as
-              the only mode for production changes.
-            </p>
-          </article>
-          <article class="dual-card dual-card--slow">
-            <h3>System 2</h3>
-            <p>
-              Slow, effortful, analytical. The mode our tools reinforce—through
-              specs, gates, and verification built into the workflow.
-            </p>
-          </article>
-        </div>
-        <div class="hero-actions" style="margin-top: 2.25rem">
-          <a class="btn btn-secondary" href="philosophy/"
-            >Read the essay: Fast Models, Slow Engineering</a
-          >
-        </div>
-      </section>
-
-      <section class="section wrap">
-        <p class="section-label">How we build</p>
-        <h2 class="section-title">Principles behind every project</h2>
-        <div class="principles-grid">
-          <article class="principle">
-            <span class="principle-num">01</span>
-            <h3>Spec-driven</h3>
-            <p>
-              Planning produces versioned Markdown in <code>spec/</code>—context,
-              requirements, design, and tasks—before implementation begins.
-            </p>
-          </article>
-          <article class="principle">
-            <span class="principle-num">02</span>
-            <h3>Gate-checked</h3>
-            <p>
-              The workflow asks for explicit approval at scope, context,
-              requirements, design, tasks, and ship.
-            </p>
-          </article>
-          <article class="principle">
-            <span class="principle-num">03</span>
-            <h3>Verification-first</h3>
-            <p>
-              Tests, security review, and evals are first-class stages—not
-              optional cleanup after the model stops talking.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section wrap">
-        <p class="section-label">Projects</p>
-        <h2 class="section-title">From the organization</h2>
-        <article class="product-featured">
+      <section class="section wrap section--tight-top" id="system2">
+        <div class="section-heading-grid">
           <div>
-            <span class="product-badge">Claude Code · Codex · Pi</span>
-            <h3>System2</h3>
+            <p class="section-label">What stays with the code</p>
+            <h2 class="section-title">The plan, diff, and check results don't disappear with the chat.</h2>
+          </div>
+          <p class="section-intro section-intro--full">
+            Context, requirements, design, tasks, approvals, and the post-execution log stay
+            in the repository. A later session can see what you approved, what changed, and
+            which checks actually ran.
+          </p>
+        </div>
+
+        <article class="product-featured product-featured--expanded">
+          <div>
+            <span class="product-badge">Runs only when you ask</span>
+            <h3>The work stays tied to the plan you approved.</h3>
             <p>
-              A spec-driven engineering workflow for Claude Code, Codex, and Pi.
-              It uses thirteen specialist roles, written specs, and
-              approval gates from scope to ship.
+              System2 can audit the files under <code>spec/</code> for contradictions, call
+              specialist roles for implementation and review, and record what each check did.
+              Your coding agent still controls tools, permissions, and command execution.
             </p>
             <div class="tag-row">
               <span class="tag">13 specialist roles</span>
-              <span class="tag">Quality gates</span>
-              <span class="tag">MIT license</span>
+              <span class="tag">6 approval gates</span>
+              <span class="tag">5 language toolchains</span>
+              <span class="tag">MIT licensed</span>
             </div>
             <div class="product-actions">
-              <a class="btn btn-primary" href="system2/">Documentation</a>
-              <a
-                class="btn btn-secondary external"
-                href="https://github.com/DeliberateCode/System2"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Source</a
-              >
+              <a class="btn btn-primary" href="system2/">Read the System2 guide</a>
+              <a class="btn btn-secondary external" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">View source</a>
             </div>
           </div>
+          <div class="artifact-stack" aria-label="Core System2 artifacts">
+            <span><code>context.md</code><small>why and boundaries</small></span>
+            <span><code>requirements.md</code><small>testable behavior</small></span>
+            <span><code>design.md</code><small>architecture and failure modes</small></span>
+            <span><code>tasks.md</code><small>ordered implementation steps</small></span>
+          </div>
         </article>
+
+        <div class="features-grid features-grid--three">
+          <article class="feature-card">
+            <p class="card-index">01 / Plan</p>
+            <h3>The plan lives in the repository</h3>
+            <p>
+              Context, requirements, design, and tasks stay under <code>spec/</code>, where
+              you can review them now or resume from them in a later session.
+            </p>
+          </article>
+          <article class="feature-card">
+            <p class="card-index">02 / Roles</p>
+            <h3>Each specialist has a named job</h3>
+            <p>
+              One lead coordinates 13 roles for repository context, requirements, design,
+              implementation, tests, security, documentation, and review.
+            </p>
+          </article>
+          <article class="feature-card">
+            <p class="card-index">03 / Verify</p>
+            <h3>A missing check never counts as a pass</h3>
+            <p>
+              Passed, failed, unavailable, skipped, and stale remain different results.
+              The quality runner can discover native tools for Python, TypeScript, Rust, Java, and C++.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-band">
+        <div class="wrap">
+          <div class="section-heading-grid">
+            <div>
+              <p class="section-label">Add project-specific rules</p>
+              <h2 class="section-title">Add the gate questions and role checklists your project needs.</h2>
+            </div>
+            <p class="section-intro section-intro--full">
+              An overlay can ask an extra question at a gate, add a role checklist,
+              require a spec section, or offer an adviser. You preview the exact changes
+              before applying them. Your coding agent still controls tools and permissions.
+            </p>
+          </div>
+
+          <div class="project-grid project-grid--two">
+            <article class="project-card">
+              <span class="project-card__type">For authors</span>
+              <h3>Overlay Template</h3>
+              <p>
+                Start from a small example that asks for real rollback evidence on
+                persisted-data changes. A separate schema reference covers every extension point.
+              </p>
+              <a href="overlays/#template">See how the template works <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="project-card project-card--accent">
+              <span class="project-card__type">Worked example</span>
+              <h3>Design Exploration</h3>
+              <p>
+                For a resumable import with more than one credible design, ask independent
+                explorers to develop alternatives before Gate 3. The design architect still
+                writes the design, and you still approve it.
+              </p>
+              <a href="overlays/#design-exploration">See the worked example <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="pi-skills">
+        <div class="section-heading-grid">
+          <div>
+            <p class="section-label">Three Pi skills</p>
+            <h2 class="section-title">Question the task, get a second opinion, or try another pass.</h2>
+          </div>
+          <p class="section-intro section-intro--full">
+            System2-Pi-Skills is a separate Pi package. Ask whether the existing CSV writer
+            already streams large files, send parser code to a read-only reviewer, or let
+            another worker retry a parser fix and run the same test.
+          </p>
+        </div>
+
+        <div class="utility-grid">
+          <article class="utility-card">
+            <code>/skill:deliberate-inquiry</code>
+            <h3>Check the CSV premise</h3>
+            <p>Before adding an exporter, ask whether the existing writer already streams large files.</p>
+          </article>
+          <article class="utility-card">
+            <code>/skill:consult</code>
+            <h3>Review the parser without edits</h3>
+            <p>Ask a read-only Pi worker with no earlier chat to find off-by-one errors and cite the lines.</p>
+          </article>
+          <article class="utility-card">
+            <code>/skill:stateless-loop</code>
+            <h3>Retry the parser fix</h3>
+            <p>Let one worker at a time update the parser, running the same parser test after each pass.</p>
+          </article>
+        </div>
+        <div class="section-actions">
+          <a class="btn btn-primary" href="pi-skills/">Choose the right Pi skill</a>
+          <a class="btn btn-secondary external" href="https://github.com/DeliberateCode/System2-Pi-Skills" target="_blank" rel="noopener noreferrer">View source</a>
+        </div>
+      </section>
+
+      <section class="section wrap section--philosophy">
+        <div class="philosophy-callout">
+          <div>
+            <p class="section-label">Why this exists</p>
+            <h2>Fast output is not the same as deliberate engineering.</h2>
+          </div>
+          <div>
+            <p>
+              A coding agent can start changing files before anyone has decided what failure
+              means, what must not change, or which check would catch a regression. Deliberate
+              Code puts those decisions in writing and keeps the test and review record next to the diff.
+            </p>
+            <a href="philosophy/">Read “Fast Models, Slow Engineering” <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -188,20 +239,11 @@
         <ul class="footer-links">
           <li><a href="/system2/">System2</a></li>
           <li><a href="/overlays/">Overlays</a></li>
+          <li><a href="/pi-skills/">Pi Skills</a></li>
           <li><a href="/philosophy/">Philosophy</a></li>
-          <li>
-            <a
-              class="external"
-              href="https://github.com/DeliberateCode"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub</a
-            >
-          </li>
+          <li><a class="external" href="https://github.com/DeliberateCode" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
-        <p class="footer-meta">
-          Open source tools for deliberate software engineering.
-        </p>
+        <p class="footer-meta">Open source tools for deliberate software engineering.</p>
       </div>
     </footer>
   </body>
