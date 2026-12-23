@@ -47,9 +47,9 @@
             <p class="hero-eyebrow">System2 for Claude Code, Codex, and Pi</p>
             <h1>Plan, build, and verify a software change with System2.</h1>
             <p class="hero-lede">
-              Describe the change you want. Review the context, requirements, design,
-              and task list. Once you approve the plan, System2 coordinates the work,
-              runs the checks, and shows you the diff and any open risks.
+              You ask your coding agent to let people resume a failed import. What happens
+              to the rows it already saved? With System2, you settle questions like that in
+              the plan, before the agent starts editing code.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="system2/#start">Start with System2</a>
@@ -75,24 +75,24 @@
       <section class="section wrap section--tight-top" id="system2">
         <div class="section-heading-grid">
           <div>
-            <p class="section-label">What System2 does</p>
-            <h2 class="section-title">Review the plan before agents start changing code.</h2>
+            <p class="section-label">What stays with the code</p>
+            <h2 class="section-title">The plan, diff, and check results don't disappear with the chat.</h2>
           </div>
           <p class="section-intro section-intro--full">
-            Start System2 with the change you want to make. It coordinates 13 specialist
-            roles, keeps the plan under <code>spec/</code>, pauses at six approval gates,
-            and reports the tests and reviews that actually ran.
+            Context, requirements, design, tasks, approvals, and the post-execution log stay
+            in the repository. A later session can see what you approved, what changed, and
+            which checks actually ran.
           </p>
         </div>
 
         <article class="product-featured product-featured--expanded">
           <div>
             <span class="product-badge">Runs only when you ask</span>
-            <h3>Once the plan is approved, the work keeps moving.</h3>
+            <h3>The work stays tied to the plan you approved.</h3>
             <p>
-              A read-only audit can catch contradictions before implementation. During
-              the run, the lead moves through coding, tests, reviews, and in-scope fixes,
-              then returns with the results instead of stopping after every step.
+              System2 can audit the files under <code>spec/</code> for contradictions, call
+              specialist roles for implementation and review, and record what each check did.
+              Your coding agent still controls tools, permissions, and command execution.
             </p>
             <div class="tag-row">
               <span class="tag">13 specialist roles</span>
@@ -118,16 +118,16 @@
             <p class="card-index">01 / Plan</p>
             <h3>The plan lives in the repository</h3>
             <p>
-              Context, requirements, design, and tasks stay under <code>spec/</code>.
-              A read-only audit can find contradictions before Gate 4.
+              Context, requirements, design, and tasks stay under <code>spec/</code>, where
+              you can review them now or resume from them in a later session.
             </p>
           </article>
           <article class="feature-card">
-            <p class="card-index">02 / Execute</p>
-            <h3>You approve decisions, not every handoff</h3>
+            <p class="card-index">02 / Roles</p>
+            <h3>Each specialist has a named job</h3>
             <p>
-              After Gate 4, the lead can run the approved tasks, check the work, and fix
-              in-scope failures without asking “should I continue?” after each batch.
+              One lead coordinates 13 roles for repository context, requirements, design,
+              implementation, tests, security, documentation, and review.
             </p>
           </article>
           <article class="feature-card">
@@ -169,9 +169,9 @@
               <span class="project-card__type">Worked example</span>
               <h3>Design Exploration</h3>
               <p>
-                When a design choice has real alternatives, run two or three blind,
-                read-only proposals before Gate 3. The design architect still writes the design,
-                and you still approve it.
+                For a resumable import with more than one credible design, ask independent
+                explorers to develop alternatives before Gate 3. The design architect still
+                writes the design, and you still approve it.
               </p>
               <a href="overlays/#design-exploration">See the worked example <span aria-hidden="true">→</span></a>
             </article>
@@ -186,27 +186,27 @@
             <h2 class="section-title">Question the task, get a second opinion, or try another pass.</h2>
           </div>
           <p class="section-intro section-intro--full">
-            System2-Pi-Skills is a separate Pi package. Use it to question an assignment
-            before acting, ask a fresh read-only worker to inspect something, or give one
-            approved edit a few fresh passes.
+            System2-Pi-Skills is a separate Pi package. Ask whether the existing CSV writer
+            already streams large files, send parser code to a read-only reviewer, or let
+            another worker retry a parser fix and run the same test.
           </p>
         </div>
 
         <div class="utility-grid">
           <article class="utility-card">
             <code>/skill:deliberate-inquiry</code>
-            <h3>Test the premise</h3>
-            <p>Ask whether the proposed solution solves the real problem before you start. No worker is required.</p>
+            <h3>Check the CSV premise</h3>
+            <p>Before adding an exporter, ask whether the existing writer already streams large files.</p>
           </article>
           <article class="utility-card">
             <code>/skill:consult</code>
-            <h3>Get a fresh opinion</h3>
-            <p>Ask one fresh, read-only Pi worker to inspect the files and report what it finds.</p>
+            <h3>Review the parser without edits</h3>
+            <p>Ask a read-only Pi worker with no earlier chat to find off-by-one errors and cite the lines.</p>
           </article>
           <article class="utility-card">
             <code>/skill:stateless-loop</code>
-            <h3>Give the edit another fresh pass</h3>
-            <p>Let fresh workers take turns on one approved change and run the same check after each pass.</p>
+            <h3>Retry the parser fix</h3>
+            <p>Let one worker at a time update the parser, running the same parser test after each pass.</p>
           </article>
         </div>
         <div class="section-actions">
@@ -223,10 +223,9 @@
           </div>
           <div>
             <p>
-              A fluent model can produce a convincing answer before the requirements,
-              risks, and evidence are clear. Deliberate Code builds the second system
-              around that fast intuition: written intent, explicit decisions, and
-              independent checks where mistakes are expensive.
+              A coding agent can start changing files before anyone has decided what failure
+              means, what must not change, or which check would catch a regression. Deliberate
+              Code puts those decisions in writing and keeps the test and review record next to the diff.
             </p>
             <a href="philosophy/">Read “Fast Models, Slow Engineering” <span aria-hidden="true">→</span></a>
           </div>

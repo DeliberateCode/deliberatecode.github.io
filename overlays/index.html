@@ -170,9 +170,10 @@
               <span class="project-card__type">Worked example</span>
               <h2>System2 Design Exploration</h2>
               <p>
-                Add this when the requirements allow more than one credible architecture.
-                Between Gate 2 and Gate 3, it asks for independent proposals before the design
-                architect writes <code>spec/design.md</code>. It adds no gate or required file.
+                Suppose you're designing an import queue that can resume after interruption.
+                One approach may checkpoint each batch in the same transaction; another may
+                use stable row IDs so a batch can be replayed safely. Design Exploration asks
+                for independent proposals before the design architect writes <code>spec/design.md</code>.
               </p>
             </div>
             <a class="btn btn-primary external" href="https://github.com/DeliberateCode/System2-Design-Exploration" target="_blank" rel="noopener noreferrer">Open Design Exploration</a>
@@ -180,30 +181,30 @@
 
           <div class="design-example-grid">
             <article class="design-example-card">
-              <span class="card-index">When to use it</span>
-              <h3>Use it only when the architecture choice matters</h3>
+              <span class="card-index">The design question</span>
+              <h3>Where should recovery state live?</h3>
               <p>
-                The approved requirements should allow at least two plausible architectures
-                with real differences in boundaries, interfaces, data models, migration, or
-                operations. The choice should also be important or costly to reverse.
+                A transactional checkpoint gives a clear resume point and keeps progress aligned
+                with committed rows, but ties recovery to that database transaction. Stable IDs
+                can make replay safe across boundaries, but every write needs a sound duplicate policy.
               </p>
             </article>
             <article class="design-example-card">
               <span class="card-index">What runs</span>
-              <h3>Ask for two independent proposals</h3>
+              <h3>Explore alternatives without debate</h3>
               <p>
                 The lead starts two read-only <code>design-explorer</code> runs by default and
-                never more than three. Each sees the same approved context and requirements,
-                but starts from a different hypothesis. They do not see or vote on each other's work.
+                never more than three. For this task, checkpointing and safe replay could seed
+                distinct hypotheses; the overlay doesn't prescribe or guarantee either proposal.
               </p>
             </article>
             <article class="design-example-card">
               <span class="card-index">What happens next</span>
-              <h3>The design architect chooses and explains</h3>
+              <h3>Choose against the approved requirements</h3>
               <p>
-                The design architect compares the complete proposals with the approved
-                requirements, writes one design in its own words, and records rejected options
-                under Alternatives Considered. You still approve Gate 3.
+                The design architect compares the proposals for correctness, throughput,
+                operations, and migration, then writes one design and records the alternatives.
+                You still approve Gate 3.
               </p>
             </article>
           </div>
