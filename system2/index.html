@@ -6,25 +6,22 @@
     <title>System2 — Deliberate Code</title>
     <meta
       name="description"
-      content="Multi-agent engineering workflows with spec-driven quality gates for Claude Code, Codex, and Pi."
+      content="System2 is an explicit, spec-driven engineering workflow with 13 specialist roles, approval gates, specification auditing, cross-language quality checks, and support for Claude Code, Codex, and Pi."
     />
     <meta property="og:title" content="System2 — Deliberate Code" />
     <meta
       property="og:description"
-      content="Multi-agent engineering workflows with spec-driven quality gates for Claude Code, Codex, and Pi."
+      content="Plan with durable specs, execute authorized tasks, verify observed results, and ask before shipping."
     />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:url"
-      content="https://deliberatecode.github.io/system2/"
-    />
+    <meta property="og:url" content="https://deliberatecode.github.io/system2/" />
     <meta property="og:image" content="https://deliberatecode.github.io/assets/apple-touch-icon.png" />
     <link rel="icon" href="../assets/favicon-96.png" type="image/png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/site.css" />
@@ -36,13 +33,7 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/">
-          <img
-            class="brand-mark"
-            src="../assets/favicon-96.png"
-            width="36"
-            height="36"
-            alt=""
-          />
+          <img class="brand-mark" src="../assets/favicon-96.png" width="36" height="36" alt="" />
           <span class="brand-text">Deliberate Code</span>
         </a>
         <nav class="site-nav" data-site-nav aria-label="Site"></nav>
@@ -50,321 +41,296 @@
     </header>
 
     <main id="main">
-      <section class="page-hero wrap">
-        <p class="hero-eyebrow">Claude Code · Codex · Pi</p>
-        <h1>System2</h1>
-        <p class="hero-lede">
-          A framework for deliberate, spec-driven, verification-first software
-          engineering. Instead of ad-hoc prompting, an orchestrator coordinates
-          specialized subagents through explicit quality gates—from scope to
-          ship.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#install">Install</a>
-          <a
-            class="btn btn-secondary external"
-            href="https://github.com/DeliberateCode/System2"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Repository</a
-          >
+      <section class="page-hero page-hero--split wrap">
+        <div>
+          <p class="hero-eyebrow">Claude Code · Codex · Pi</p>
+          <h1>System2</h1>
+          <p class="hero-lede">
+            The deliberate engineering workflow around the model: durable specs,
+            specialist delegation, explicit human decisions, and verification that
+            distinguishes observed evidence from confident prose.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#start">Install and start</a>
+            <a class="btn btn-secondary external" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">Repository</a>
+          </div>
         </div>
+        <aside class="stat-panel" aria-label="System2 at a glance">
+          <div><strong>13</strong><span>specialist roles</span></div>
+          <div><strong>6</strong><span>human approval gates</span></div>
+          <div><strong>5</strong><span>quality ecosystems</span></div>
+          <div><strong>3</strong><span>supported harnesses</span></div>
+        </aside>
       </section>
 
-      <section class="section pipeline-section wrap">
-        <p class="section-label">Workflow</p>
-        <h2 class="section-title">Eight stages, six approval gates</h2>
-        <p class="section-intro">
-          Review each planning artifact before moving to the next stage.
-          System2 asks for approval of the task plan before implementation
-          begins, then verifies the work before asking for approval to ship.
-        </p>
-        <ol class="pipeline-track">
-          <li class="pipeline-step">
-            <span class="gate">Gate 0</span>
-            <strong>Scope</strong>
-            <span>Goal, constraints, definition of done</span>
-          </li>
-          <li class="pipeline-step">
-            <span class="gate">Gate 1</span>
-            <strong>Context</strong>
-            <span>Approve <code>spec/context.md</code></span>
-          </li>
-          <li class="pipeline-step">
-            <span class="gate">Gate 2</span>
-            <strong>Requirements</strong>
-            <span>EARS-format <code>spec/requirements.md</code></span>
-          </li>
-          <li class="pipeline-step">
-            <span class="gate">Gate 3</span>
-            <strong>Design</strong>
-            <span>Architecture in <code>spec/design.md</code></span>
-          </li>
-          <li class="pipeline-step">
-            <span class="gate">Gate 4</span>
-            <strong>Tasks</strong>
-            <span>Atomic work in <code>spec/tasks.md</code></span>
-          </li>
-          <li class="pipeline-step">
-            <span class="gate">Execute</span>
-            <strong>Implementation</strong>
-            <span>Small diffs via executor agent</span>
-          </li>
-          <li class="pipeline-step">
-            <span class="gate">Verify</span>
-            <strong>Verification</strong>
-            <span>Tests, security, evals</span>
-          </li>
-          <li class="pipeline-step">
-            <span class="gate">Gate 5</span>
-            <strong>Ship</strong>
-            <span>Final diff and risk checklist</span>
-          </li>
+      <section class="section pipeline-section wrap" id="workflow">
+        <div class="section-heading-grid">
+          <div>
+            <p class="section-label">Workflow</p>
+            <h2 class="section-title">A visible contract from scope to ship.</h2>
+          </div>
+          <p class="section-intro section-intro--full">
+            System2 is explicitly invoked for a task. It proposes the next artifact or
+            action, delegates bounded specialist work, and pauses for the decisions that
+            belong to the user—not after every internal step.
+          </p>
+        </div>
+
+        <ol class="pipeline-track pipeline-track--detailed">
+          <li class="pipeline-step"><span class="gate">Gate 0</span><strong>Scope</strong><span>Goal, constraints, exclusions, done</span></li>
+          <li class="pipeline-step"><span class="gate">Gate 1</span><strong>Context</strong><span><code>spec/context.md</code></span></li>
+          <li class="pipeline-step"><span class="gate">Gate 2</span><strong>Requirements</strong><span>Testable behavior and acceptance</span></li>
+          <li class="pipeline-step"><span class="gate">Gate 3</span><strong>Design</strong><span>Architecture, interfaces, failure modes</span></li>
+          <li class="pipeline-step"><span class="gate">Gate 4</span><strong>Tasks</strong><span>Ordered plan, preceded by spec audit</span></li>
+          <li class="pipeline-step"><span class="gate">Authorized loop</span><strong>Implementation</strong><span>Runnable tasks and bounded corrections</span></li>
+          <li class="pipeline-step"><span class="gate">Evidence</span><strong>Verification</strong><span>Tests, security, evals, docs, review</span></li>
+          <li class="pipeline-step"><span class="gate">Gate 5</span><strong>Ship</strong><span>Final diff, outcomes, risks, decision</span></li>
         </ol>
+
+        <div class="notice notice--accent">
+          <strong>Approval is scoped.</strong>
+          <span>
+            A bare System2 invocation activates the workflow; it does not authorize arbitrary
+            repository work. Once an approved task plan is authorized, routine implementation,
+            verification, and in-scope fixes continue without asking “should I continue?” after
+            every batch.
+          </span>
+        </div>
       </section>
 
-      <section class="section wrap">
-        <p class="section-label">Capabilities</p>
-        <h2 class="section-title">What you get</h2>
-        <div class="features-grid">
-          <article class="feature-card">
-            <h3>13 specialized agents</h3>
-            <p>
-              Purpose-built subagents for context, requirements, design, tasks,
-              implementation, testing, security, evals, docs, review, postmortems,
-              and MCP tooling.
+      <section class="section section-band" id="practice">
+        <div class="wrap">
+          <div class="section-heading-grid">
+            <div>
+              <p class="section-label">In practice</p>
+              <h2 class="section-title">What System2 does today.</h2>
+            </div>
+            <p class="section-intro section-intro--full">
+              The current implementation covers planning, execution, evidence, correction,
+              and extension. The active coding harness still controls tools, permissions,
+              trust, sandboxes, and command execution.
             </p>
-          </article>
-          <article class="feature-card">
-            <h3>Shared project specs</h3>
-            <p>
-              Claude Code, Codex, and Pi use the same <code>spec/</code> files.
-              To switch, start System2 in the same checkout and ask it to resume
-              from the specs, recorded approvals, and current diff.
-            </p>
-          </article>
-          <article class="feature-card">
-            <h3>Harness-specific controls</h3>
-            <p>
-              Claude Code adds plugin hooks and role-specific write restrictions.
-              In Codex and Pi, System2’s approval gates are instructions, not
-              programmatic checks. Each harness controls tool access and permissions.
-            </p>
-          </article>
-          <article class="feature-card">
-            <h3>Overlay-ready</h3>
-            <p>
-              Extend System2 with overlays that inject guidance into the agent
-              pipeline on any of the three harnesses. Browse the
-              <a href="/overlays/">overlay library</a>, then save combinations as
-              <a href="/overlays/#profiles">reusable profiles</a>.
-            </p>
-          </article>
+          </div>
+
+          <div class="capability-grid">
+            <article class="capability-card">
+              <span class="capability-icon" aria-hidden="true">↳</span>
+              <h3>Explicit opt-in</h3>
+              <p>
+                Install once, invoke System2 only for the task that needs it. Ordinary
+                conversations stay outside the workflow, and installation does not create or
+                modify project <code>CLAUDE.md</code> or <code>AGENTS.md</code> files.
+              </p>
+            </article>
+            <article class="capability-card">
+              <span class="capability-icon" aria-hidden="true">≡</span>
+              <h3>Durable specs and independent audit</h3>
+              <p>
+                Planning artifacts live under <code>spec/</code>. Before Gate 4, the read-only
+                <code>code-reviewer</code> can audit context, requirements, design, tasks, and
+                referenced contracts for witnessed contradictions and material ambiguity.
+              </p>
+            </article>
+            <article class="capability-card">
+              <span class="capability-icon" aria-hidden="true">✓</span>
+              <h3>Executable quality policy</h3>
+              <p>
+                The shared quality runner discovers native tooling for Python, TypeScript,
+                Rust, Java, and C++. It supports fast, task, and deep tiers, explicit evidence
+                states, baselines, waivers, and freshness checks.
+              </p>
+            </article>
+            <article class="capability-card">
+              <span class="capability-icon" aria-hidden="true">⟳</span>
+              <h3>Bounded correction paths</h3>
+              <p>
+                Findings route to the owner of the earliest mistaken commitment. Local code
+                defects go back to implementation; specification defects go back to the role
+                that owns the affected artifact, with finite retry caps and honest escalation.
+              </p>
+            </article>
+            <article class="capability-card">
+              <span class="capability-icon" aria-hidden="true">＋</span>
+              <h3>Portable overlays and profiles</h3>
+              <p>
+                Preview and compose additive workflow guidance without forking System2. Save
+                ordered overlay sets as profiles, or choose a shared default for new workflows
+                across supported harnesses that share the same home directory.
+              </p>
+            </article>
+            <article class="capability-card">
+              <span class="capability-icon" aria-hidden="true">◎</span>
+              <h3>Clear runtime boundaries</h3>
+              <p>
+                Claude Code uses native subagents and plugin hooks. Codex uses native subagent
+                threads. Pi uses separate Pi processes plus a bounded continuation guard. None
+                of these replaces host permissions or proves correctness by itself.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="artifacts">
+        <div class="section-heading-grid">
+          <div>
+            <p class="section-label">Shared evidence</p>
+            <h2 class="section-title">The conversation can end. The engineering record remains.</h2>
+          </div>
+          <p class="section-intro section-intro--full">
+            Specs, approval evidence, verification results, the post-execution log, and the
+            current diff let a later session—or a different supported harness—resume without
+            pretending that file existence equals approval.
+          </p>
         </div>
 
-        <div class="spec-panel" aria-label="Spec directory layout">
-          <pre><span class="comment"># Contract between planning and execution</span>
+        <div class="artifact-layout">
+          <div class="spec-panel" aria-label="Core System2 specification files">
+            <pre><span class="comment"># Planning contract</span>
 spec/
-├── context.md       <span class="comment"># Problem, goals, constraints</span>
-├── requirements.md  <span class="comment"># EARS-format testable requirements</span>
-├── design.md        <span class="comment"># Architecture, interfaces, failure modes</span>
-├── tasks.md         <span class="comment"># Atomic tasks with dependencies</span>
-└── security.md      <span class="comment"># Threat model (when applicable)</span></pre>
+├── context.md               <span class="comment"># goals, constraints, success</span>
+├── requirements.md          <span class="comment"># testable behavior</span>
+├── design.md                <span class="comment"># architecture and failure modes</span>
+├── interfaces.json          <span class="comment"># public boundaries when applicable</span>
+├── module-boundaries.json   <span class="comment"># allowed dependency directions</span>
+├── tasks.md                 <span class="comment"># order, dependencies, verification</span>
+├── security.md              <span class="comment"># threat model when applicable</span>
+└── post-execution-log.md    <span class="comment"># checks, reviews, limits, outcomes</span></pre>
+          </div>
+          <div class="artifact-notes">
+            <article>
+              <h3>Direct specialist work is available</h3>
+              <p>
+                You can request a bounded role—such as a security review, test pass, or
+                specification audit—without starting the full workflow.
+              </p>
+            </article>
+            <article>
+              <h3>Switching harnesses is deliberate</h3>
+              <p>
+                Open the same checkout, invoke System2 explicitly, and ask it to resume from
+                current specs, recorded approvals, evidence, and diff. Reconfirm approval when
+                the current artifact version cannot be established.
+              </p>
+            </article>
+          </div>
         </div>
 
         <details class="agents-details">
-          <summary>All 13 subagents</summary>
+          <summary>See all 13 specialist roles</summary>
           <div class="agents-table-wrap">
             <table class="agents-table">
-              <thead>
-                <tr>
-                  <th scope="col">Agent</th>
-                  <th scope="col">Role</th>
-                </tr>
-              </thead>
+              <thead><tr><th scope="col">Role</th><th scope="col">Primary responsibility</th></tr></thead>
               <tbody>
-                <tr>
-                  <td><code>repo-governor</code></td>
-                  <td>Repo survey and governance bootstrap</td>
-                </tr>
-                <tr>
-                  <td><code>spec-coordinator</code></td>
-                  <td>Drafts <code>spec/context.md</code></td>
-                </tr>
-                <tr>
-                  <td><code>requirements-engineer</code></td>
-                  <td>Writes <code>spec/requirements.md</code></td>
-                </tr>
-                <tr>
-                  <td><code>design-architect</code></td>
-                  <td>Produces <code>spec/design.md</code></td>
-                </tr>
-                <tr>
-                  <td><code>task-planner</code></td>
-                  <td>Creates <code>spec/tasks.md</code></td>
-                </tr>
-                <tr>
-                  <td><code>executor</code></td>
-                  <td>Implements tasks with small diffs</td>
-                </tr>
-                <tr>
-                  <td><code>test-engineer</code></td>
-                  <td>Runs verification and updates tests</td>
-                </tr>
-                <tr>
-                  <td><code>security-sentinel</code></td>
-                  <td>Security review and threat modeling</td>
-                </tr>
-                <tr>
-                  <td><code>eval-engineer</code></td>
-                  <td>Agent and LLM behavior evals</td>
-                </tr>
-                <tr>
-                  <td><code>docs-release</code></td>
-                  <td>Docs, changelog, and release notes</td>
-                </tr>
-                <tr>
-                  <td><code>code-reviewer</code></td>
-                  <td>Final review for correctness</td>
-                </tr>
-                <tr>
-                  <td><code>postmortem-scribe</code></td>
-                  <td>Incident postmortems</td>
-                </tr>
-                <tr>
-                  <td><code>mcp-toolsmith</code></td>
-                  <td>MCP tool surface design</td>
-                </tr>
+                <tr><td><code>repo-governor</code></td><td>Repository topology, commands, conventions, and governance discovery</td></tr>
+                <tr><td><code>spec-coordinator</code></td><td>Context, goals, constraints, invariants, and scope</td></tr>
+                <tr><td><code>requirements-engineer</code></td><td>Testable requirements and corrective requirement deltas</td></tr>
+                <tr><td><code>design-architect</code></td><td>Architecture, interfaces, module boundaries, and failure modes</td></tr>
+                <tr><td><code>task-planner</code></td><td>Ordered tasks, dependencies, write scope, and verification plan</td></tr>
+                <tr><td><code>executor</code></td><td>Small, focused implementation changes within approved scope</td></tr>
+                <tr><td><code>test-engineer</code></td><td>Required verification, test updates, and failure classification</td></tr>
+                <tr><td><code>security-sentinel</code></td><td>Security-sensitive review and threat modeling</td></tr>
+                <tr><td><code>eval-engineer</code></td><td>Behavioral evaluation for agentic or model-dependent changes</td></tr>
+                <tr><td><code>docs-release</code></td><td>User-facing docs, changelogs, and release material</td></tr>
+                <tr><td><code>code-reviewer</code></td><td>Final correctness review, simplification, and spec-audit mode</td></tr>
+                <tr><td><code>postmortem-scribe</code></td><td>Incident analysis and supported follow-up actions</td></tr>
+                <tr><td><code>mcp-toolsmith</code></td><td>MCP tool contract design and review</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </section>
 
-      <section class="section wrap" id="install">
-        <p class="section-label">Install</p>
-        <h2 class="section-title">Choose your coding agent</h2>
-        <p class="section-intro">
-          The workflow is the same across all three. Installation and startup
-          depend on which one you use.
-        </p>
-        <p class="install-note">
-          Jump to <a href="#install-claude-code">Claude Code</a>,
-          <a href="#install-codex">Codex</a>, or <a href="#install-pi">Pi</a>.
-        </p>
-
-        <section class="install-channel" id="install-claude-code">
-          <h3>Claude Code</h3>
-          <p class="section-intro">
-            Install the plugin from inside Claude Code. Have <code>python3</code>
-            available for hooks and overlay commands.
-          </p>
-          <div class="install-block">
-            <div class="install-step">
-              <header>
-                <h4>1. Add the marketplace</h4>
-                <button type="button" class="copy-btn" data-copy="install-marketplace">
-                  Copy
-                </button>
-              </header>
-              <pre id="install-marketplace"><code>/plugin marketplace add DeliberateCode/System2</code></pre>
-            </div>
-            <div class="install-step">
-              <header>
-                <h4>2. Install the plugin</h4>
-                <button type="button" class="copy-btn" data-copy="install-plugin">
-                  Copy
-                </button>
-              </header>
-              <pre id="install-plugin"><code>/plugin install system2@system2-marketplace</code></pre>
-            </div>
-            <div class="install-step">
-              <header>
-                <h4>3. Restart and initialize your project</h4>
-                <button type="button" class="copy-btn" data-copy="install-init">
-                  Copy
-                </button>
-              </header>
-              <pre id="install-init"><code>/system2:init</code></pre>
-              <p class="install-step-note">
-                Restart Claude Code, open your project, and run this command once
-                to write the workflow instructions to <code>CLAUDE.md</code>.
-                Restart again to load them, then describe your task.
-              </p>
-            </div>
-            <div class="install-step">
-              <header>
-                <h4>Alternative to steps 1 and 2: Claude Code terminal installer</h4>
-                <button type="button" class="copy-btn" data-copy="install-oneliner">
-                  Copy
-                </button>
-              </header>
-              <pre id="install-oneliner"><code>curl -fsSL https://deliberatecode.github.io/system2/install.sh | bash</code></pre>
-            </div>
+      <section class="section section-band" id="harnesses">
+        <div class="wrap">
+          <p class="section-label">Choose a harness</p>
+          <h2 class="section-title">One workflow, honest differences.</h2>
+          <div class="table-scroll">
+            <table class="comparison-table">
+              <thead>
+                <tr><th scope="col">Harness</th><th scope="col">Start command</th><th scope="col">Specialist execution</th><th scope="col">Important boundary</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Claude Code</th><td><code>/system2:run &lt;task&gt;</code></td><td>Native subagents</td><td>Plugin hooks and role restrictions supplement Claude Code permissions.</td></tr>
+                <tr><th scope="row">Codex</th><td><code>$system2:system2 &lt;task&gt;</code></td><td>Native subagent threads</td><td>Workflow gates are instructions; Codex sandbox and approvals remain authoritative.</td></tr>
+                <tr><th scope="row">Pi</th><td><code>/system2 &lt;task&gt;</code></td><td>Separate Pi specialist processes</td><td>A bounded continuation guard helps scheduling; it is not a permission sandbox.</td></tr>
+              </tbody>
+            </table>
           </div>
           <p class="install-note">
-            Check project status with <code>/system2:doctor</code>. See the
-            <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/claude-code.md">Claude Code installation guide</a>
-            for updates and setup in projects with an existing <code>CLAUDE.md</code>.
+            Do not allow multiple agents to edit the same checkout concurrently. See the
+            <a href="https://github.com/DeliberateCode/System2/blob/main/README.md#harness-boundaries">current harness boundaries</a>
+            before relying on host-specific controls.
           </p>
-        </section>
+        </div>
+      </section>
 
-        <section class="install-channel" id="install-codex">
-          <h3>Codex</h3>
-          <p class="section-intro">
-            Install the Codex plugin from your terminal. No separate System2
-            project setup is needed.
+      <section class="section wrap" id="start">
+        <div class="section-heading-grid">
+          <div>
+            <p class="section-label">Get started</p>
+            <h2 class="section-title">Install once. Invoke System2 for a concrete task.</h2>
+          </div>
+          <p class="section-intro section-intro--full">
+            No project initialization is required. Installation exposes commands; an explicit
+            workflow command starts the deliberate process in the current conversation.
           </p>
-          <div class="install-block">
-            <div class="install-step">
-              <header>
-                <h4>Install the plugin</h4>
-                <button type="button" class="copy-btn" data-copy="install-codex-commands">
-                  Copy
-                </button>
-              </header>
-              <pre id="install-codex-commands"><code>codex plugin marketplace add DeliberateCode/System2
+        </div>
+
+        <div class="install-tabs" aria-label="System2 installation by coding agent">
+          <section class="install-channel install-channel--card" id="claude-code">
+            <div class="install-channel__heading">
+              <div><span class="project-card__type">Claude Code</span><h3>Install the plugin</h3></div>
+              <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/claude-code.md">Full guide</a>
+            </div>
+            <p>Run these inside Claude Code, then restart it.</p>
+            <div class="install-step install-step--standalone">
+              <header><h4>Marketplace and plugin</h4><button type="button" class="copy-btn" data-copy="install-claude">Copy</button></header>
+              <pre id="install-claude"><code>/plugin marketplace add DeliberateCode/System2
+/plugin install system2@system2-marketplace</code></pre>
+            </div>
+            <p>Open a project and start explicitly:</p>
+            <div class="command-line"><code>/system2:run &lt;your task&gt;</code></div>
+            <p class="install-note">Have <code>python3</code> available for hooks and overlay commands. <code>/system2:init</code> is retired.</p>
+          </section>
+
+          <section class="install-channel install-channel--card" id="codex">
+            <div class="install-channel__heading">
+              <div><span class="project-card__type">Codex</span><h3>Install the plugin</h3></div>
+              <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/codex.md">Full guide</a>
+            </div>
+            <p>Run these in your terminal, then restart Codex.</p>
+            <div class="install-step install-step--standalone">
+              <header><h4>Marketplace and plugin</h4><button type="button" class="copy-btn" data-copy="install-codex">Copy</button></header>
+              <pre id="install-codex"><code>codex plugin marketplace add DeliberateCode/System2
 codex plugin add system2@system2-marketplace</code></pre>
-              <p class="install-step-note">
-                Restart Codex, open your project, and invoke
-                <code>$system2:system2</code> with your task.
-              </p>
             </div>
-          </div>
-          <p class="install-note">
-            Check project status with <code>$system2:system2-doctor</code>. See the
-            <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/codex.md">Codex installation guide</a>
-            for updates and migration from the hook-based preview.
-          </p>
-        </section>
+            <p>Open a project and invoke the skill:</p>
+            <div class="command-line"><code>$system2:system2 &lt;your task&gt;</code></div>
+            <p class="install-note">Current Codex releases need native subagents enabled. Overlay commands require Python 3.11+.</p>
+          </section>
 
-        <section class="install-channel" id="install-pi">
-          <h3>Pi</h3>
-          <p class="section-intro">
-            Use Pi 1.6.0 or newer. Install the package from your terminal; Pi
-            sets up the System2 specialist automatically when the package loads.
-          </p>
-          <div class="install-block">
-            <div class="install-step">
-              <header>
-                <h4>Install the package</h4>
-                <button type="button" class="copy-btn" data-copy="install-pi-command">
-                  Copy
-                </button>
-              </header>
-              <pre id="install-pi-command"><code>pi install git:github.com/DeliberateCode/System2</code></pre>
-              <p class="install-step-note">
-                Restart Pi or run <code>/reload</code>, then start work in your
-                project with <code>/system2 &lt;your task&gt;</code>.
-              </p>
+          <section class="install-channel install-channel--card" id="pi">
+            <div class="install-channel__heading">
+              <div><span class="project-card__type">Pi</span><h3>Install the package</h3></div>
+              <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/pi.md">Full guide</a>
             </div>
-          </div>
-          <p class="install-note">
-            Check project status with <code>/system2-doctor</code>. See the
-            <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/pi.md">Pi installation guide</a>
-            for updates and migration from the Pi preview.
-          </p>
-        </section>
+            <p>Use Pi 1.6.0 or newer. Run this in your terminal.</p>
+            <div class="install-step install-step--standalone">
+              <header><h4>Package</h4><button type="button" class="copy-btn" data-copy="install-pi">Copy</button></header>
+              <pre id="install-pi"><code>pi install git:github.com/DeliberateCode/System2</code></pre>
+            </div>
+            <p>Restart Pi or run <code>/reload</code>, then start:</p>
+            <div class="command-line"><code>/system2 &lt;your task&gt;</code></div>
+            <p class="install-note">Pi sets up its specialist automatically. Use <code>/system2-setup</code> only to check or retry that setup.</p>
+          </section>
+        </div>
+
+        <div class="next-steps">
+          <article><span>1</span><div><h3>Start with a bounded request</h3><p>Name the outcome, constraints, and important exclusions. System2 will clarify what materially affects the work.</p></div></article>
+          <article><span>2</span><div><h3>Review the planning artifacts</h3><p>Approve, reject, or revise each gate. Skipping a gate is an explicit choice, not an implicit default.</p></div></article>
+          <article><span>3</span><div><h3>Extend only when useful</h3><p>Add a reviewed <a href="/overlays/">overlay</a> for domain guidance; base System2 remains fully usable without one.</p></div></article>
+        </div>
       </section>
     </main>
 
@@ -374,16 +340,9 @@ codex plugin add system2@system2-marketplace</code></pre>
         <ul class="footer-links">
           <li><a href="/">Home</a></li>
           <li><a href="/overlays/">Overlays</a></li>
+          <li><a href="/pi-skills/">Pi Skills</a></li>
           <li><a href="/philosophy/">Philosophy</a></li>
-          <li>
-            <a
-              class="external"
-              href="https://github.com/DeliberateCode/System2"
-              target="_blank"
-              rel="noopener noreferrer"
-              >System2 on GitHub</a
-            >
-          </li>
+          <li><a class="external" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">System2 on GitHub</a></li>
         </ul>
         <p class="footer-meta">System2 is open source under the MIT license.</p>
       </div>

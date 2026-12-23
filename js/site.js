@@ -13,13 +13,15 @@
       if (href === "/") {
         return path === "/";
       }
-      return path === href.replace(/\/$/, "") || path.startsWith(href.replace(/\/$/, "") + "/");
+      var normalized = href.replace(/\/$/, "");
+      return path === normalized || path.startsWith(normalized + "/");
     }
 
     var links = [
       { href: "/", label: "Home" },
       { href: "/system2/", label: "System2" },
       { href: "/overlays/", label: "Overlays" },
+      { href: "/pi-skills/", label: "Pi Skills" },
       { href: "/philosophy/", label: "Philosophy" },
     ];
 
@@ -48,7 +50,7 @@
 
     var ctaLi = document.createElement("li");
     var cta = document.createElement("a");
-    cta.href = "/system2/#install";
+    cta.href = "/system2/#start";
     cta.className = "nav-cta";
     cta.textContent = "Get System2";
     ctaLi.appendChild(cta);
@@ -57,24 +59,51 @@
     navRoot.appendChild(ul);
   }
 
+  function fallbackCopy(text) {
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    var copied = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return copied;
+  }
+
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.setAttribute("aria-live", "polite");
     btn.addEventListener("click", function () {
       var target = document.getElementById(btn.getAttribute("data-copy"));
       if (!target) return;
 
       var text = target.textContent.trim();
-      navigator.clipboard.writeText(text).then(
+      var original = btn.textContent;
+      var copyPromise;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        copyPromise = navigator.clipboard.writeText(text);
+      } else {
+        copyPromise = fallbackCopy(text)
+          ? Promise.resolve()
+          : Promise.reject(new Error("Copy unavailable"));
+      }
+
+      copyPromise.then(
         function () {
-          var label = btn.textContent;
           btn.textContent = "Copied";
           btn.classList.add("copied");
           window.setTimeout(function () {
-            btn.textContent = label;
+            btn.textContent = original;
             btn.classList.remove("copied");
           }, 2000);
         },
         function () {
           btn.textContent = "Select manually";
+          window.setTimeout(function () {
+            btn.textContent = original;
+          }, 2500);
         }
       );
     });
