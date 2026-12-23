@@ -6,12 +6,12 @@
     <title>System2 Overlays — Deliberate Code</title>
     <meta
       name="description"
-      content="Learn how System2 overlays add portable gate, role, and specification guidance, using the current Overlay Template and Design Exploration overlay as worked examples."
+      content="Use the System2 Overlay Template to add project-specific rules, preview them before applying, and see System2 Design Exploration as a worked example."
     />
     <meta property="og:title" content="System2 Overlays — Deliberate Code" />
     <meta
       property="og:description"
-      content="Extend System2 without forking it. Preview, compose, verify, and reuse portable workflow guidance."
+      content="Add project-specific gate questions, role checklists, spec sections, or advisers to System2 without forking it."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://deliberatecode.github.io/overlays/" />
@@ -43,13 +43,13 @@
     <main id="main">
       <section class="page-hero page-hero--split wrap">
         <div>
-          <p class="hero-eyebrow">Portable System2 guidance</p>
+          <p class="hero-eyebrow">Project-specific rules for System2</p>
           <h1>Overlays</h1>
           <p class="hero-lede">
-            Use an overlay when a project needs guidance beyond base
-            <a href="/system2/">System2</a>—for example, a design consultation before
-            Gate 3. Point the compose command at a reviewed local directory, inspect
-            the preview, and apply it to Claude Code, Codex, or Pi.
+            Use an overlay when a project needs rules that base
+            <a href="/system2/">System2</a> does not include—for example, a design
+            consultation before Gate 3. Check the local source, preview exactly what it
+            adds, then apply it to Claude Code, Codex, or Pi.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#try">Preview an overlay</a>
@@ -57,7 +57,7 @@
           </div>
         </div>
         <aside class="definition-panel">
-          <p class="kicker">Overlay, in one sentence</p>
+          <p class="kicker">What an overlay is</p>
           <blockquote>
             A local directory containing <code>system2.overlay.json</code> and the
             Markdown or agent files that manifest references.
@@ -69,28 +69,28 @@
       <section class="section pipeline-section wrap" id="fit">
         <div class="section-heading-grid">
           <div>
-            <p class="section-label">How overlays fit</p>
-            <h2 class="section-title">Additive guidance, not a second workflow.</h2>
+            <p class="section-label">What an overlay can change</p>
+            <h2 class="section-title">Add rules at specific points in System2.</h2>
           </div>
           <p class="section-intro section-intro--full">
-            An overlay contributes at named extension points. Base System2 still owns the
-            pipeline, specialists, approvals, and final user decisions.
+            An overlay can add instructions or an adviser where System2 provides an extension
+            point. It does not replace the workflow, its specialist roles, or your approval gates.
           </p>
         </div>
 
         <div class="overlay-anatomy">
-          <article><span>01</span><h3>Gate consultations</h3><p>Ask a focused question before delegation or after a specialist finishes at Gates 1–5.</p></article>
-          <article><span>02</span><h3>Role guidance</h3><p>Add constraints or review criteria at supported anchors inside existing specialist roles.</p></article>
-          <article><span>03</span><h3>Spec sections</h3><p>Require a named section and purpose in context, requirements, design, tasks, or security artifacts.</p></article>
-          <article><span>04</span><h3>Optional advisers</h3><p>Offer a bounded auxiliary role or advisory source without replacing the primary specialist.</p></article>
+          <article><span>01</span><h3>Ask a question at a gate</h3><p>Add a project-specific check before delegation or after a specialist finishes at Gates 1–5.</p></article>
+          <article><span>02</span><h3>Add a role checklist</h3><p>Give an existing specialist extra constraints or review points at a supported anchor.</p></article>
+          <article><span>03</span><h3>Require a spec section</h3><p>Name a section and its purpose in context, requirements, design, tasks, or security files.</p></article>
+          <article><span>04</span><h3>Offer an extra adviser</h3><p>Add a limited helper role or outside source without replacing the specialist who owns the work.</p></article>
         </div>
 
         <div class="notice">
-          <strong>Guidance is not enforcement.</strong>
+          <strong>An overlay does not grant tools or permissions.</strong>
           <span>
-            Tool, hook, MCP, and permission declarations may be deferred and do not provision
-            capabilities. Claude Code, Codex, and Pi remain responsible for tools, trust,
-            permissions, isolation, and execution.
+            Tool, hook, MCP, and permission declarations may be deferred; they do not install
+            or enable those capabilities. Claude Code, Codex, and Pi still control tools,
+            trust, permissions, isolation, and command execution.
           </span>
         </div>
       </section>
@@ -99,21 +99,21 @@
         <div class="wrap">
           <div class="section-heading-grid">
             <div>
-              <p class="section-label">Composition</p>
-              <h2 class="section-title">Preview first. Apply only what you reviewed.</h2>
+              <p class="section-label">Try an overlay safely</p>
+              <h2 class="section-title">Preview every change before you apply it.</h2>
             </div>
             <p class="section-intro section-intro--full">
-              The compiler validates manifests, resolves ordered contributions, detects
-              structural conflicts and warnings, reports anything deferred, and records the
-              reviewed result for the selected harness.
+              The compiler checks the manifest, puts contributions in order, reports conflicts,
+              warnings, and anything it cannot apply, then records the version you reviewed
+              for the selected harness.
             </p>
           </div>
 
           <ol class="process-line">
-            <li><span>1</span><div><strong>Keep a trusted local source</strong><p>Use the directory containing <code>system2.overlay.json</code>; for these examples, that is <code>plugin/</code>.</p></div></li>
-            <li><span>2</span><div><strong>Run a dry preview</strong><p>Review overlay identity, versions, applied contributions, conflicts, warnings, deferred items, and planned files.</p></div></li>
-            <li><span>3</span><div><strong>Apply after confirmation</strong><p>Repeat without <code>--dry-run</code>. A write request still shows a preview before changing project state.</p></div></li>
-            <li><span>4</span><div><strong>Start a fresh workflow</strong><p>Run doctor, open a fresh conversation, and invoke System2 explicitly for the real task.</p></div></li>
+            <li><span>1</span><div><strong>Keep the source on local disk</strong><p>Use the directory containing <code>system2.overlay.json</code>; in these examples, that is <code>plugin/</code>.</p></div></li>
+            <li><span>2</span><div><strong>Preview it</strong><p>Check the overlay name and version, contributions, conflicts, warnings, deferred items, and planned files.</p></div></li>
+            <li><span>3</span><div><strong>Apply it</strong><p>Repeat the command without <code>--dry-run</code>. You still see a final preview before any project files change.</p></div></li>
+            <li><span>4</span><div><strong>Start a new System2 run</strong><p>Run doctor, open a fresh conversation, and invoke System2 for the real task.</p></div></li>
           </ol>
         </div>
       </section>
@@ -121,11 +121,11 @@
       <section class="section wrap" id="template">
         <div class="example-header">
           <div>
-            <span class="project-card__type">Authoring starting point</span>
+            <span class="project-card__type">Start your own overlay</span>
             <h2>System2 Overlay Template</h2>
             <p>
-              The current starter is intentionally small. It follows one portable rule
-              through planning, execution, and review: a rollback plan is not evidence that
+              The starter is small on purpose. It carries one rule through planning,
+              implementation, and review: writing a rollback plan does not prove that
               recovery works.
             </p>
           </div>
@@ -133,16 +133,16 @@
         </div>
 
         <div class="worked-flow" aria-label="Rollback evidence overlay flow">
-          <article><span>Gate 4</span><h3>Plan the evidence</h3><p>For persisted-data work, name the recovery check and its expected observable result.</p></article>
+          <article><span>Gate 4</span><h3>Say how you will test recovery</h3><p>For persisted-data work, name the recovery check and the result you expect to see.</p></article>
           <span class="worked-flow__arrow" aria-hidden="true">→</span>
-          <article><span>Executor</span><h3>Record what happened</h3><p>Report the observed result and evidence location—or state why the check did not run.</p></article>
+          <article><span>Executor</span><h3>Run it and record the result</h3><p>Report what happened and where to find the output—or say why the check did not run.</p></article>
           <span class="worked-flow__arrow" aria-hidden="true">→</span>
-          <article><span>Reviewer</span><h3>Compare plan and result</h3><p>Distinguish missing evidence, a failed recovery path, and an untested one.</p></article>
+          <article><span>Reviewer</span><h3>Compare the plan with the result</h3><p>Call out missing evidence, a failed recovery path, or a path that was never tested.</p></article>
         </div>
 
         <div class="two-column-notes">
           <article>
-            <h3>What the starter demonstrates</h3>
+            <h3>What this example includes</h3>
             <ul class="check-list">
               <li>An orchestrator principle</li>
               <li>A Gate 4 post-completion consultation</li>
@@ -152,11 +152,11 @@
             </ul>
           </article>
           <article>
-            <h3>What to use for exhaustive reference</h3>
+            <h3>Where to find every manifest option</h3>
             <p>
-              The repository's separate <code>examples/schema-reference/</code> overlay shows
-              every contribution type and all supported role anchors. It is reference material,
-              not a recommendation to fill every extension point.
+              The separate <code>examples/schema-reference/</code> overlay shows every
+              contribution type and supported role anchor. Use it as a lookup, not as a reason
+              to fill every extension point.
             </p>
             <a href="https://github.com/DeliberateCode/System2-OverlayTemplate/tree/main/examples/schema-reference">Browse the schema reference <span aria-hidden="true">→</span></a>
           </article>
@@ -167,12 +167,12 @@
         <div class="wrap">
           <div class="example-header">
             <div>
-              <span class="project-card__type">Priority worked example</span>
+              <span class="project-card__type">Worked example</span>
               <h2>System2 Design Exploration</h2>
               <p>
-                Optional divergent architecture exploration after Gate 2 and before the
-                design architect drafts <code>spec/design.md</code>. It adds no gate, no required
-                artifact, and no second design owner.
+                Add this when the requirements allow more than one credible architecture.
+                Between Gate 2 and Gate 3, it asks for independent proposals before the design
+                architect writes <code>spec/design.md</code>. It adds no gate or required file.
               </p>
             </div>
             <a class="btn btn-primary external" href="https://github.com/DeliberateCode/System2-Design-Exploration" target="_blank" rel="noopener noreferrer">Open Design Exploration</a>
@@ -180,39 +180,40 @@
 
           <div class="design-example-grid">
             <article class="design-example-card">
-              <span class="card-index">Eligibility</span>
-              <h3>Use it for a material choice</h3>
+              <span class="card-index">When to use it</span>
+              <h3>Use it only when the architecture choice matters</h3>
               <p>
-                Explore only when approved requirements support at least two plausible
-                architectures that differ materially in boundaries, interfaces, data models,
-                migration paths, or operations—and the decision is consequential or costly to reverse.
+                The approved requirements should allow at least two plausible architectures
+                with real differences in boundaries, interfaces, data models, migration, or
+                operations. The choice should also be important or costly to reverse.
               </p>
             </article>
             <article class="design-example-card">
-              <span class="card-index">Blind round</span>
-              <h3>Request independent candidates</h3>
+              <span class="card-index">What runs</span>
+              <h3>Ask for two independent proposals</h3>
               <p>
-                The lead uses two read-only <code>design-explorer</code> runs by default and at
-                most three. Each gets the same approved context and requirements, but a distinct
-                hypothesis. Explorers do not see, debate, or vote on each other's proposals.
+                The lead starts two read-only <code>design-explorer</code> runs by default and
+                never more than three. Each sees the same approved context and requirements,
+                but starts from a different hypothesis. They do not see or vote on each other's work.
               </p>
             </article>
             <article class="design-example-card">
-              <span class="card-index">Synthesis</span>
-              <h3>Keep one architect and one approver</h3>
+              <span class="card-index">What happens next</span>
+              <h3>The design architect chooses and explains</h3>
               <p>
-                The design architect weighs complete candidates against the approved contract,
-                writes one coherent design in its own words, and explains rejections under
-                Alternatives Considered. Only the user approves Gate 3.
+                The design architect compares the complete proposals with the approved
+                requirements, writes one design in its own words, and records rejected options
+                under Alternatives Considered. You still approve Gate 3.
               </p>
             </article>
           </div>
 
           <div class="notice notice--accent">
-            <strong>Skip it when exploration would be theatre.</strong>
+            <strong>Skip it for routine work.</strong>
             <span>
-              Narrow fixes, routine maintenance, incomplete requirements, dictated designs,
-              low-risk reversible choices, and mostly sequential work do not benefit from extra proposals.
+              Narrow fixes, maintenance, incomplete requirements, a design that is already
+              fixed, low-risk choices that are easy to reverse, and mostly sequential work do
+              not need extra proposals.
             </span>
           </div>
         </div>
@@ -221,12 +222,12 @@
       <section class="section wrap" id="try">
         <div class="section-heading-grid">
           <div>
-            <p class="section-label">Try an overlay</p>
-            <h2 class="section-title">Preview the local <code>plugin/</code> directory.</h2>
+            <p class="section-label">Commands</p>
+            <h2 class="section-title">Preview an overlay from its <code>plugin/</code> directory.</h2>
           </div>
           <p class="section-intro section-intro--full">
-            Install base System2 first. Run these commands in the coding agent, from a
-            separate trusted target project. Replace the path with the absolute path to the
+            Install base System2 first. In a separate target project you trust, run the
+            command for your coding agent. Replace the example with the absolute path to the
             overlay's <code>plugin/</code> directory.
           </p>
         </div>
@@ -257,13 +258,13 @@
         <div class="wrap">
           <div class="section-heading-grid">
             <div>
-              <p class="section-label">Reuse reviewed sets</p>
-              <h2 class="section-title">Profiles remember overlay paths. A default selects one for new workflows.</h2>
+              <p class="section-label">Reuse a setup</p>
+              <h2 class="section-title">Save a set of overlay paths as a profile.</h2>
             </div>
             <p class="section-intro section-intro--full">
-              Profiles live in <code>~/.system2/profiles.json</code> and are shared by supported
-              harnesses using the same home directory. Saving a profile does not apply it;
-              choosing a default does not write a project composition.
+              Profiles live in <code>~/.system2/profiles.json</code>. Supported harnesses that
+              use the same home directory can share them. Saving a profile does not apply it,
+              and choosing a default does not write anything into the project.
             </p>
           </div>
 
@@ -272,28 +273,28 @@
               <pre><span class="comment"># Save a local overlay path as a named profile</span>
 /system2:compose create design /absolute/path/to/System2-Design-Exploration/plugin
 
-<span class="comment"># Review and select it for eligible new workflows</span>
+<span class="comment"># Review it and make it the default for new System2 runs</span>
 /system2:compose --set-default design
 
-<span class="comment"># Inspect the choice and predicted source</span>
+<span class="comment"># Check which source System2 will use</span>
 /system2:profile --default
 /system2:doctor --default
 
-<span class="comment"># Start a new workflow with inherited guidance</span>
+<span class="comment"># Start a new System2 run with this profile</span>
 /system2:run Design an import queue that can resume interrupted uploads</pre>
             </div>
             <div class="profile-notes">
-              <h3>Selection precedence stays explicit</h3>
+              <h3>Which source System2 uses</h3>
               <ol>
-                <li>A verified project composition for that harness wins.</li>
-                <li>A project or harness opt-out uses base System2.</li>
+                <li>If the project already has a valid composition for that harness, System2 uses it.</li>
+                <li>If the project or harness opts out, System2 uses base System2.</li>
                 <li>A leading <code>--no-default</code> skips inheritance for one new run.</li>
-                <li>Otherwise the reviewed shared default is verified and applied in memory.</li>
+                <li>Otherwise System2 verifies the reviewed shared default and applies it in memory.</li>
               </ol>
               <p>
-                Changed overlay content requires fresh review. Missing or invalid sources stop
-                selection instead of silently falling back. A profile is not a copy of the overlay;
-                keep its trusted source path available.
+                If the overlay files change, review them again. A missing or invalid source
+                stops the run instead of falling back silently. A profile stores a path, not a
+                copy of the overlay, so keep that trusted source available.
               </p>
             </div>
           </div>
@@ -311,7 +312,7 @@
           <li><a href="/philosophy/">Philosophy</a></li>
           <li><a class="external" href="https://github.com/DeliberateCode/System2-OverlayTemplate" target="_blank" rel="noopener noreferrer">Overlay Template</a></li>
         </ul>
-        <p class="footer-meta">Start with the template; use Design Exploration as the current priority example.</p>
+        <p class="footer-meta">Start with the template; see Design Exploration for a complete example.</p>
       </div>
     </footer>
   </body>

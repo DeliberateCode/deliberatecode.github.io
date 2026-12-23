@@ -6,12 +6,12 @@
     <title>System2 — Deliberate Code</title>
     <meta
       name="description"
-      content="System2 is an explicit, spec-driven engineering workflow with 13 specialist roles, approval gates, specification auditing, cross-language quality checks, and support for Claude Code, Codex, and Pi."
+      content="System2 turns a software task into specs you can review, an approved task list, an implemented change, and a record of the checks that ran in Claude Code, Codex, or Pi."
     />
     <meta property="og:title" content="System2 — Deliberate Code" />
     <meta
       property="og:description"
-      content="Give System2 a software task, review its specifications, let specialist agents implement and check it, and approve whether it ships."
+      content="Give System2 a software task, review the plan, let specialist agents implement and check it, then inspect the diff and decide whether it is ready."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://deliberatecode.github.io/system2/" />
@@ -46,10 +46,9 @@
           <p class="hero-eyebrow">Claude Code · Codex · Pi</p>
           <h1>System2</h1>
           <p class="hero-lede">
-            Give System2 a concrete software task. It helps you define the scope,
-            produces specifications you can review, delegates implementation to
-            specialist agents, runs relevant checks, and stops for your approval
-            before the change ships.
+            Give System2 a concrete software task. It writes the context, requirements,
+            design, and task list for you to review. Once you approve the plan, specialist
+            agents implement it, run the checks, and bring back the diff and any open risks.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#start">Install and start</a>
@@ -59,7 +58,7 @@
         <aside class="stat-panel" aria-label="System2 at a glance">
           <div><strong>13</strong><span>specialist roles</span></div>
           <div><strong>6</strong><span>human approval gates</span></div>
-          <div><strong>5</strong><span>quality ecosystems</span></div>
+          <div><strong>5</strong><span>language toolchains</span></div>
           <div><strong>3</strong><span>supported harnesses</span></div>
         </aside>
       </section>
@@ -67,13 +66,13 @@
       <section class="section pipeline-section wrap" id="workflow">
         <div class="section-heading-grid">
           <div>
-            <p class="section-label">Workflow</p>
-            <h2 class="section-title">A visible contract from scope to ship.</h2>
+            <p class="section-label">What happens</p>
+            <h2 class="section-title">You review the plan before implementation starts.</h2>
           </div>
           <p class="section-intro section-intro--full">
-            System2 is explicitly invoked for a task. It proposes the next artifact or
-            action, delegates bounded specialist work, and pauses for the decisions that
-            belong to the user—not after every internal step.
+            System2 starts only when you invoke it for a task. It takes the plan through one
+            approval stage at a time. After you approve the task list, it can run the approved
+            work without asking again after every agent handoff.
           </p>
         </div>
 
@@ -83,18 +82,17 @@
           <li class="pipeline-step"><span class="gate">Gate 2</span><strong>Requirements</strong><span>Testable behavior and acceptance</span></li>
           <li class="pipeline-step"><span class="gate">Gate 3</span><strong>Design</strong><span>Architecture, interfaces, failure modes</span></li>
           <li class="pipeline-step"><span class="gate">Gate 4</span><strong>Tasks</strong><span>Ordered plan, preceded by spec audit</span></li>
-          <li class="pipeline-step"><span class="gate">Authorized loop</span><strong>Implementation</strong><span>Runnable tasks and bounded corrections</span></li>
-          <li class="pipeline-step"><span class="gate">Evidence</span><strong>Verification</strong><span>Tests, security, evals, docs, review</span></li>
-          <li class="pipeline-step"><span class="gate">Gate 5</span><strong>Ship</strong><span>Final diff, outcomes, risks, decision</span></li>
+          <li class="pipeline-step"><span class="gate">After Gate 4</span><strong>Implementation</strong><span>Run approved tasks; fix in-scope failures</span></li>
+          <li class="pipeline-step"><span class="gate">Before Gate 5</span><strong>Verification</strong><span>Tests, security, evals, docs, review</span></li>
+          <li class="pipeline-step"><span class="gate">Gate 5</span><strong>Final review</strong><span>Diff, check results, risks, decision</span></li>
         </ol>
 
         <div class="notice notice--accent">
-          <strong>Approval is scoped.</strong>
+          <strong>Approving the task list does not approve unrelated work.</strong>
           <span>
-            A bare System2 invocation activates the workflow; it does not authorize arbitrary
-            repository work. Once an approved task plan is authorized, routine implementation,
-            verification, and in-scope fixes continue without asking “should I continue?” after
-            every batch.
+            Starting System2 does not give it free rein over the repository. After Gate 4,
+            it may implement the approved tasks, run their checks, and fix failures that stay
+            within scope. Anything outside that plan needs a new decision.
           </span>
         </div>
       </section>
@@ -103,69 +101,69 @@
         <div class="wrap">
           <div class="section-heading-grid">
             <div>
-              <p class="section-label">In practice</p>
-              <h2 class="section-title">What System2 does today.</h2>
+              <p class="section-label">What is included</p>
+              <h2 class="section-title">It can audit the specs, run the tasks, and report the checks.</h2>
             </div>
             <p class="section-intro section-intro--full">
-              The current implementation covers planning, execution, evidence, correction,
-              and extension. The active coding harness still controls tools, permissions,
-              trust, sandboxes, and command execution.
+              The same workflow runs in Claude Code, Codex, and Pi. The coding agent you use
+              still decides which tools may run, what needs permission, and how the checkout
+              is isolated.
             </p>
           </div>
 
           <div class="capability-grid">
             <article class="capability-card">
               <span class="capability-icon" aria-hidden="true">↳</span>
-              <h3>Explicit opt-in</h3>
+              <h3>System2 runs only when you invoke it</h3>
               <p>
-                Install once, invoke System2 only for the task that needs it. Ordinary
-                conversations stay outside the workflow, and installation does not create or
-                modify project <code>CLAUDE.md</code> or <code>AGENTS.md</code> files.
+                Install it once, then call it only for the tasks that need the full workflow.
+                Ordinary conversations stay ordinary, and installation does not create or
+                change project <code>CLAUDE.md</code> or <code>AGENTS.md</code> files.
               </p>
             </article>
             <article class="capability-card">
               <span class="capability-icon" aria-hidden="true">≡</span>
-              <h3>Durable specs and independent audit</h3>
+              <h3>It can audit the plan before code changes</h3>
               <p>
-                Planning artifacts live under <code>spec/</code>. Before Gate 4, the read-only
-                <code>code-reviewer</code> can audit context, requirements, design, tasks, and
-                referenced contracts for witnessed contradictions and material ambiguity.
+                Planning files live under <code>spec/</code>. Before Gate 4, the read-only
+                <code>code-reviewer</code> can compare the context, requirements, design,
+                task list, and referenced contracts for contradictions or missing decisions.
               </p>
             </article>
             <article class="capability-card">
               <span class="capability-icon" aria-hidden="true">✓</span>
-              <h3>Executable quality policy</h3>
+              <h3>It runs the repository's own quality tools</h3>
               <p>
-                The shared quality runner discovers native tooling for Python, TypeScript,
-                Rust, Java, and C++. It supports fast, task, and deep tiers, explicit evidence
-                states, baselines, waivers, and freshness checks.
+                The quality runner can find native tools for Python, TypeScript, Rust, Java,
+                and C++. It has fast, task, and deep tiers, and records whether each check
+                passed, failed, was skipped, was unavailable, or has gone stale.
               </p>
             </article>
             <article class="capability-card">
               <span class="capability-icon" aria-hidden="true">⟳</span>
-              <h3>Bounded correction paths</h3>
+              <h3>Failures go back to the role that can fix them</h3>
               <p>
-                Findings route to the owner of the earliest mistaken commitment. Local code
-                defects go back to implementation; specification defects go back to the role
-                that owns the affected artifact, with finite retry caps and honest escalation.
+                A code defect goes back to the executor. A bad requirement or design goes
+                back to the role that wrote that file. Retry limits keep the workflow from
+                looping forever; unresolved problems come back to you.
               </p>
             </article>
             <article class="capability-card">
               <span class="capability-icon" aria-hidden="true">＋</span>
-              <h3>Portable overlays and profiles</h3>
+              <h3>Add project rules without forking System2</h3>
               <p>
-                Preview and compose additive workflow guidance without forking System2. Save
-                ordered overlay sets as profiles, or choose a shared default for new workflows
-                across supported harnesses that share the same home directory.
+                An <a href="/overlays/">overlay</a> can add a gate question, role checklist,
+                spec section, or adviser. Preview it before applying it, then save a reviewed
+                set as a profile for supported harnesses that share the same home directory.
               </p>
             </article>
             <article class="capability-card">
               <span class="capability-icon" aria-hidden="true">◎</span>
-              <h3>Clear runtime boundaries</h3>
+              <h3>Your coding agent still controls permissions</h3>
               <p>
                 Claude Code uses native subagents and plugin hooks. Codex uses native subagent
-                threads. Pi uses separate Pi processes plus a bounded continuation guard. None
-                of these replaces host permissions or proves correctness by itself.
+                threads. Pi starts separate Pi processes and uses a continuation guard. None
+                of those mechanisms is a permission sandbox or proof that the result is correct.
               </p>
             </article>
           </div>
@@ -175,19 +173,19 @@
       <section class="section wrap" id="artifacts">
         <div class="section-heading-grid">
           <div>
-            <p class="section-label">Shared evidence</p>
-            <h2 class="section-title">The conversation can end. The engineering record remains.</h2>
+            <p class="section-label">Resume later</p>
+            <h2 class="section-title">Keep the plan and check results in the repository.</h2>
           </div>
           <p class="section-intro section-intro--full">
-            Specs, approval evidence, verification results, the post-execution log, and the
-            current diff let a later session—or a different supported harness—resume without
-            pretending that file existence equals approval.
+            A later session can read the specs, recorded approvals, check results,
+            post-execution log, and current diff. The files show what was planned and run;
+            their presence alone does not mean you approved them.
           </p>
         </div>
 
         <div class="artifact-layout">
           <div class="spec-panel" aria-label="Core System2 specification files">
-            <pre><span class="comment"># Planning contract</span>
+            <pre><span class="comment"># Planning files</span>
 spec/
 ├── context.md               <span class="comment"># goals, constraints, success</span>
 ├── requirements.md          <span class="comment"># testable behavior</span>
@@ -200,18 +198,18 @@ spec/
           </div>
           <div class="artifact-notes">
             <article>
-              <h3>Direct specialist work is available</h3>
+              <h3>You can call one specialist on its own</h3>
               <p>
-                You can request a bounded role—such as a security review, test pass, or
-                specification audit—without starting the full workflow.
+                Ask for a security review, test pass, or specification audit without
+                starting the full workflow.
               </p>
             </article>
             <article>
-              <h3>Switching harnesses is deliberate</h3>
+              <h3>You can resume in another supported harness</h3>
               <p>
-                Open the same checkout, invoke System2 explicitly, and ask it to resume from
-                current specs, recorded approvals, evidence, and diff. Reconfirm approval when
-                the current artifact version cannot be established.
+                Open the same checkout, invoke System2, and ask it to resume from the current
+                specs, approvals, check results, and diff. If it cannot tell which file version
+                you approved, it asks you to approve that stage again.
               </p>
             </article>
           </div>
@@ -244,17 +242,17 @@ spec/
 
       <section class="section section-band" id="harnesses">
         <div class="wrap">
-          <p class="section-label">Choose a harness</p>
-          <h2 class="section-title">One workflow, honest differences.</h2>
+          <p class="section-label">Claude Code, Codex, or Pi</p>
+          <h2 class="section-title">The steps stay the same. Permissions come from your coding agent.</h2>
           <div class="table-scroll">
             <table class="comparison-table">
               <thead>
-                <tr><th scope="col">Harness</th><th scope="col">Start command</th><th scope="col">Specialist execution</th><th scope="col">Important boundary</th></tr>
+                <tr><th scope="col">Harness</th><th scope="col">Start command</th><th scope="col">How roles run</th><th scope="col">What to know</th></tr>
               </thead>
               <tbody>
                 <tr><th scope="row">Claude Code</th><td><code>/system2:run &lt;task&gt;</code></td><td>Native subagents</td><td>Plugin hooks and role restrictions supplement Claude Code permissions.</td></tr>
                 <tr><th scope="row">Codex</th><td><code>$system2:system2 &lt;task&gt;</code></td><td>Native subagent threads</td><td>Workflow gates are instructions; Codex sandbox and approvals remain authoritative.</td></tr>
-                <tr><th scope="row">Pi</th><td><code>/system2 &lt;task&gt;</code></td><td>Separate Pi specialist processes</td><td>A bounded continuation guard helps scheduling; it is not a permission sandbox.</td></tr>
+                <tr><th scope="row">Pi</th><td><code>/system2 &lt;task&gt;</code></td><td>Separate Pi specialist processes</td><td>A continuation guard helps schedule the work; it is not a permission sandbox.</td></tr>
               </tbody>
             </table>
           </div>
@@ -269,12 +267,12 @@ spec/
       <section class="section wrap" id="start">
         <div class="section-heading-grid">
           <div>
-            <p class="section-label">Get started</p>
-            <h2 class="section-title">Install once. Invoke System2 for a concrete task.</h2>
+            <p class="section-label">Install</p>
+            <h2 class="section-title">Choose the command for your coding agent.</h2>
           </div>
           <p class="section-intro section-intro--full">
-            No project initialization is required. Installation exposes commands; an explicit
-            workflow command starts the deliberate process in the current conversation.
+            You do not need to initialize each project. Installation adds the commands;
+            System2 starts only when you run one for a task in the current conversation.
           </p>
         </div>
 
@@ -290,7 +288,7 @@ spec/
               <pre id="install-claude"><code>/plugin marketplace add DeliberateCode/System2
 /plugin install system2@system2-marketplace</code></pre>
             </div>
-            <p>Open a project and start explicitly:</p>
+            <p>Open a project and start System2:</p>
             <div class="command-line"><code>/system2:run &lt;your task&gt;</code></div>
             <p class="install-note">Have <code>python3</code> available for hooks and overlay commands. <code>/system2:init</code> is retired.</p>
           </section>
@@ -328,9 +326,9 @@ codex plugin add system2@system2-marketplace</code></pre>
         </div>
 
         <div class="next-steps">
-          <article><span>1</span><div><h3>Start with a bounded request</h3><p>Name the outcome, constraints, and important exclusions. System2 will clarify what materially affects the work.</p></div></article>
-          <article><span>2</span><div><h3>Review the planning artifacts</h3><p>Approve, reject, or revise each gate. Skipping a gate is an explicit choice, not an implicit default.</p></div></article>
-          <article><span>3</span><div><h3>Extend only when useful</h3><p>Add a reviewed <a href="/overlays/">overlay</a> for domain guidance; base System2 remains fully usable without one.</p></div></article>
+          <article><span>1</span><div><h3>Give it one clear task</h3><p>Name the outcome, constraints, and anything it must not change. System2 will ask about missing details that affect the work.</p></div></article>
+          <article><span>2</span><div><h3>Review each planning stage</h3><p>Approve, reject, or revise the context, requirements, design, and task list. Skipping a gate is your choice.</p></div></article>
+          <article><span>3</span><div><h3>Add an overlay only when needed</h3><p>Use a reviewed <a href="/overlays/">overlay</a> for project-specific rules. Base System2 works without one.</p></div></article>
         </div>
       </section>
     </main>

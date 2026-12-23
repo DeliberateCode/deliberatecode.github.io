@@ -6,12 +6,12 @@
     <title>Deliberate Code — Plan and verify software changes with System2</title>
     <meta
       name="description"
-      content="Give System2 a software task, review its specifications, let specialist agents implement and check the change, and approve whether it ships."
+      content="Give System2 a software task, review the plan, let specialist agents implement and check it, then inspect the diff and decide whether it is ready."
     />
     <meta property="og:title" content="Deliberate Code" />
     <meta
       property="og:description"
-      content="Use System2 to turn a software task into reviewed specifications, specialist implementation, checks that actually ran, and an explicit ship decision."
+      content="Use System2 to turn a software task into a plan you can review, an implemented change, and a clear record of the checks that ran."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://deliberatecode.github.io/" />
@@ -47,9 +47,9 @@
             <p class="hero-eyebrow">System2 for Claude Code, Codex, and Pi</p>
             <h1>Plan, build, and verify a software change with System2.</h1>
             <p class="hero-lede">
-              Describe the task, approve the context, requirements, design, and plan,
-              then let System2 coordinate specialist agents to implement the change,
-              run the relevant checks, and bring the result back for your ship decision.
+              Describe the change you want. Review the context, requirements, design,
+              and task list. Once you approve the plan, System2 coordinates the work,
+              runs the checks, and shows you the diff and any open risks.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="system2/#start">Start with System2</a>
@@ -60,10 +60,10 @@
             <p class="kicker">What you do</p>
             <ol class="compact-steps">
               <li><span>01</span><strong>Describe the task and boundaries</strong></li>
-              <li><span>02</span><strong>Review the proposed specifications</strong></li>
-              <li><span>03</span><strong>Approve the implementation plan</strong></li>
-              <li><span>04</span><strong>Review the checks and specialist findings</strong></li>
-              <li><span>05</span><strong>Decide whether the change should ship</strong></li>
+              <li><span>02</span><strong>Review the requirements and design</strong></li>
+              <li><span>03</span><strong>Approve the task list</strong></li>
+              <li><span>04</span><strong>Read the diff and check results</strong></li>
+              <li><span>05</span><strong>Decide whether the change is ready</strong></li>
             </ol>
             <div class="aside-meta" aria-label="Supported coding agents">
               <span>Claude Code</span><span>Codex</span><span>Pi</span>
@@ -75,33 +75,33 @@
       <section class="section wrap section--tight-top" id="system2">
         <div class="section-heading-grid">
           <div>
-            <p class="section-label">System2 in practice</p>
-            <h2 class="section-title">Turn one software task into a reviewed plan and a verified change.</h2>
+            <p class="section-label">What System2 does</p>
+            <h2 class="section-title">Review the plan before agents start changing code.</h2>
           </div>
           <p class="section-intro section-intro--full">
             Start System2 with the change you want to make. It coordinates 13 specialist
-            roles, writes reviewable artifacts under <code>spec/</code>, pauses at six
-            approval gates, and reports the tests and reviews that actually ran.
+            roles, keeps the plan under <code>spec/</code>, pauses at six approval gates,
+            and reports the tests and reviews that actually ran.
           </p>
         </div>
 
         <article class="product-featured product-featured--expanded">
           <div>
-            <span class="product-badge">Explicitly opt in per task</span>
-            <h3>Plan, build, verify, then ask to ship.</h3>
+            <span class="product-badge">Runs only when you ask</span>
+            <h3>Once the plan is approved, the work keeps moving.</h3>
             <p>
-              System2 now includes specification auditing, an authorized execution
-              loop, cross-language quality checks, bounded correction paths, overlay
-              profiles, and honest harness-specific controls—not just a linear prompt.
+              A read-only audit can catch contradictions before implementation. During
+              the run, the lead moves through coding, tests, reviews, and in-scope fixes,
+              then returns with the results instead of stopping after every step.
             </p>
             <div class="tag-row">
               <span class="tag">13 specialist roles</span>
               <span class="tag">6 approval gates</span>
-              <span class="tag">5 language ecosystems</span>
+              <span class="tag">5 language toolchains</span>
               <span class="tag">MIT licensed</span>
             </div>
             <div class="product-actions">
-              <a class="btn btn-primary" href="system2/">Explore System2</a>
+              <a class="btn btn-primary" href="system2/">Read the System2 guide</a>
               <a class="btn btn-secondary external" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">View source</a>
             </div>
           </div>
@@ -109,34 +109,33 @@
             <span><code>context.md</code><small>why and boundaries</small></span>
             <span><code>requirements.md</code><small>testable behavior</small></span>
             <span><code>design.md</code><small>architecture and failure modes</small></span>
-            <span><code>tasks.md</code><small>ordered authorized work</small></span>
+            <span><code>tasks.md</code><small>ordered implementation steps</small></span>
           </div>
         </article>
 
         <div class="features-grid features-grid--three">
           <article class="feature-card">
             <p class="card-index">01 / Plan</p>
-            <h3>Specs are the shared contract</h3>
+            <h3>The plan lives in the repository</h3>
             <p>
-              Context, requirements, design, and tasks stay visible in the repository.
-              A read-only spec audit checks the chain for contradictions before Gate 4.
+              Context, requirements, design, and tasks stay under <code>spec/</code>.
+              A read-only audit can find contradictions before Gate 4.
             </p>
           </article>
           <article class="feature-card">
             <p class="card-index">02 / Execute</p>
-            <h3>Approval is not a progress tax</h3>
+            <h3>You approve decisions, not every handoff</h3>
             <p>
-              Once the task plan is approved, the lead continues through authorized
-              tasks, required checks, and bounded in-scope fixes without inventing new
-              approval pauses.
+              After Gate 4, the lead can run the approved tasks, check the work, and fix
+              in-scope failures without asking “should I continue?” after each batch.
             </p>
           </article>
           <article class="feature-card">
             <p class="card-index">03 / Verify</p>
-            <h3>Evidence has explicit states</h3>
+            <h3>A missing check never counts as a pass</h3>
             <p>
-              Passed, failed, unavailable, skipped, and stale checks stay distinct.
-              Quality discovery supports Python, TypeScript, Rust, Java, and C++.
+              Passed, failed, unavailable, skipped, and stale remain different results.
+              The quality runner can discover native tools for Python, TypeScript, Rust, Java, and C++.
             </p>
           </article>
         </div>
@@ -146,32 +145,33 @@
         <div class="wrap">
           <div class="section-heading-grid">
             <div>
-              <p class="section-label">Portable extensions</p>
-              <h2 class="section-title">Overlays add guidance without forking System2.</h2>
+              <p class="section-label">Add project-specific rules</p>
+              <h2 class="section-title">Add the gate questions and role checklists your project needs.</h2>
             </div>
             <p class="section-intro section-intro--full">
-              An overlay can add gate consultations, role guidance, spec sections, or
-              optional advisers. Composition is previewed and locked; the coding agent
-              still controls tools, permissions, and execution.
+              An overlay can ask an extra question at a gate, add a role checklist,
+              require a spec section, or offer an adviser. You preview the exact changes
+              before applying them. Your coding agent still controls tools and permissions.
             </p>
           </div>
 
           <div class="project-grid project-grid--two">
             <article class="project-card">
-              <span class="project-card__type">Start here</span>
+              <span class="project-card__type">For authors</span>
               <h3>Overlay Template</h3>
               <p>
-                A compact, portable worked example built around rollback evidence for
-                persisted-data changes, plus a separate schema reference for authors.
+                Start from a small example that asks for real rollback evidence on
+                persisted-data changes. A separate schema reference covers every extension point.
               </p>
-              <a href="overlays/#template">Understand the template <span aria-hidden="true">→</span></a>
+              <a href="overlays/#template">See how the template works <span aria-hidden="true">→</span></a>
             </article>
             <article class="project-card project-card--accent">
-              <span class="project-card__type">Priority example</span>
+              <span class="project-card__type">Worked example</span>
               <h3>Design Exploration</h3>
               <p>
-                Optionally compares two or three blind, read-only architecture proposals
-                before Gate 3, while leaving the design architect and the user in charge.
+                When a design choice has real alternatives, run two or three blind,
+                read-only proposals before Gate 3. The design architect still writes the design,
+                and you still approve it.
               </p>
               <a href="overlays/#design-exploration">See the worked example <span aria-hidden="true">→</span></a>
             </article>
@@ -182,13 +182,13 @@
       <section class="section wrap" id="pi-skills">
         <div class="section-heading-grid">
           <div>
-            <p class="section-label">Focused Pi utilities</p>
-            <h2 class="section-title">Use a deliberate tool only when the moment calls for it.</h2>
+            <p class="section-label">Three Pi skills</p>
+            <h2 class="section-title">Question the task, get a second opinion, or try another pass.</h2>
           </div>
           <p class="section-intro section-intro--full">
-            System2-Pi-Skills is a separate Pi package. It can challenge an assignment
-            in the current conversation, request a fresh read-only opinion, or run a
-            bounded sequence of fresh editing passes.
+            System2-Pi-Skills is a separate Pi package. Use it to question an assignment
+            before acting, ask a fresh read-only worker to inspect something, or give one
+            approved edit a few fresh passes.
           </p>
         </div>
 
@@ -196,17 +196,17 @@
           <article class="utility-card">
             <code>/skill:deliberate-inquiry</code>
             <h3>Test the premise</h3>
-            <p>Resolve the questions that could change the decision before acting. No worker is required.</p>
+            <p>Ask whether the proposed solution solves the real problem before you start. No worker is required.</p>
           </article>
           <article class="utility-card">
             <code>/skill:consult</code>
             <h3>Get a fresh opinion</h3>
-            <p>Launch one inspection-only Pi worker for independent analysis, optionally with another configured model.</p>
+            <p>Ask one fresh, read-only Pi worker to inspect the files and report what it finds.</p>
           </article>
           <article class="utility-card">
             <code>/skill:stateless-loop</code>
-            <h3>Iterate with fresh passes</h3>
-            <p>Run sequential fresh workers on one authorized change, optionally checking the same fixed command after each pass.</p>
+            <h3>Give the edit another fresh pass</h3>
+            <p>Let fresh workers take turns on one approved change and run the same check after each pass.</p>
           </article>
         </div>
         <div class="section-actions">
