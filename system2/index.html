@@ -6,7 +6,7 @@
     <title>System2 — Deliberate Code</title>
     <meta
       name="description"
-      content="System2 turns a software task into specs you can review, an approved task list, an implemented change, and a record of the checks that ran in Claude Code, Codex, or Pi."
+      content="System2 turns a software task into specs you can review, an approved task list, an implemented change, and a record of the checks that ran in Claude Code, Codex, Pi, or Antigravity."
     />
     <meta property="og:title" content="System2 — Deliberate Code" />
     <meta
@@ -43,7 +43,7 @@
     <main id="main">
       <section class="page-hero page-hero--split wrap">
         <div>
-          <p class="hero-eyebrow">Claude Code · Codex · Pi</p>
+          <p class="hero-eyebrow">Claude Code · Codex · Pi · Antigravity</p>
           <h1>System2</h1>
           <p class="hero-lede">
             Give System2 a concrete software task. It writes the context, requirements,
@@ -59,7 +59,7 @@
           <div><strong>13</strong><span>specialist roles</span></div>
           <div><strong>6</strong><span>human approval gates</span></div>
           <div><strong>5</strong><span>language toolchains</span></div>
-          <div><strong>3</strong><span>supported harnesses</span></div>
+          <div><strong>4</strong><span>supported harnesses</span></div>
         </aside>
       </section>
 
@@ -105,9 +105,9 @@
               <h2 class="section-title">It can audit the specs, run the tasks, and report the checks.</h2>
             </div>
             <p class="section-intro section-intro--full">
-              The same workflow runs in Claude Code, Codex, and Pi. The coding agent you use
-              still decides which tools may run, what needs permission, and how the checkout
-              is isolated.
+              The same workflow runs in Claude Code, Codex, Pi, and Antigravity. The coding
+              agent you use still decides which tools may run, what needs permission, and
+              how the checkout is isolated.
             </p>
           </div>
 
@@ -162,8 +162,10 @@
               <h3>Your coding agent still controls permissions</h3>
               <p>
                 Claude Code uses native subagents and plugin hooks. Codex uses native subagent
-                threads. Pi starts separate Pi processes and uses a continuation guard. None
-                of those mechanisms is a permission sandbox or proof that the result is correct.
+                threads. Pi starts separate Pi processes and uses a continuation guard.
+                Antigravity extends its base orchestrator with plugin skills and delegates to
+                native plugin subagents. None of those mechanisms is a permission sandbox or
+                proof that the result is correct.
               </p>
             </article>
           </div>
@@ -242,7 +244,7 @@ spec/
 
       <section class="section section-band" id="harnesses">
         <div class="wrap">
-          <p class="section-label">Claude Code, Codex, or Pi</p>
+          <p class="section-label">Claude Code, Codex, Pi, or Antigravity</p>
           <h2 class="section-title">The steps stay the same. Permissions come from your coding agent.</h2>
           <div class="table-scroll">
             <table class="comparison-table">
@@ -253,6 +255,7 @@ spec/
                 <tr><th scope="row">Claude Code</th><td><code>/system2:run &lt;task&gt;</code></td><td>Native subagents</td><td>Plugin hooks and role restrictions supplement Claude Code permissions.</td></tr>
                 <tr><th scope="row">Codex</th><td><code>$system2:system2 &lt;task&gt;</code></td><td>Native subagent threads</td><td>Workflow gates are instructions; Codex sandbox and approvals remain authoritative.</td></tr>
                 <tr><th scope="row">Pi</th><td><code>/system2 &lt;task&gt;</code></td><td>Separate Pi specialist processes</td><td>A continuation guard helps schedule the work; it is not a permission sandbox.</td></tr>
+                <tr><th scope="row">Antigravity</th><td><code>/system2 &lt;task&gt;</code></td><td>Native plugin subagents</td><td>Workflow gates are instructions; Antigravity sandbox, approvals, and subagent tool lists remain authoritative.</td></tr>
               </tbody>
             </table>
           </div>
@@ -322,6 +325,21 @@ codex plugin add system2@system2-marketplace</code></pre>
             <p>Restart Pi or run <code>/reload</code>, then start:</p>
             <div class="command-line"><code>/system2 &lt;your task&gt;</code></div>
             <p class="install-note">Pi sets up its specialist automatically. Use <code>/system2-setup</code> only to check or retry that setup.</p>
+          </section>
+
+          <section class="install-channel install-channel--card" id="antigravity">
+            <div class="install-channel__heading">
+              <div><span class="project-card__type">Antigravity</span><h3>Install the plugin</h3></div>
+              <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/antigravity.md">Full guide</a>
+            </div>
+            <p>Run this in your terminal (syncs with Antigravity App and <code>agy</code> CLI).</p>
+            <div class="install-step install-step--standalone">
+              <header><h4>CLI install</h4><button type="button" class="copy-btn" data-copy="install-antigravity">Copy</button></header>
+              <pre id="install-antigravity"><code>agy plugin install https://github.com/DeliberateCode/System2/tree/main/distributions/antigravity</code></pre>
+            </div>
+            <p>Open a project and start System2:</p>
+            <div class="command-line"><code>/system2 &lt;your task&gt;</code></div>
+            <p class="install-note">See the full guide for manual installation without the CLI. Overlay commands require Python 3.11+.</p>
           </section>
         </div>
 

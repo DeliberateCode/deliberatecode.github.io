@@ -49,7 +49,7 @@
             Use an overlay when a project needs rules that base
             <a href="/system2/">System2</a> does not include—for example, a design
             consultation before Gate 3. Check the local source, preview exactly what it
-            adds, then apply it to Claude Code, Codex, or Pi.
+            adds, then apply it to Claude Code, Codex, Pi, or Antigravity.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#try">Preview an overlay</a>
@@ -62,7 +62,7 @@
             A local directory containing <code>system2.overlay.json</code> and the
             Markdown or agent files that manifest references.
           </blockquote>
-          <p>System2 validates and composes it for Claude Code, Codex, or Pi.</p>
+          <p>System2 validates and composes it for Claude Code, Codex, Pi, or Antigravity.</p>
         </aside>
       </section>
 
@@ -89,7 +89,7 @@
           <strong>An overlay does not grant tools or permissions.</strong>
           <span>
             Tool, hook, MCP, and permission declarations may be deferred; they do not install
-            or enable those capabilities. Claude Code, Codex, and Pi still control tools,
+            or enable those capabilities. Claude Code, Codex, Pi, and Antigravity still control tools,
             trust, permissions, isolation, and command execution.
           </span>
         </div>
@@ -246,10 +246,14 @@
             <div><span>Pi</span><button type="button" class="copy-btn" data-copy="overlay-pi">Copy</button></div>
             <pre id="overlay-pi"><code>/system2-compose --dry-run /absolute/path/to/overlay/plugin</code></pre>
           </article>
+          <article class="command-card">
+            <div><span>Antigravity</span><button type="button" class="copy-btn" data-copy="overlay-antigravity">Copy</button></div>
+            <pre id="overlay-antigravity"><code>/system2-compose --dry-run /absolute/path/to/overlay/plugin</code></pre>
+          </article>
         </div>
         <p class="install-note">
           To apply, repeat the same command without <code>--dry-run</code>, review the write
-          preview, and approve. Codex and Pi overlay commands require Python 3.11 or newer.
+          preview, and approve. Codex, Pi, and Antigravity overlay commands require Python 3.11 or newer.
           See the current
           <a href="https://github.com/DeliberateCode/System2/blob/main/docs/overlays.md">System2 overlay documentation</a>.
         </p>
