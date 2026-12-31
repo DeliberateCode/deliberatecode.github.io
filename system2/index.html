@@ -6,260 +6,294 @@
     <title>System2 — Deliberate Code</title>
     <meta
       name="description"
-      content="System2 turns a software task into specs you can review, an approved task list, an implemented change, and a record of the checks that ran in Claude Code, Codex, Pi, or Antigravity."
+      content="System2 confirms the scope of a software task, delegates the implementation, runs the checks, and gets an independent review before you decide to ship. For Claude Code, Codex, Pi, and Antigravity."
     />
     <meta property="og:title" content="System2 — Deliberate Code" />
     <meta
       property="og:description"
-      content="Give System2 a software task, review the plan, let specialist agents implement and check it, then inspect the diff and decide whether it is ready."
+      content="Give System2 a software task, confirm the scope, let specialist agents implement and check it, then inspect the diff and evidence and decide whether it is ready."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://deliberatecode.github.io/system2/" />
     <meta property="og:image" content="https://deliberatecode.github.io/assets/apple-touch-icon.png" />
+    <meta name="theme-color" content="#070d16" />
     <link rel="icon" href="../assets/favicon-96.png" type="image/png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/site.css" />
+    <script>document.documentElement.classList.add("js");</script>
     <script src="../js/site.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/">
-          <img class="brand-mark" src="../assets/favicon-96.png" width="36" height="36" alt="" />
-          <span class="brand-text">Deliberate Code</span>
-        </a>
-        <nav class="site-nav" data-site-nav aria-label="Site"></nav>
+      <div class="wrap header-inner">
+        <a class="brand" href="/"><img src="../assets/mark.svg" width="32" height="18" alt="" /><span>Deliberate Code</span></a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Site">
+          <ul>
+            <li><a href="/system2/" aria-current="page">System2</a></li>
+            <li><a href="/overlays/">Overlays</a></li>
+            <li><a href="/philosophy/">Philosophy</a></li>
+            <li><a href="https://github.com/DeliberateCode" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a class="nav-cta" href="#start">Get System2</a></li>
+          </ul>
+        </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="page-hero page-hero--split wrap">
-        <div>
-          <p class="hero-eyebrow">Claude Code · Codex · Pi · Antigravity</p>
-          <h1>System2</h1>
-          <p class="hero-lede">
-            Give System2 a concrete software task. It writes the context, requirements,
-            design, and task list for you to review. Once you approve the plan, specialist
-            agents implement it, run the checks, and bring back the diff and any open risks.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#start">Install and start</a>
-            <a class="btn btn-secondary external" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">Repository</a>
-          </div>
-        </div>
-        <aside class="stat-panel" aria-label="System2 at a glance">
-          <div><strong>13</strong><span>specialist roles</span></div>
-          <div><strong>6</strong><span>human approval gates</span></div>
-          <div><strong>5</strong><span>language toolchains</span></div>
-          <div><strong>4</strong><span>supported harnesses</span></div>
-        </aside>
-      </section>
-
-      <section class="section pipeline-section wrap" id="workflow">
-        <div class="section-heading-grid">
+      <section class="section hero page-hero" aria-labelledby="page-heading">
+        <div class="wrap split">
           <div>
-            <p class="section-label">What happens</p>
-            <h2 class="section-title">You review the plan before implementation starts.</h2>
+            <p class="eyebrow">Claude Code · Codex · Pi · Antigravity</p>
+            <h1 id="page-heading">System2</h1>
+            <p class="lead">
+              Give System2 a concrete software task. It confirms the outcome and scope with you,
+              hands the work to specialist agents, runs the checks, and has an independent reviewer
+              read the result. You get the diff, the check results, and any open risks, then decide
+              whether to ship.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#start">Install and start</a>
+              <a class="btn" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+            </div>
           </div>
-          <p class="section-intro section-intro--full">
-            System2 starts only when you invoke it for a task. It takes the plan through one
-            approval stage at a time. After you approve the task list, it can run the approved
-            work without asking again after every agent handoff.
-          </p>
-        </div>
-
-        <ol class="pipeline-track pipeline-track--detailed">
-          <li class="pipeline-step"><span class="gate">Gate 0</span><strong>Scope</strong><span>Goal, constraints, exclusions, done</span></li>
-          <li class="pipeline-step"><span class="gate">Gate 1</span><strong>Context</strong><span><code>spec/context.md</code></span></li>
-          <li class="pipeline-step"><span class="gate">Gate 2</span><strong>Requirements</strong><span>Testable behavior and acceptance</span></li>
-          <li class="pipeline-step"><span class="gate">Gate 3</span><strong>Design</strong><span>Architecture, interfaces, failure modes</span></li>
-          <li class="pipeline-step"><span class="gate">Gate 4</span><strong>Tasks</strong><span>Ordered plan, preceded by spec audit</span></li>
-          <li class="pipeline-step"><span class="gate">After Gate 4</span><strong>Implementation</strong><span>Run approved tasks; fix in-scope failures</span></li>
-          <li class="pipeline-step"><span class="gate">Before Gate 5</span><strong>Verification</strong><span>Tests, security, evals, docs, review</span></li>
-          <li class="pipeline-step"><span class="gate">Gate 5</span><strong>Final review</strong><span>Diff, check results, risks, decision</span></li>
-        </ol>
-
-        <div class="notice notice--accent">
-          <strong>Approving the task list does not approve unrelated work.</strong>
-          <span>
-            Starting System2 does not give it free rein over the repository. After Gate 4,
-            it may implement the approved tasks, run their checks, and fix failures that stay
-            within scope. Anything outside that plan needs a new decision.
-          </span>
+          <dl class="figures" aria-label="System2 Core 1.7.0 at a glance">
+            <div><dt>approval gates by default<span>Gate 0 confirms scope. Gate 5 approves shipping. Four planning gates sit between them for work that needs them.</span></dt><dd>2</dd></div>
+            <div><dt>specialist roles<span>Used when the change calls for them, or called one at a time.</span></dt><dd>13</dd></div>
+            <div><dt>language toolchains<span>Python, TypeScript, Rust, Java, and C++.</span></dt><dd>5</dd></div>
+            <div><dt>supported harnesses<span>The same gates, roles, and project artifacts on each.</span></dt><dd>4</dd></div>
+          </dl>
         </div>
       </section>
 
-      <section class="section section-band" id="practice">
+      <section class="section" id="workflow" aria-labelledby="workflow-h">
         <div class="wrap">
-          <div class="section-heading-grid">
-            <div>
-              <p class="section-label">What is included</p>
-              <h2 class="section-title">It can audit the specs, run the tasks, and report the checks.</h2>
-            </div>
-            <p class="section-intro section-intro--full">
-              The same workflow runs in Claude Code, Codex, Pi, and Antigravity. The coding
-              agent you use still decides which tools may run, what needs permission, and
-              how the checkout is isolated.
+          <p class="sec-bar"><span>What happens</span><span>Core 1.7.0 default path</span></p>
+          <div class="split split--head">
+            <h2 class="title" id="workflow-h">Scope first. Plan only as much as the work needs.</h2>
+            <p class="lead">
+              System2 starts only when you invoke it for a task. Once you confirm the scope,
+              straightforward work goes directly to implementation. Formal planning is there when you
+              ask for it, or when an irreversible step or a shared contract makes it worth the time.
             </p>
           </div>
 
-          <div class="capability-grid">
-            <article class="capability-card">
-              <span class="capability-icon" aria-hidden="true">↳</span>
+          <figure class="plate" aria-labelledby="fig-path">
+            <figcaption class="plate__head"><span id="fig-path">Fig. 01 // The default path and its optional detour</span></figcaption>
+            <div class="gate-map">
+              <ol class="chain chain--row" role="list">
+                <li class="is-gate"><p class="tag">Gate 0</p><h3>Scope</h3><p>Goal, constraints, exclusions, and what done means.</p></li>
+                <li><p class="tag">executor</p><h3>Implementation</h3><p>Smallest useful working behavior first, then the full authorized scope.</p></li>
+                <li><p class="tag">Checks</p><h3>Verification</h3><p>Targeted tests, quality checks, and any specialist reviews the change calls for.</p></li>
+                <li><p class="tag">code-reviewer</p><h3>Final review</h3><p>An independent, read-only review of the complete change.</p></li>
+                <li class="is-gate"><p class="tag">Gate 5</p><h3>Ship</h3><p>You approve the diff, evidence, and risks, or send it back.</p></li>
+              </ol>
+              <div class="detour">
+                <p class="branch__label">Optional planning · Gates 1–4 conditional</p>
+                <ol>
+                  <li><span>Gate 1</span>Context<code>context.md</code></li>
+                  <li><span>Gate 2</span>Requirements<code>requirements.md</code></li>
+                  <li><span>Gate 3</span>Design<code>design.md</code></li>
+                  <li><span>Gate 4</span>Tasks<code>tasks.md</code></li>
+                </ol>
+              </div>
+              <div class="gate-map__note">
+                <p><strong>Each document stands alone.</strong> Asking for a design does not pull in requirements and a task list.</p>
+                <p><strong>A document is not a gate.</strong> Gates 1–4 apply only when you or a binding obligation requires that approval.</p>
+              </div>
+            </div>
+          </figure>
+
+          <div class="notice">
+            <strong>Confirming the scope does not approve unrelated work.</strong>
+            <p>
+              Starting System2 does not give it free rein over the repository. It may implement the
+              work you authorized, run its checks, and fix failures that stay within scope. Anything
+              outside that needs a new decision.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band-light" id="practice" aria-labelledby="practice-h">
+        <div class="wrap">
+          <p class="sec-bar"><span>What is included</span></p>
+          <div class="split split--head">
+            <h2 class="title" id="practice-h">It does the work, checks it, and tells you what it didn’t check.</h2>
+            <p class="lead">
+              The same workflow runs in Claude Code, Codex, Pi, and Antigravity. The coding agent
+              you use still decides which tools may run, what needs permission, and how the checkout
+              is isolated.
+            </p>
+          </div>
+
+          <div class="rows rows--two">
+            <article>
               <h3>System2 runs only when you invoke it</h3>
               <p>
-                Install it once, then call it only for the tasks that need the full workflow.
-                Ordinary conversations stay ordinary, and installation does not create or
-                change project <code>CLAUDE.md</code> or <code>AGENTS.md</code> files.
+                Install it once, then call it only for the tasks that need it. Ordinary conversations
+                stay ordinary, and installation does not create or change project
+                <code>CLAUDE.md</code> or <code>AGENTS.md</code> files.
               </p>
             </article>
-            <article class="capability-card">
-              <span class="capability-icon" aria-hidden="true">≡</span>
-              <h3>It can audit the plan before code changes</h3>
+            <article>
+              <h3>The outcome you asked for sets the requirements</h3>
               <p>
-                Planning files live under <code>spec/</code>. Before Gate 4, the read-only
-                <code>code-reviewer</code> can compare the context, requirements, design,
-                task list, and referenced contracts for contradictions or missing decisions.
+                An agent’s assumptions and precautions do not become product requirements on their
+                own. Agents may drop commitments they made up themselves, and the final reviewer
+                flags code, abstractions, or dependencies the outcome never needed.
               </p>
             </article>
-            <article class="capability-card">
-              <span class="capability-icon" aria-hidden="true">✓</span>
-              <h3>It runs the repository's own quality tools</h3>
+            <article>
+              <h3>It runs the repository’s own quality tools</h3>
               <p>
-                The quality runner can find native tools for Python, TypeScript, Rust, Java,
-                and C++. It has fast, task, and deep tiers, and records whether each check
-                passed, failed, was skipped, was unavailable, or has gone stale.
+                The quality runner finds native tools for Python, TypeScript, Rust, Java, and C++.
+                It has fast, task, and deep tiers, and it can tell you whether an earlier report has
+                gone stale.
               </p>
             </article>
-            <article class="capability-card">
-              <span class="capability-icon" aria-hidden="true">⟳</span>
-              <h3>Failures go back to the role that can fix them</h3>
+            <article>
+              <h3>Failures go back to their cause</h3>
               <p>
-                A code defect goes back to the executor. A bad requirement or design goes
-                back to the role that wrote that file. Retry limits keep the workflow from
-                looping forever; unresolved problems come back to you.
+                A failure is traced to the code, a test, the environment, the design, or a
+                requirement, and fixed there. After three corrective cycles without progress,
+                System2 stops and brings the problem to you.
               </p>
             </article>
-            <article class="capability-card">
-              <span class="capability-icon" aria-hidden="true">＋</span>
+            <article>
+              <h3>It can audit a plan before code changes</h3>
+              <p>
+                When you commission planning documents, the read-only <code>code-reviewer</code> can
+                compare them for contradictions and missing decisions. The audit is optional
+                evidence, not an approval.
+              </p>
+            </article>
+            <article>
               <h3>Add project rules without forking System2</h3>
               <p>
-                An <a href="/overlays/">overlay</a> can add a gate question, role checklist,
-                spec section, or adviser. Preview it before applying it, then save a reviewed
-                set as a profile for supported harnesses that share the same home directory.
-              </p>
-            </article>
-            <article class="capability-card">
-              <span class="capability-icon" aria-hidden="true">◎</span>
-              <h3>Your coding agent still controls permissions</h3>
-              <p>
-                Claude Code uses native subagents and plugin hooks. Codex uses native subagent
-                threads. Pi starts separate Pi processes and uses a continuation guard.
-                Antigravity extends its base orchestrator with plugin skills and delegates to
-                native plugin subagents. None of those mechanisms is a permission sandbox or
-                proof that the result is correct.
+                An <a href="/overlays/">overlay</a> can add a gate question, role checklist, spec
+                section, or adviser. Preview it before applying it, then save a reviewed set as a
+                profile for supported harnesses that share the same home directory.
               </p>
             </article>
           </div>
+
+          <figure class="plate" style="margin-top: 48px" aria-labelledby="fig-states">
+            <figcaption class="plate__head"><span id="fig-states">Fig. 02 // Six check states, one of which is a pass</span><span>system2 quality</span></figcaption>
+            <dl class="states">
+              <div class="is-pass"><dt>passed</dt><dd>The command succeeded with no failing diagnostics.</dd></div>
+              <div><dt>failed</dt><dd>The command finished and reported failures.</dd></div>
+              <div><dt>errored</dt><dd>It timed out, crashed, or returned a report that could not be read.</dd></div>
+              <div><dt>not_run</dt><dd>It was filtered out, disabled, or explicitly skipped.</dd></div>
+              <div><dt>unavailable</dt><dd>A required tool or dependency is missing.</dd></div>
+              <div><dt>not_applicable</dt><dd>The repository has nothing for this check to act on.</dd></div>
+            </dl>
+          </figure>
         </div>
       </section>
 
-      <section class="section wrap" id="artifacts">
-        <div class="section-heading-grid">
-          <div>
-            <p class="section-label">Resume later</p>
-            <h2 class="section-title">Keep the plan and check results in the repository.</h2>
+      <section class="section" id="artifacts" aria-labelledby="artifacts-h">
+        <div class="wrap">
+          <p class="sec-bar"><span>Resume later</span></p>
+          <div class="split split--head">
+            <h2 class="title" id="artifacts-h">Keep the evidence in the repository.</h2>
+            <p class="lead">
+              A later session can read the diff, the post-execution log, recorded approvals, and any
+              planning files the work called for. The files show what was planned and run; their
+              presence alone does not mean you approved them.
+            </p>
           </div>
-          <p class="section-intro section-intro--full">
-            A later session can read the specs, recorded approvals, check results,
-            post-execution log, and current diff. The files show what was planned and run;
-            their presence alone does not mean you approved them.
-          </p>
-        </div>
 
-        <div class="artifact-layout">
-          <div class="spec-panel" aria-label="Core System2 specification files">
-            <pre><span class="comment"># Planning files</span>
+          <div class="split">
+            <figure class="plate" aria-labelledby="fig-spec">
+              <figcaption class="plate__head"><span id="fig-spec">Fig. 03 // Files under spec/</span></figcaption>
+              <pre class="code code--tree" tabindex="0" role="region" aria-label="Files System2 can write under spec"><code><span class="c"># the record of the run</span>
 spec/
-├── context.md               <span class="comment"># goals, constraints, success</span>
-├── requirements.md          <span class="comment"># testable behavior</span>
-├── design.md                <span class="comment"># architecture and failure modes</span>
-├── interfaces.json          <span class="comment"># public boundaries when applicable</span>
-├── module-boundaries.json   <span class="comment"># allowed dependency directions</span>
-├── tasks.md                 <span class="comment"># order, dependencies, verification</span>
-├── security.md              <span class="comment"># threat model when applicable</span>
-└── post-execution-log.md    <span class="comment"># checks, reviews, limits, outcomes</span></pre>
-          </div>
-          <div class="artifact-notes">
-            <article>
-              <h3>You can call one specialist on its own</h3>
-              <p>
-                Ask for a security review, test pass, or specification audit without
-                starting the full workflow.
-              </p>
-            </article>
-            <article>
-              <h3>You can resume in another supported harness</h3>
-              <p>
-                Open the same checkout, invoke System2, and ask it to resume from the current
-                specs, approvals, check results, and diff. If it cannot tell which file version
-                you approved, it asks you to approve that stage again.
-              </p>
-            </article>
-          </div>
-        </div>
+└── post-execution-log.md   <span class="c"># checks, review</span>
 
-        <details class="agents-details">
-          <summary>See all 13 specialist roles</summary>
-          <div class="agents-table-wrap">
-            <table class="agents-table">
+<span class="c"># only when the work calls for them</span>
+spec/
+├── context.md              <span class="c"># goals, limits</span>
+├── requirements.md         <span class="c"># behavior</span>
+├── design.md               <span class="c"># failure modes</span>
+├── interfaces.json         <span class="c"># boundaries</span>
+├── module-boundaries.json  <span class="c"># dependencies</span>
+├── tasks.md                <span class="c"># order, checks</span>
+└── security.md             <span class="c"># threat model</span></code></pre>
+            </figure>
+            <div class="rows">
+              <article>
+                <h3>You can call one specialist on its own</h3>
+                <p>
+                  Ask for a security review, test pass, or specification audit without starting the
+                  full workflow. The specialist completes that one assignment and stops.
+                </p>
+              </article>
+              <article>
+                <h3>You can resume in another supported harness</h3>
+                <p>
+                  Open the same checkout, invoke System2, and ask it to resume from the current
+                  files, recorded approvals, check results, and diff. If it cannot tell which version
+                  of a file you approved, it asks you to confirm it again.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <details class="disclosure">
+            <summary>See all 13 specialist roles</summary>
+            <table class="table table--roles">
               <thead><tr><th scope="col">Role</th><th scope="col">Primary responsibility</th></tr></thead>
               <tbody>
-                <tr><td><code>repo-governor</code></td><td>Repository topology, commands, conventions, and governance discovery</td></tr>
-                <tr><td><code>spec-coordinator</code></td><td>Context, goals, constraints, invariants, and scope</td></tr>
-                <tr><td><code>requirements-engineer</code></td><td>Testable requirements and corrective requirement deltas</td></tr>
-                <tr><td><code>design-architect</code></td><td>Architecture, interfaces, module boundaries, and failure modes</td></tr>
-                <tr><td><code>task-planner</code></td><td>Ordered tasks, dependencies, write scope, and verification plan</td></tr>
-                <tr><td><code>executor</code></td><td>Small, focused implementation changes within approved scope</td></tr>
-                <tr><td><code>test-engineer</code></td><td>Required verification, test updates, and failure classification</td></tr>
-                <tr><td><code>security-sentinel</code></td><td>Security-sensitive review and threat modeling</td></tr>
-                <tr><td><code>eval-engineer</code></td><td>Behavioral evaluation for agentic or model-dependent changes</td></tr>
-                <tr><td><code>docs-release</code></td><td>User-facing docs, changelogs, and release material</td></tr>
-                <tr><td><code>code-reviewer</code></td><td>Final correctness review, simplification, and spec-audit mode</td></tr>
-                <tr><td><code>postmortem-scribe</code></td><td>Incident analysis and supported follow-up actions</td></tr>
-                <tr><td><code>mcp-toolsmith</code></td><td>MCP tool contract design and review</td></tr>
+                <tr><th scope="row"><code>repo-governor</code></th><td>Repository commands, topology, conventions, and host-configuration recommendations</td></tr>
+                <tr><th scope="row"><code>spec-coordinator</code></th><td>Context, goals, constraints, and success criteria in <code>spec/context.md</code></td></tr>
+                <tr><th scope="row"><code>requirements-engineer</code></th><td>Testable requirements in <code>spec/requirements.md</code></td></tr>
+                <tr><th scope="row"><code>design-architect</code></th><td>Architecture, interfaces, and failure modes in <code>spec/design.md</code></td></tr>
+                <tr><th scope="row"><code>task-planner</code></th><td>An ordered plan in <code>spec/tasks.md</code></td></tr>
+                <tr><th scope="row"><code>executor</code></th><td>Discovery, ordinary reversible design, and small, reviewable changes within the authorized scope</td></tr>
+                <tr><th scope="row"><code>test-engineer</code></th><td>Verification, test updates, and failure classification</td></tr>
+                <tr><th scope="row"><code>security-sentinel</code></th><td>Security-sensitive review and threat modeling</td></tr>
+                <tr><th scope="row"><code>eval-engineer</code></th><td>Evaluation of agentic or model-dependent behavior</td></tr>
+                <tr><th scope="row"><code>docs-release</code></th><td>User-facing docs, changelogs, and release notes</td></tr>
+                <tr><th scope="row"><code>code-reviewer</code></th><td>Final review of correctness, scope, and maintainability, plus simplification and spec-audit modes</td></tr>
+                <tr><th scope="row"><code>postmortem-scribe</code></th><td>Incident postmortems and follow-up actions</td></tr>
+                <tr><th scope="row"><code>mcp-toolsmith</code></th><td>MCP tool design and review</td></tr>
               </tbody>
             </table>
-          </div>
-        </details>
+          </details>
+        </div>
       </section>
 
-      <section class="section section-band" id="harnesses">
+      <section class="section section--raised" id="harnesses" aria-labelledby="harnesses-h">
         <div class="wrap">
-          <p class="section-label">Claude Code, Codex, Pi, or Antigravity</p>
-          <h2 class="section-title">The steps stay the same. Permissions come from your coding agent.</h2>
-          <div class="table-scroll">
-            <table class="comparison-table">
-              <thead>
-                <tr><th scope="col">Harness</th><th scope="col">Start command</th><th scope="col">How roles run</th><th scope="col">What to know</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Claude Code</th><td><code>/system2:run &lt;task&gt;</code></td><td>Native subagents</td><td>Plugin hooks and role restrictions supplement Claude Code permissions.</td></tr>
-                <tr><th scope="row">Codex</th><td><code>$system2:system2 &lt;task&gt;</code></td><td>Native subagent threads</td><td>Workflow gates are instructions; Codex sandbox and approvals remain authoritative.</td></tr>
-                <tr><th scope="row">Pi</th><td><code>/system2 &lt;task&gt;</code></td><td>Separate Pi specialist processes</td><td>A continuation guard helps schedule the work; it is not a permission sandbox.</td></tr>
-                <tr><th scope="row">Antigravity</th><td><code>/system2 &lt;task&gt;</code></td><td>Native plugin subagents</td><td>Workflow gates are instructions; Antigravity sandbox, approvals, and subagent tool lists remain authoritative.</td></tr>
-              </tbody>
-            </table>
+          <p class="sec-bar"><span>Claude Code, Codex, Pi, or Antigravity</span></p>
+          <div class="split split--head">
+            <h2 class="title" id="harnesses-h">The steps stay the same. Permissions come from your coding agent.</h2>
+            <p class="lead">
+              System2 supplies workflow and role guidance. None of the mechanisms below is a
+              permission sandbox or proof that a result is correct.
+            </p>
           </div>
-          <p class="install-note">
+          <table class="table table--stack" role="table" aria-labelledby="harnesses-h">
+            <thead role="rowgroup">
+              <tr role="row"><th scope="col" role="columnheader">Harness</th><th scope="col" role="columnheader">Start command</th><th scope="col" role="columnheader">How roles run</th><th scope="col" role="columnheader">What to know</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Claude Code</th><td role="cell" data-label="Start"><code>/system2:run &lt;task&gt;</code></td><td role="cell" data-label="Roles run as">Native subagents</td><td role="cell" data-label="What to know">Plugin hooks and role restrictions supplement Claude Code permissions.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Codex</th><td role="cell" data-label="Start"><code>$system2:system2 &lt;task&gt;</code></td><td role="cell" data-label="Roles run as">Native subagent threads</td><td role="cell" data-label="What to know">Workflow gates are instructions; the Codex sandbox and approvals remain authoritative.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Pi</th><td role="cell" data-label="Start"><code>/system2 &lt;task&gt;</code></td><td role="cell" data-label="Roles run as">Separate Pi processes</td><td role="cell" data-label="What to know">A continuation guard helps schedule the work; it is not a permission sandbox.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Antigravity</th><td role="cell" data-label="Start"><code>/system2 &lt;task&gt;</code></td><td role="cell" data-label="Roles run as">Native plugin subagents</td><td role="cell" data-label="What to know">Workflow gates are instructions; the Antigravity sandbox, approvals, and tool permissions remain authoritative.</td></tr>
+            </tbody>
+          </table>
+          <p class="note">
             Do not allow multiple agents to edit the same checkout concurrently. See the
             <a href="https://github.com/DeliberateCode/System2/blob/main/README.md#harness-boundaries">current harness boundaries</a>
             before relying on host-specific controls.
@@ -267,101 +301,119 @@ spec/
         </div>
       </section>
 
-      <section class="section wrap" id="start">
-        <div class="section-heading-grid">
-          <div>
-            <p class="section-label">Install</p>
-            <h2 class="section-title">Choose the command for your coding agent.</h2>
+      <section class="section band-light" id="start" aria-labelledby="start-h">
+        <div class="wrap">
+          <p class="sec-bar"><span>Install</span><span>Opt-in on every harness</span></p>
+          <div class="split split--head">
+            <h2 class="title" id="start-h">Choose the command for your coding agent.</h2>
+            <p class="lead">
+              You do not need to initialize each project. Installation adds the commands; System2
+              starts only when you run one for a task in the current conversation.
+            </p>
           </div>
-          <p class="section-intro section-intro--full">
-            You do not need to initialize each project. Installation adds the commands;
-            System2 starts only when you run one for a task in the current conversation.
-          </p>
-        </div>
 
-        <div class="install-tabs" aria-label="System2 installation by coding agent">
-          <section class="install-channel install-channel--card" id="claude-code">
-            <div class="install-channel__heading">
-              <div><span class="project-card__type">Claude Code</span><h3>Install the plugin</h3></div>
-              <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/claude-code.md">Full guide</a>
-            </div>
-            <p>Run these inside Claude Code, then restart it.</p>
-            <div class="install-step install-step--standalone">
-              <header><h4>Marketplace and plugin</h4><button type="button" class="copy-btn" data-copy="install-claude">Copy</button></header>
-              <pre id="install-claude"><code>/plugin marketplace add DeliberateCode/System2
-/plugin install system2@system2-marketplace</code></pre>
-            </div>
-            <p>Open a project and start System2:</p>
-            <div class="command-line"><code>/system2:run &lt;your task&gt;</code></div>
-            <p class="install-note">Have <code>python3</code> available for hooks and overlay commands. <code>/system2:init</code> is retired.</p>
-          </section>
+          <div class="install">
+            <section id="claude-code" aria-labelledby="claude-code-h">
+              <div>
+                <h3 id="claude-code-h">Claude Code</h3>
+                <p>Run these inside Claude Code, then restart it.</p>
+                <a class="arrow-link" href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/claude-code.md">Full guide<span class="vh"> for Claude Code</span> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cmd">
+                <div class="cmd__head"><p>Marketplace and plugin</p><button type="button" class="copy-btn js-only" data-copy="install-claude"><span>Copy</span><b class="vh"> Claude Code install command</b></button></div>
+                <pre id="install-claude"><code><span class="ln">/plugin marketplace add DeliberateCode/System2</span>
+<span class="ln">/plugin install system2@system2-marketplace</span></code></pre>
+              </div>
+              <div>
+                <p>Open a project and start System2:</p>
+                <pre class="code"><code>/system2:run &lt;your task&gt;</code></pre>
+                <p>Have <code>python3</code> available for hooks and overlay commands. <code>/system2:init</code> is retired.</p>
+              </div>
+            </section>
+            <section id="codex" aria-labelledby="codex-h">
+              <div>
+                <h3 id="codex-h">Codex</h3>
+                <p>Run these in your terminal, then restart Codex.</p>
+                <a class="arrow-link" href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/codex.md">Full guide<span class="vh"> for Codex</span> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cmd">
+                <div class="cmd__head"><p>Marketplace and plugin</p><button type="button" class="copy-btn js-only" data-copy="install-codex"><span>Copy</span><b class="vh"> Codex install command</b></button></div>
+                <pre id="install-codex"><code><span class="ln">codex plugin marketplace add DeliberateCode/System2</span>
+<span class="ln">codex plugin add system2@system2-marketplace</span></code></pre>
+              </div>
+              <div>
+                <p>Open a project and invoke the skill:</p>
+                <pre class="code"><code>$system2:system2 &lt;your task&gt;</code></pre>
+                <p>Native subagents must be enabled, as they are by default in current Codex releases. Overlay commands require Python 3.11+.</p>
+              </div>
+            </section>
+            <section id="pi" aria-labelledby="pi-h">
+              <div>
+                <h3 id="pi-h">Pi</h3>
+                <p>Use Pi 1.6.0 or newer. Run this in your terminal.</p>
+                <a class="arrow-link" href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/pi.md">Full guide<span class="vh"> for Pi</span> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cmd">
+                <div class="cmd__head"><p>Package</p><button type="button" class="copy-btn js-only" data-copy="install-pi"><span>Copy</span><b class="vh"> Pi install command</b></button></div>
+                <pre id="install-pi"><code><span class="ln">pi install git:github.com/<wbr />DeliberateCode/<wbr />System2</span></code></pre>
+              </div>
+              <div>
+                <p>Restart Pi or run <code>/reload</code>, then start:</p>
+                <pre class="code"><code>/system2 &lt;your task&gt;</code></pre>
+                <p>Pi sets up its specialist automatically. Use <code>/system2-setup</code> only to check or retry that setup. Overlay commands require Python 3.11+.</p>
+              </div>
+            </section>
+            <section id="antigravity" aria-labelledby="antigravity-h">
+              <div>
+                <h3 id="antigravity-h">Antigravity</h3>
+                <p>Run this in your terminal. The Antigravity App and the <code>agy</code> CLI share the installed plugin.</p>
+                <a class="arrow-link" href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/antigravity.md">Full guide<span class="vh"> for Antigravity</span> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="cmd">
+                <div class="cmd__head"><p>CLI install</p><button type="button" class="copy-btn js-only" data-copy="install-antigravity"><span>Copy</span><b class="vh"> Antigravity install command</b></button></div>
+                <pre id="install-antigravity"><code><span class="ln">agy plugin install https://github.com/<wbr />DeliberateCode/<wbr />System2/<wbr />tree/<wbr />main/<wbr />distributions/<wbr />antigravity</span></code></pre>
+              </div>
+              <div>
+                <p>Open a project and start System2:</p>
+                <pre class="code"><code>/system2 &lt;your task&gt;</code></pre>
+                <p>See the full guide for manual installation without the CLI. Overlay commands require Python 3.11+.</p>
+              </div>
+            </section>
+          </div>
 
-          <section class="install-channel install-channel--card" id="codex">
-            <div class="install-channel__heading">
-              <div><span class="project-card__type">Codex</span><h3>Install the plugin</h3></div>
-              <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/codex.md">Full guide</a>
-            </div>
-            <p>Run these in your terminal, then restart Codex.</p>
-            <div class="install-step install-step--standalone">
-              <header><h4>Marketplace and plugin</h4><button type="button" class="copy-btn" data-copy="install-codex">Copy</button></header>
-              <pre id="install-codex"><code>codex plugin marketplace add DeliberateCode/System2
-codex plugin add system2@system2-marketplace</code></pre>
-            </div>
-            <p>Open a project and invoke the skill:</p>
-            <div class="command-line"><code>$system2:system2 &lt;your task&gt;</code></div>
-            <p class="install-note">Current Codex releases need native subagents enabled. Overlay commands require Python 3.11+.</p>
-          </section>
-
-          <section class="install-channel install-channel--card" id="pi">
-            <div class="install-channel__heading">
-              <div><span class="project-card__type">Pi</span><h3>Install the package</h3></div>
-              <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/pi.md">Full guide</a>
-            </div>
-            <p>Use Pi 1.6.0 or newer. Run this in your terminal.</p>
-            <div class="install-step install-step--standalone">
-              <header><h4>Package</h4><button type="button" class="copy-btn" data-copy="install-pi">Copy</button></header>
-              <pre id="install-pi"><code>pi install git:github.com/DeliberateCode/System2</code></pre>
-            </div>
-            <p>Restart Pi or run <code>/reload</code>, then start:</p>
-            <div class="command-line"><code>/system2 &lt;your task&gt;</code></div>
-            <p class="install-note">Pi sets up its specialist automatically. Use <code>/system2-setup</code> only to check or retry that setup.</p>
-          </section>
-
-          <section class="install-channel install-channel--card" id="antigravity">
-            <div class="install-channel__heading">
-              <div><span class="project-card__type">Antigravity</span><h3>Install the plugin</h3></div>
-              <a href="https://github.com/DeliberateCode/System2/blob/main/docs/installation/antigravity.md">Full guide</a>
-            </div>
-            <p>Run this in your terminal (syncs with Antigravity App and <code>agy</code> CLI).</p>
-            <div class="install-step install-step--standalone">
-              <header><h4>CLI install</h4><button type="button" class="copy-btn" data-copy="install-antigravity">Copy</button></header>
-              <pre id="install-antigravity"><code>agy plugin install https://github.com/DeliberateCode/System2/tree/main/distributions/antigravity</code></pre>
-            </div>
-            <p>Open a project and start System2:</p>
-            <div class="command-line"><code>/system2 &lt;your task&gt;</code></div>
-            <p class="install-note">See the full guide for manual installation without the CLI. Overlay commands require Python 3.11+.</p>
-          </section>
-        </div>
-
-        <div class="next-steps">
-          <article><span>1</span><div><h3>Give it one clear task</h3><p>Name the outcome, constraints, and anything it must not change. System2 will ask about missing details that affect the work.</p></div></article>
-          <article><span>2</span><div><h3>Review each planning stage</h3><p>Approve, reject, or revise the context, requirements, design, and task list. Skipping a gate is your choice.</p></div></article>
-          <article><span>3</span><div><h3>Add an overlay only when needed</h3><p>Use a reviewed <a href="/overlays/">overlay</a> for project-specific rules. Base System2 works without one.</p></div></article>
+          <ol class="steps">
+            <li><h3>Give it one clear task</h3><p>Name the outcome, constraints, and anything it must not change. System2 asks about missing details that affect the work.</p></li>
+            <li><h3>Confirm the scope</h3><p>At Gate 0, agree on what done means. Ask for a design, requirements, or a task list if you want to review one first.</p></li>
+            <li><h3>Decide on the result</h3><p>At Gate 5, read the diff, the check states, and the review verdict. Add an <a href="/overlays/">overlay</a> later if your project needs its own rules.</p></li>
+          </ol>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <span class="footer-brand">Deliberate Code</span>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/overlays/">Overlays</a></li>
-          <li><a href="/pi-skills/">Pi Skills</a></li>
-          <li><a href="/philosophy/">Philosophy</a></li>
-          <li><a class="external" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">System2 on GitHub</a></li>
-        </ul>
-        <p class="footer-meta">System2 is open source under the MIT license.</p>
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand" href="/"><img src="../assets/mark.svg" width="32" height="18" alt="" /><span>Deliberate Code</span></a>
+          <p>Open source tools for deliberate software engineering.</p>
+          <p class="dim">MIT License · System2 Core 1.7.0</p>
+        </div>
+        <nav aria-label="Documentation">
+          <h2>Documentation</h2>
+          <ul>
+            <li><a href="/system2/">System2</a></li>
+            <li><a href="/overlays/">Overlays</a></li>
+            <li><a href="/philosophy/">Philosophy</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Source">
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/DeliberateCode" target="_blank" rel="noopener noreferrer">github.com/DeliberateCode ↗</a></li>
+            <li><a href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">System2 ↗</a></li>
+            <li><a href="https://github.com/DeliberateCode/System2-OverlayTemplate" target="_blank" rel="noopener noreferrer">System2-OverlayTemplate ↗</a></li>
+            <li><a href="https://github.com/DeliberateCode/System2-Design-Exploration" target="_blank" rel="noopener noreferrer">System2-Design-Exploration ↗</a></li>
+          </ul>
+        </nav>
       </div>
     </footer>
   </body>

@@ -8,65 +8,78 @@
       name="description"
       content="Why we named it System2: a modern LLM is a magnificent System 1, and you cannot prompt it into being a System 2. You have to build the second system around it."
     />
-    <meta
-      property="og:title"
-      content="Fast Models, Slow Engineering — Deliberate Code"
-    />
+    <meta property="og:title" content="Fast Models, Slow Engineering — Deliberate Code" />
     <meta
       property="og:description"
       content="A modern LLM is a magnificent System 1, and you cannot prompt it into being a System 2. You have to build the second system around it."
     />
     <meta property="og:type" content="article" />
-    <meta
-      property="og:url"
-      content="https://deliberatecode.github.io/philosophy/"
-    />
+    <meta property="og:url" content="https://deliberatecode.github.io/philosophy/" />
     <meta property="og:image" content="https://deliberatecode.github.io/assets/apple-touch-icon.png" />
+    <meta name="theme-color" content="#070d16" />
     <link rel="icon" href="../assets/favicon-96.png" type="image/png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/site.css" />
+    <script>document.documentElement.classList.add("js");</script>
     <script src="../js/site.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/">
-          <img
-            class="brand-mark"
-            src="../assets/favicon-96.png"
-            width="36"
-            height="36"
-            alt=""
-          />
-          <span class="brand-text">Deliberate Code</span>
-        </a>
-        <nav class="site-nav" data-site-nav aria-label="Site"></nav>
+      <div class="wrap header-inner">
+        <a class="brand" href="/"><img src="../assets/mark.svg" width="32" height="18" alt="" /><span>Deliberate Code</span></a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Site">
+          <ul>
+            <li><a href="/system2/">System2</a></li>
+            <li><a href="/overlays/">Overlays</a></li>
+            <li><a href="/philosophy/" aria-current="page">Philosophy</a></li>
+            <li><a href="https://github.com/DeliberateCode" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a class="nav-cta" href="/system2/#start">Get System2</a></li>
+          </ul>
+        </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="page-hero wrap">
-        <p class="hero-eyebrow">Philosophy</p>
-        <h1>Fast models, slow engineering.</h1>
-        <p class="hero-lede">
-          The name “System2” is borrowed from Daniel Kahneman, and most
-          descriptions stop at the borrowing. But the name is not a mood. It is a
-          specific, falsifiable claim about what today’s coding agents are, what
-          they get wrong, and what it takes to fix them.
-        </p>
+      <section class="section hero page-hero essay-hero" aria-labelledby="page-heading">
+        <div class="wrap">
+          <p class="eyebrow">Philosophy</p>
+          <h1 id="page-heading">Fast models, slow engineering.</h1>
+          <p class="lead">
+            The name “System2” is borrowed from Daniel Kahneman, and most
+            descriptions stop at the borrowing. But the name is not a mood. It is a
+            specific, falsifiable claim about what today’s coding agents are, what
+            they get wrong, and what it takes to fix them.
+          </p>
+        </div>
       </section>
 
-      <article class="section wrap">
-        <div class="essay">
-          <h2>Planning is the work of the intellect</h2>
+      <article class="section band-light" aria-labelledby="page-heading">
+        <div class="wrap essay-grid">
+          <nav class="toc" aria-label="In this essay">
+            <p class="sub-label">In this essay</p>
+            <ol>
+                <li><a href="#planning">Planning is the work of the intellect</a></li>
+                <li><a href="#system-1">What System 1 actually is</a></li>
+                <li><a href="#llm-system-1">A modern LLM is a magnificent System 1</a></li>
+                <li><a href="#economics">The economics of immediate gratification</a></li>
+                <li><a href="#cannot-prompt">You cannot prompt a System 1 into being a System 2</a></li>
+                <li><a href="#externalise">How System2 externalises the second system</a></li>
+                <li><a href="#tension">The honest tension</a></li>
+                <li><a href="#payoff">The payoff</a></li>
+                <li><a href="#notes">Notes &amp; references</a></li>
+            </ol>
+          </nav>
+          <div class="essay">
+          <h2 id="planning">Planning is the work of the intellect</h2>
           <p>
             Reason at its most ambitious is patient. The pursuits we most
             admire—mathematics and medicine, architecture and law, the long
@@ -91,7 +104,7 @@
             the long view it does its best work inside.
           </p>
 
-          <h2>What System 1 actually is</h2>
+          <h2 id="system-1">What System&nbsp;1 actually is</h2>
           <p>
             System&nbsp;1 is not stupid. It is <em>usually right</em>, which is
             precisely what makes it dangerous. Its errors are not random noise;
@@ -122,7 +135,7 @@
             </li>
           </ul>
 
-          <h2>A modern LLM is a magnificent System 1</h2>
+          <h2 id="llm-system-1">A modern LLM is a magnificent System&nbsp;1</h2>
           <p>
             A language model is, in architecture, a fast associative
             pattern-matcher trained to produce the most plausible continuation of
@@ -165,7 +178,7 @@
             and skip the doubt.
           </p>
 
-          <h2>The economics of immediate gratification</h2>
+          <h2 id="economics">The economics of immediate gratification</h2>
           <p>
             Why do harnesses skip the doubt? Because every incentive points at the
             present moment. A fast answer gratifies <em>now</em>: the demo runs,
@@ -187,7 +200,7 @@
             would otherwise pay for downstream at a worse exchange rate.
           </p>
 
-          <h2>You cannot prompt a System 1 into being a System 2</h2>
+          <h2 id="cannot-prompt">You cannot prompt a System&nbsp;1 into being a System&nbsp;2</h2>
           <p>
             Here is the move that separates System2 from “just ask the model to
             think step by step.”
@@ -220,16 +233,18 @@
             be built <em>around</em> it, in specs, gates, and review. Not asked for.
           </blockquote>
 
-          <h2>How System2 externalises the second system</h2>
+          <h2 id="externalise">How System2 externalises the second system</h2>
           <p>
             Each mechanism in the pipeline maps to a specific antidote for a
             specific System&nbsp;1 failure.
           </p>
-          <h3>Specs before code</h3>
+          <h3>Written intent before code</h3>
           <p>
-            Scope → Context → Requirements → Design → Tasks. Forcing articulation
-            <em>before</em> generation is a debiasing technique. A written,
-            versioned specification is the cure for WYSIATI and substitution: the
+            Every run begins by settling the scope: the outcome, the constraints, and
+            what done means. Where the stakes call for more, Context, Requirements,
+            Design, and Tasks can each be written down too. Forcing articulation
+            <em>before</em> generation is a debiasing technique. Written, versioned
+            intent is the cure for WYSIATI and substitution: the
             implicit requirement must be made explicit before there is any fluent
             diff to be seduced by. Requirements stated as testable contracts are a
             near-literal pre-mortem—naming what the work must satisfy before the
@@ -240,7 +255,9 @@
             Gates are deliberately introduced friction. System&nbsp;1 wants to flow
             from idea to “done”; a gate interrupts the flow and forces a slow check
             at the point where a fast mistake is cheapest to catch. This is
-            decision hygiene: a stop, on purpose, before an irreversible step.
+            decision hygiene: a stop, on purpose, before an irreversible step. By
+            default there are two, at scope and at ship. The planning gates between
+            them apply only when you or a binding obligation requires them.
           </p>
           <h3>Generation separated from verification</h3>
           <p>
@@ -263,7 +280,7 @@
             than a suggestion.
           </p>
 
-          <h2>The honest tension</h2>
+          <h2 id="tension">The honest tension</h2>
           <p>
             A narrative that only praised slow thinking would be committing
             System&nbsp;1’s mistake in the other direction. Kahneman is emphatic
@@ -288,7 +305,7 @@
             everywhere.
           </p>
 
-          <h2>The payoff</h2>
+          <h2 id="payoff">The payoff</h2>
           <p>
             “Slow thinking, shipped software” is not a taste for slowness. It is a
             claim: that the fast, fluent, immediately gratifying output of a
@@ -302,21 +319,25 @@
             That is what System2 is. Not a slower way to code. A deliberate one.
           </p>
 
-          <p class="essay-lede" style="margin-top: 2.5rem; margin-bottom: 0">
+          <p class="essay__thesis">
             The thesis, in one line: a modern large language model is a
             magnificent <strong>System&nbsp;1</strong>—and no amount of prompting
             turns a System&nbsp;1 into a <strong>System&nbsp;2</strong>. You have
             to build the second system around it.
           </p>
 
-          <div class="hero-actions" style="margin-top: 2.5rem">
-            <a class="btn btn-primary" href="/system2/">Explore System2</a>
-            <a class="btn btn-secondary" href="/overlays/">See the overlays</a>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/system2/">Explore System2</a>
+            <a class="btn" href="/overlays/">See the overlays</a>
+          </div>
           </div>
         </div>
+      </article>
 
-        <section class="footnotes" aria-label="References and notes">
-          <h2>Notes &amp; references</h2>
+      <section class="section" aria-labelledby="notes">
+        <div class="wrap essay-grid">
+          <div class="footnotes">
+          <h2 id="notes">Notes &amp; references</h2>
           <ol>
             <li id="fn-1">
               Daniel Kahneman,
@@ -398,32 +419,35 @@
               <a href="#fnref-9" aria-label="Back to text">↩</a>
             </li>
           </ol>
-        </section>
-      </article>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <span class="footer-brand">Deliberate Code</span>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/system2/">System2</a></li>
-          <li><a href="/overlays/">Overlays</a></li>
-          <li><a href="/pi-skills/">Pi Skills</a></li>
-          <li><a href="/philosophy/">Philosophy</a></li>
-          <li>
-            <a
-              class="external"
-              href="https://github.com/DeliberateCode"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub</a
-            >
-          </li>
-        </ul>
-        <p class="footer-meta">
-          Open source tools for deliberate software engineering.
-        </p>
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand" href="/"><img src="../assets/mark.svg" width="32" height="18" alt="" /><span>Deliberate Code</span></a>
+          <p>Open source tools for deliberate software engineering.</p>
+          <p class="dim">MIT License · System2 Core 1.7.0</p>
+        </div>
+        <nav aria-label="Documentation">
+          <h2>Documentation</h2>
+          <ul>
+            <li><a href="/system2/">System2</a></li>
+            <li><a href="/overlays/">Overlays</a></li>
+            <li><a href="/philosophy/">Philosophy</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Source">
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/DeliberateCode" target="_blank" rel="noopener noreferrer">github.com/DeliberateCode ↗</a></li>
+            <li><a href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">System2 ↗</a></li>
+            <li><a href="https://github.com/DeliberateCode/System2-OverlayTemplate" target="_blank" rel="noopener noreferrer">System2-OverlayTemplate ↗</a></li>
+            <li><a href="https://github.com/DeliberateCode/System2-Design-Exploration" target="_blank" rel="noopener noreferrer">System2-Design-Exploration ↗</a></li>
+          </ul>
+        </nav>
       </div>
     </footer>
   </body>
