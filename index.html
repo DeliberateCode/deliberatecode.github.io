@@ -3,247 +3,500 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Deliberate Code — Plan and verify software changes with System2</title>
+    <title>Deliberate Code — Engineering judgment for AI-assisted software development</title>
     <meta
       name="description"
-      content="Give System2 a software task, review the plan, let specialist agents implement and check it, then inspect the diff and decide whether it is ready."
+      content="System2 is an opt-in multi-agent workflow for Claude Code, Codex, Pi, and Antigravity: anchored to the outcome you asked for, with rigor matched to risk and independent verification before you ship."
     />
     <meta property="og:title" content="Deliberate Code" />
     <meta
       property="og:description"
-      content="Use System2 to turn a software task into a plan you can review, an implemented change, and a clear record of the checks that ran."
+      content="An opt-in multi-agent workflow that anchors work to the requested outcome, matches deliberation to risk, and requires independent verification before you ship."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://deliberatecode.github.io/" />
-    <meta property="og:image" content="https://deliberatecode.github.io/assets/apple-touch-icon.png" />
+    <meta property="og:url" content="https://deliberatecode.ai/" />
+    <meta property="og:image" content="https://deliberatecode.ai/assets/apple-touch-icon.png" />
+    <meta name="theme-color" content="#070d16" />
     <link rel="icon" href="assets/favicon-96.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/site.css" />
+    <script>document.documentElement.classList.add("js");</script>
     <script src="js/site.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/">
-          <img class="brand-mark" src="assets/favicon-96.png" width="36" height="36" alt="" />
-          <span class="brand-text">Deliberate Code</span>
-        </a>
-        <nav class="site-nav" data-site-nav aria-label="Site"></nav>
+      <div class="wrap header-inner">
+        <a class="brand" href="/"><img src="assets/mark.svg" width="32" height="18" alt="" /><span>Deliberate Code</span></a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i>Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Site">
+          <ul>
+            <li><a href="/system2/">System2</a></li>
+            <li><a href="/overlays/">Overlays</a></li>
+            <li><a href="/philosophy/">Philosophy</a></li>
+            <li><a href="https://github.com/DeliberateCode" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span></a></li>
+            <li><a class="nav-cta" href="#get-started">Get System2</a></li>
+          </ul>
+        </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero wrap hero--home">
-        <div class="hero-inner">
+      <section class="section hero" aria-labelledby="hero-heading">
+        <div class="wrap split">
           <div>
-            <p class="hero-eyebrow">System2 for Claude Code, Codex, Pi, and Antigravity</p>
-            <h1>Plan, build, and verify a software change with System2.</h1>
-            <p class="hero-lede">
-              You ask your coding agent to let people resume a failed import. What happens
-              to the rows it already saved? With System2, you settle questions like that in
-              the plan, before the agent starts editing code.
+            <p class="eyebrow">Deliberate Code · System2 Core 1.8</p>
+            <h1 id="hero-heading">Engineering judgment for <span class="nowrap">AI-assisted</span> software development.</h1>
+            <p class="lead">
+              System2 is an opt-in multi-agent workflow for Claude Code, Codex, Pi, and Antigravity.
+              It anchors work to the requested outcome, matches deliberation to risk, delegates focused
+              implementation, and requires independent verification before you ship.
             </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="system2/#start">Start with System2</a>
-              <a class="btn btn-secondary" href="system2/">See how it works</a>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#get-started">Get System2</a>
+              <a class="btn" href="/system2/">Read the guide</a>
+              <a class="btn btn--ghost" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">View source ↗</a>
             </div>
+            <dl class="specs" aria-label="System2 Core specifications">
+              <div><dt>Release</dt><dd>Core 1.8.1</dd></div>
+              <div><dt>Harnesses</dt><dd>4 harnesses</dd></div>
+              <div><dt>Specialists</dt><dd>13 roles</dd></div>
+              <div><dt>Quality runner</dt><dd>5 toolchains</dd></div>
+              <div><dt>License</dt><dd>MIT licensed</dd></div>
+              <div><dt>Default gates</dt><dd>Gate 0 &amp; Gate 5</dd></div>
+              <div class="wide"><dt>Repository footprint</dt><dd>Leaves CLAUDE.md and AGENTS.md untouched</dd></div>
+            </dl>
           </div>
-          <aside class="hero-aside hero-aside--workflow" aria-label="System2 workflow summary">
-            <p class="kicker">What you do</p>
-            <ol class="compact-steps">
-              <li><span>01</span><strong>Describe the task and boundaries</strong></li>
-              <li><span>02</span><strong>Review the requirements and design</strong></li>
-              <li><span>03</span><strong>Approve the task list</strong></li>
-              <li><span>04</span><strong>Read the diff and check results</strong></li>
-              <li><span>05</span><strong>Decide whether the change is ready</strong></li>
-            </ol>
-            <div class="aside-meta" aria-label="Supported coding agents">
-              <span>Claude Code</span><span>Codex</span><span>Pi</span><span>Antigravity</span>
+
+          <figure class="plate" aria-labelledby="fig-01">
+            <figcaption class="plate__head">
+              <span id="fig-01">Fig. 01 // System2 Core 1.8 topology</span>
+              <span>Direct path default</span>
+            </figcaption>
+            <div class="flow">
+              <div class="stage">
+                <b>01</b>
+                <div>
+                  <p class="stage__name">Objective</p>
+                  <p>Requested outcome, binding obligations, and constraints.</p>
+                </div>
+              </div>
+              <div class="branch">
+                <p class="branch__label">Optional · Before work starts</p>
+                <p class="branch__title">Deliberate inquiry</p>
+                <p>A separate interviewer tests the premise, assumptions, and alternatives.</p>
+              </div>
+              <div class="stage stage--gate">
+                <b>02</b>
+                <div>
+                  <p class="stage__name">Proportionate judgment <span class="gate-tag">Gate 0</span></p>
+                  <p>Confirm scope, outcome, and acceptance criteria.</p>
+                  <p class="dim">Default: direct implementation. Plan only when warranted.</p>
+                </div>
+              </div>
+              <div class="branch">
+                <p class="branch__label">Optional · Gates 1–4</p>
+                <p class="branch__title">Planning documents</p>
+                <p>Context, requirements, design, or tasks, on request or when risk warrants them. Gates only when you or a binding obligation requires them.</p>
+              </div>
+              <div class="stage">
+                <b>03</b>
+                <div>
+                  <p class="stage__name">Delegated implementation</p>
+                  <p><strong>executor</strong>: discovery, reversible design, minimal diff.</p>
+                  <p class="dim">Red → Green → Refactor → Verify</p>
+                </div>
+              </div>
+              <div class="branch">
+                <p class="branch__label">Optional · <span class="nowrap">--monitor</span></p>
+                <p class="branch__title">Monitoring</p>
+                <p>A second CLI reviews new work and offers advice, not approval.</p>
+              </div>
+              <div class="stage stage--loop">
+                <i class="loop-tip" aria-hidden="true"></i>
+                <b>04</b>
+                <div>
+                  <p class="stage__name">Independent verification</p>
+                  <p>Repository checks across 5 toolchains, then a fresh, read-only <strong>code-reviewer</strong>.</p>
+                  <p class="dim">Other specialists only where the change calls for them.</p>
+                </div>
+              </div>
+              <div class="branch branch--note">
+                <p class="branch__label">Verification invariants</p>
+                <p class="branch__title">Truthful check states</p>
+                <p>A skipped or unavailable check never counts as passed.</p>
+                <p class="branch__title">Cause-based routing</p>
+                <p>Failures go back to their demonstrated cause, for at most 3 cycles.</p>
+              </div>
+              <div class="stage stage--gate">
+                <b>05</b>
+                <div>
+                  <p class="stage__name">Human decision <span class="gate-tag">Gate 5</span></p>
+                  <p>Diff, execution log, check states, and review verdict → ship.</p>
+                </div>
+              </div>
             </div>
-          </aside>
+            <div class="plate__foot">
+              <span class="key">Default path</span>
+              <span class="key key--opt">Optional / feedback</span>
+            </div>
+          </figure>
         </div>
       </section>
 
-      <section class="section wrap section--tight-top" id="system2">
-        <div class="section-heading-grid">
-          <div>
-            <p class="section-label">What stays with the code</p>
-            <h2 class="section-title">The plan, diff, and check results don't disappear with the chat.</h2>
-          </div>
-          <p class="section-intro section-intro--full">
-            Context, requirements, design, tasks, approvals, and the post-execution log stay
-            in the repository. A later session can see what you approved, what changed, and
-            which checks actually ran.
-          </p>
-        </div>
-
-        <article class="product-featured product-featured--expanded">
-          <div>
-            <span class="product-badge">Runs only when you ask</span>
-            <h3>The work stays tied to the plan you approved.</h3>
-            <p>
-              System2 can audit the files under <code>spec/</code> for contradictions, call
-              specialist roles for implementation and review, and record what each check did.
-              Your coding agent still controls tools, permissions, and command execution.
-            </p>
-            <div class="tag-row">
-              <span class="tag">13 specialist roles</span>
-              <span class="tag">6 approval gates</span>
-              <span class="tag">5 language toolchains</span>
-              <span class="tag">MIT licensed</span>
-            </div>
-            <div class="product-actions">
-              <a class="btn btn-primary" href="system2/">Read the System2 guide</a>
-              <a class="btn btn-secondary external" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">View source</a>
-            </div>
-          </div>
-          <div class="artifact-stack" aria-label="Core System2 artifacts">
-            <span><code>context.md</code><small>why and boundaries</small></span>
-            <span><code>requirements.md</code><small>testable behavior</small></span>
-            <span><code>design.md</code><small>architecture and failure modes</small></span>
-            <span><code>tasks.md</code><small>ordered implementation steps</small></span>
-          </div>
-        </article>
-
-        <div class="features-grid features-grid--three">
-          <article class="feature-card">
-            <p class="card-index">01 / Plan</p>
-            <h3>The plan lives in the repository</h3>
-            <p>
-              Context, requirements, design, and tasks stay under <code>spec/</code>, where
-              you can review them now or resume from them in a later session.
-            </p>
-          </article>
-          <article class="feature-card">
-            <p class="card-index">02 / Roles</p>
-            <h3>Each specialist has a named job</h3>
-            <p>
-              One lead coordinates 13 roles for repository context, requirements, design,
-              implementation, tests, security, documentation, and review.
-            </p>
-          </article>
-          <article class="feature-card">
-            <p class="card-index">03 / Verify</p>
-            <h3>A missing check never counts as a pass</h3>
-            <p>
-              Passed, failed, unavailable, skipped, and stale remain different results.
-              The quality runner can discover native tools for Python, TypeScript, Rust, Java, and C++.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section section-band">
+      <section class="section" id="how-it-works" aria-labelledby="workflow-heading">
         <div class="wrap">
-          <div class="section-heading-grid">
-            <div>
-              <p class="section-label">Add project-specific rules</p>
-              <h2 class="section-title">Add the gate questions and role checklists your project needs.</h2>
+          <p class="sec-bar"><span>Sec. 02 // Execution model &amp; verification evidence</span><span>5 stages · Outcome-anchored</span></p>
+          <div class="split split--head">
+            <h2 class="title" id="workflow-heading">Proportionate rigor, verified before ship.</h2>
+            <p class="lead">
+              Straightforward changes move directly from confirmed scope to delegated implementation,
+              independent verification, and human ship review. Planning artifacts are commissioned only
+              when you ask for them or risk justifies them. Two more options,
+              <a href="/system2/#inquiry">inquiry and monitoring</a>, question the premise before
+              work starts and check a long run while it is under way.
+            </p>
+          </div>
+
+          <ol class="ledger">
+            <li>
+              <span class="ledger__num">01 /</span>
+              <h3 class="h3">Objective</h3>
+              <p>Anchor work to the requested outcome and binding obligations. Agent assumptions and environment quirks do not invent product requirements.</p>
+              <div class="ledger__tag"><strong>Authority</strong> Requested outcome &amp; contracts</div>
+            </li>
+            <li>
+              <span class="ledger__num">02 /</span>
+              <h3 class="h3">Proportionate judgment (Gate 0)</h3>
+              <p>Confirm scope, constraints, and definition of done. Straightforward changes go straight to implementation. Planning documents are commissioned when requested or warranted by irreversibility and coordination risk; Gates 1–4 apply only when you or a binding obligation requires them.</p>
+              <div class="ledger__tag"><strong>Default checkpoint</strong> Gate 0 · Scope confirmation</div>
+            </li>
+            <li>
+              <span class="ledger__num">03 /</span>
+              <h3 class="h3">Delegated implementation</h3>
+              <p>A bounded <code>executor</code> handles discovery, ordinary reversible design, and Red → Green → Refactor → Verify changes. Failures route by demonstrated cause rather than automatic spec ceremony.</p>
+              <div class="ledger__tag"><strong>Specialist role</strong> <code>executor</code> · cap 3 cycles</div>
+            </li>
+            <li>
+              <span class="ledger__num">04 /</span>
+              <h3 class="h3">Independent verification</h3>
+              <p><code>system2 quality</code> runs repository checks with explicit states (<code>passed</code>, <code>failed</code>, <code>errored</code>, <code>not_run</code>, <code>unavailable</code>, <code>not_applicable</code>); a skipped check never counts as passed. A fresh, read-only <code>code-reviewer</code> audits against the original outcome and flags unnecessary abstractions or self-generated commitments.</p>
+              <div class="ledger__tag"><strong>Mandatory review</strong> Read-only <code>code-reviewer</code></div>
+            </li>
+            <li>
+              <span class="ledger__num">05 /</span>
+              <h3 class="h3">Human decision (Gate 5)</h3>
+              <p>Review the diff, observed check states, independent review verdict, omissions, and unresolved risks before deciding to ship.</p>
+              <div class="ledger__tag"><strong>Default checkpoint</strong> Gate 5 · Explicit ship decision</div>
+            </li>
+          </ol>
+
+          <figure class="plate" style="margin-top: 56px" aria-labelledby="fig-02">
+            <figcaption class="plate__head">
+              <span id="fig-02">Fig. 02 // Example invocation → outcome → inspectable evidence</span>
+              <span>Illustrative direct-path run</span>
+            </figcaption>
+            <div class="evidence">
+              <div>
+                <p class="invocation">
+                  /system2 Add resumable CSV import recovery without duplicating already-committed rows.
+                  <small>Pi / Antigravity syntax · Use /system2:run in Claude Code or $system2:system2 in Codex</small>
+                </p>
+                <ol class="trace">
+                  <li class="is-gate"><div>
+                    <p class="trace__title">Gate 0 // Scope confirmation <span>direct path</span></p>
+                    <p>Confirms the outcome, the existing schema constraint, and acceptance criteria. No planning documents needed.</p>
+                  </div></li>
+                  <li><div>
+                    <p class="trace__title">executor // Delegated implementation <span>bounded diff</span></p>
+                    <p>Implements an idempotent checkpoint ledger with targeted resume and duplication tests (Red → Green → Refactor).</p>
+                  </div></li>
+                  <li><div>
+                    <p class="trace__title">system2 quality // check --tier task <span>truthful states</span></p>
+                    <p><code>tests: passed</code> · <code>lint: passed</code> · <code>typecheck: passed</code> · <code>security-scan: not_run</code></p>
+                  </div></li>
+                  <li><div>
+                    <p class="trace__title">code-reviewer // Fresh read-only audit <span>separate context</span></p>
+                    <p>Compares the result with the original request and flags unnecessary abstractions or scope creep.</p>
+                  </div></li>
+                  <li class="is-gate"><div>
+                    <p class="trace__title">Gate 5 // Human ship decision <span>explicit approval</span></p>
+                    <p>You inspect the diff, observed check states, review verdict, and residual risks before shipping.</p>
+                  </div></li>
+                </ol>
+              </div>
+              <div class="evidence__out">
+                <p class="sub-label">Inspectable repository outputs</p>
+                <ul class="artifacts">
+                  <li>
+                    <p class="artifacts__title">git diff <span>The change</span></p>
+                    <p>Focused implementation of the checkpoint ledger plus targeted tests covering interrupted and resumed imports.</p>
+                  </li>
+                  <li>
+                    <p class="artifacts__title">spec/post-execution-log.md <span>Audit record</span></p>
+                    <p>Verification plan, executed commands, truthful check states, triggered or skipped specialists, and the independent <code>code-reviewer</code> verdict.</p>
+                  </li>
+                  <li>
+                    <p class="artifacts__title">.system2/reports/task.json <span>Optional · --report-out</span></p>
+                    <p>Machine-readable quality output. <code>system2 quality verify-freshness</code> checks it against the current workspace.</p>
+                  </li>
+                </ul>
+                <p class="aside-note">
+                  <strong>Conditional planning only:</strong> <code>spec/context.md</code>,
+                  <code>spec/requirements.md</code>, <code>spec/design.md</code>,
+                  <code>spec/tasks.md</code>, or <code>spec/security.md</code> appear only when
+                  explicitly commissioned or warranted by risk and contracts.
+                </p>
+              </div>
             </div>
-            <p class="section-intro section-intro--full">
-              An overlay can ask an extra question at a gate, add a role checklist,
-              require a spec section, or offer an adviser. You preview the exact changes
-              before applying them. Your coding agent still controls tools and permissions.
+          </figure>
+        </div>
+      </section>
+
+      <section class="section band-light" id="get-started" aria-labelledby="start-heading">
+        <div class="wrap">
+          <p class="sec-bar"><span>Sec. 03 // Installation &amp; harness matrix</span><span>Opt-in only</span></p>
+          <div class="split split--head">
+            <h2 class="title" id="start-heading">Opt-in on four harnesses.</h2>
+            <p class="lead">
+              Install System2 as a native plugin or package. It runs only when invoked and never
+              creates or modifies <code>CLAUDE.md</code> or <code>AGENTS.md</code>. Harnesses that use the
+              same home directory share <code>~/.system2/profiles.json</code>.
             </p>
           </div>
 
-          <div class="project-grid project-grid--two">
-            <article class="project-card">
-              <span class="project-card__type">For authors</span>
-              <h3>Overlay Template</h3>
-              <p>
-                Start from a small example that asks for real rollback evidence on
-                persisted-data changes. A separate schema reference covers every extension point.
-              </p>
-              <a href="overlays/#template">See how the template works <span aria-hidden="true">→</span></a>
+          <div class="toolbar js-only">
+            <div class="tabs" role="group" aria-label="Filter harness commands">
+              <button type="button" data-harness-filter="all" aria-pressed="true">All 4 harnesses</button>
+              <button type="button" data-harness-filter="claude" aria-pressed="false">Claude Code</button>
+              <button type="button" data-harness-filter="codex" aria-pressed="false">Codex</button>
+              <button type="button" data-harness-filter="pi" aria-pressed="false">Pi (1.6.0+)</button>
+              <button type="button" data-harness-filter="antigravity" aria-pressed="false">Antigravity</button>
+            </div>
+            <p>Commands from the Core 1.8 documentation</p>
+          </div>
+
+          <div class="matrix" id="harness-matrix">
+            <article data-harness="claude">
+              <div class="matrix__top"><h3>Claude Code</h3><span>Native marketplace plugin</span></div>
+              <div class="cmd">
+                <div class="cmd__head"><p>Install (in Claude Code)</p><button type="button" class="copy-btn js-only" data-copy="home-claude"><span>Copy</span><b class="vh"> Claude Code install command</b></button></div>
+                <pre id="home-claude"><code><span class="ln">/plugin marketplace add DeliberateCode/System2</span>
+<span class="ln">/plugin install system2@system2-marketplace</span></code></pre>
+              </div>
+              <dl class="facts">
+                <div><dt>Run</dt><dd>/system2:run &lt;task&gt;</dd></div>
+                <div><dt>Doctor</dt><dd>/system2:doctor</dd></div>
+                <div><dt>Verify</dt><dd>/plugin list</dd></div>
+              </dl>
             </article>
-            <article class="project-card project-card--accent">
-              <span class="project-card__type">Worked example</span>
-              <h3>Design Exploration</h3>
-              <p>
-                For a resumable import with more than one credible design, ask independent
-                explorers to develop alternatives before Gate 3. The design architect still
-                writes the design, and you still approve it.
-              </p>
-              <a href="overlays/#design-exploration">See the worked example <span aria-hidden="true">→</span></a>
+            <article data-harness="codex">
+              <div class="matrix__top"><h3>Codex</h3><span>CLI marketplace plugin</span></div>
+              <div class="cmd">
+                <div class="cmd__head"><p>Install (in terminal)</p><button type="button" class="copy-btn js-only" data-copy="home-codex"><span>Copy</span><b class="vh"> Codex install command</b></button></div>
+                <pre id="home-codex"><code><span class="ln">codex plugin marketplace add DeliberateCode/System2</span>
+<span class="ln">codex plugin add system2@system2-marketplace</span></code></pre>
+              </div>
+              <dl class="facts">
+                <div><dt>Run</dt><dd>$system2:system2 &lt;task&gt;</dd></div>
+                <div><dt>Doctor</dt><dd>$system2:system2-doctor</dd></div>
+                <div><dt>Verify</dt><dd>codex plugin list --json</dd></div>
+              </dl>
+            </article>
+            <article data-harness="pi">
+              <div class="matrix__top"><h3>Pi (1.6.0+)</h3><span>Git package install</span></div>
+              <div class="cmd">
+                <div class="cmd__head"><p>Install (in terminal)</p><button type="button" class="copy-btn js-only" data-copy="home-pi"><span>Copy</span><b class="vh"> Pi install command</b></button></div>
+                <pre id="home-pi"><code><span class="ln">pi install git:github.com/<wbr />DeliberateCode/<wbr />System2</span></code></pre>
+              </div>
+              <dl class="facts">
+                <div><dt>Run</dt><dd>/system2 &lt;task&gt;</dd></div>
+                <div><dt>Doctor</dt><dd>/system2-doctor</dd></div>
+                <div><dt>Verify</dt><dd>pi list</dd></div>
+              </dl>
+            </article>
+            <article data-harness="antigravity">
+              <div class="matrix__top"><h3>Antigravity (agy)</h3><span>CLI and app distribution</span></div>
+              <div class="cmd">
+                <div class="cmd__head"><p>Install (in terminal)</p><button type="button" class="copy-btn js-only" data-copy="home-antigravity"><span>Copy</span><b class="vh"> Antigravity install command</b></button></div>
+                <pre id="home-antigravity"><code><span class="ln">agy plugin install https://github.com/<wbr />DeliberateCode/<wbr />System2/<wbr />tree/<wbr />main/<wbr />distributions/<wbr />antigravity</span></code></pre>
+              </div>
+              <dl class="facts">
+                <div><dt>Run</dt><dd>/system2 &lt;task&gt;</dd></div>
+                <div><dt>Doctor</dt><dd>/system2-doctor</dd></div>
+                <div><dt>Verify</dt><dd>agy plugin list</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="start-foot">
+            <p class="note">
+              <strong>Requirement note:</strong> Overlay and profile commands (such as
+              <code class="nowrap">compose --dry-run</code>) require Python 3.11+ (<code>python3</code>).
+              Pass leading <code class="nowrap">--no-default</code> before a task to bypass default profile inheritance for one run.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="/system2/">Read the System2 guide</a>
+              <a class="btn" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">View source ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ecosystem" aria-labelledby="ecosystem-heading">
+        <div class="wrap">
+          <p class="sec-bar"><span>Sec. 04 // System architecture &amp; ecosystem</span><span>Core · Overlays &amp; Profiles</span></p>
+          <div class="split split--head">
+            <h2 class="title" id="ecosystem-heading">Composable engineering infrastructure.</h2>
+            <p class="lead">
+              Start with System2 Core. Compose domain overlays when a project needs
+              specialized&nbsp;checks.
+            </p>
+          </div>
+
+          <div class="layers">
+            <article class="layer" id="system2">
+              <div>
+                <p class="sub-label">Layer 01 // Core workflow</p>
+                <h3>System2 Core</h3>
+                <span class="layer__version">Version 1.8 · MIT</span>
+              </div>
+              <div class="layer__body">
+                <p>
+                  Outcome-driven multi-agent engineering workflow: 13 specialist roles, default Gate 0
+                  (Scope) and Gate 5 (Ship) checkpoints, conditional planning (Gates 1–4), and the
+                  <code>system2 quality</code> runner across Python, TypeScript, Rust, Java, and C++.
+                </p>
+                <div class="parts">
+                  <div>
+                    <h4>13 specialist roles</h4>
+                    <p><code>executor</code>, <code>code-reviewer</code>, <code>test-engineer</code>, <code>security-sentinel</code>, <code>design-architect</code>, and 8 more on-demand roles.</p>
+                  </div>
+                  <div>
+                    <h4>system2 quality</h4>
+                    <p>Zero-config discovery across 5 language toolchains with <code>fast</code>, <code>task</code>, and <code>deep</code> tiers plus freshness verification.</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <dl class="facts">
+                  <div><dt>Default gates</dt><dd>Gate 0 &amp; Gate 5</dd></div>
+                  <div><dt>Conditional gates</dt><dd>Gates 1–4</dd></div>
+                  <div><dt>Harnesses</dt><dd>Claude · Codex · Pi · agy</dd></div>
+                </dl>
+                <ul class="links">
+                <li><a href="/system2/"><span>System2 guide</span><span aria-hidden="true">→</span></a></li>
+                <li><a href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer"><span>DeliberateCode/System2</span><span aria-hidden="true">↗</span></a></li>
+              </ul>
+              </div>
+            </article>
+
+            <article class="layer" id="overlays">
+              <div>
+                <p class="sub-label">Layer 02 // Project extensions</p>
+                <h3>Overlays &amp; Profiles</h3>
+                <span class="layer__version">22 named anchors · --dry-run</span>
+              </div>
+              <div class="layer__body">
+                <p>
+                  Write one overlay (<code>system2.overlay.json</code> plus Markdown rules or
+                  specialist roles) and compose it across Claude Code, Codex, Pi, and Antigravity via
+                  22 named anchors with <code class="nowrap">--dry-run</code> previews and shared default profiles.
+                </p>
+                <div class="parts">
+                  <div>
+                    <h4>Overlay Template</h4>
+                    <p>Working rollback-evidence starter across all 4 harnesses plus a schema reference covering every contribution type and anchor.</p>
+                  </div>
+                  <div>
+                    <h4>Design Exploration</h4>
+                    <p>Worked example adding 2–3 blind, read-only architecture proposals from distinct hypotheses so <code>design-architect</code> compares tradeoffs before Gate 3.</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <dl class="facts">
+                  <div><dt>Manifest</dt><dd>system2.overlay.json</dd></div>
+                  <div><dt>Shared profiles</dt><dd>~/.system2/profiles.json</dd></div>
+                  <div><dt>CLI runtime</dt><dd>Python 3.11+</dd></div>
+                </dl>
+                <ul class="links">
+                <li><a href="/overlays/"><span>Overlays guide</span><span aria-hidden="true">→</span></a></li>
+                <li><a href="https://github.com/DeliberateCode/System2-OverlayTemplate" target="_blank" rel="noopener noreferrer"><span>System2-OverlayTemplate</span><span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://github.com/DeliberateCode/System2-Design-Exploration" target="_blank" rel="noopener noreferrer"><span>System2-Design-Exploration</span><span aria-hidden="true">↗</span></a></li>
+              </ul>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section wrap" id="pi-skills">
-        <div class="section-heading-grid">
-          <div>
-            <p class="section-label">Three Pi skills</p>
-            <h2 class="section-title">Question the task, get a second opinion, or try another pass.</h2>
-          </div>
-          <p class="section-intro section-intro--full">
-            System2-Pi-Skills is a separate Pi package. Ask whether the existing CSV writer
-            already streams large files, send parser code to a read-only reviewer, or let
-            another worker retry a parser fix and run the same test.
-          </p>
-        </div>
-
-        <div class="utility-grid">
-          <article class="utility-card">
-            <code>/skill:deliberate-inquiry</code>
-            <h3>Check the CSV premise</h3>
-            <p>Before adding an exporter, ask whether the existing writer already streams large files.</p>
-          </article>
-          <article class="utility-card">
-            <code>/skill:consult</code>
-            <h3>Review the parser without edits</h3>
-            <p>Ask a read-only Pi worker with no earlier chat to find off-by-one errors and cite the lines.</p>
-          </article>
-          <article class="utility-card">
-            <code>/skill:stateless-loop</code>
-            <h3>Retry the parser fix</h3>
-            <p>Let one worker at a time update the parser, running the same parser test after each pass.</p>
-          </article>
-        </div>
-        <div class="section-actions">
-          <a class="btn btn-primary" href="pi-skills/">Choose the right Pi skill</a>
-          <a class="btn btn-secondary external" href="https://github.com/DeliberateCode/System2-Pi-Skills" target="_blank" rel="noopener noreferrer">View source</a>
-        </div>
-      </section>
-
-      <section class="section wrap section--philosophy">
-        <div class="philosophy-callout">
-          <div>
-            <p class="section-label">Why this exists</p>
-            <h2>Fast output is not the same as deliberate engineering.</h2>
-          </div>
-          <div>
-            <p>
-              A coding agent can start changing files before anyone has decided what failure
-              means, what must not change, or which check would catch a regression. Deliberate
-              Code puts those decisions in writing and keeps the test and review record next to the diff.
-            </p>
-            <a href="philosophy/">Read “Fast Models, Slow Engineering” <span aria-hidden="true">→</span></a>
+      <section class="section band-light" id="philosophy" aria-labelledby="philosophy-heading">
+        <div class="wrap">
+          <p class="sec-bar"><span>Sec. 05 // Philosophy</span><span>Calibrated to irreversibility</span></p>
+          <div class="split">
+            <div>
+              <h2 class="title" id="philosophy-heading">Fast Models, Slow Engineering</h2>
+              <blockquote class="quote">
+                “You can’t prompt a fast mind into a slow one. The second system has to be built
+                <em>around</em> it, in specs, gates, and review. Not asked for.”
+              </blockquote>
+            </div>
+            <div class="prose">
+              <p>
+                Modern language models are extraordinary System 1 engines—fast, fluent, and
+                associative—which means they inherit System 1’s systematic errors: anchoring to what is
+                immediately visible, substituting easier problems for harder ones, mistaking fluency
+                for correctness, and optimizing for an immediate diff. Prompting a model to “be
+                careful” produces fluent text about deliberation rather than deliberation itself; the
+                second system has to be built outside the model in explicit scope, checkpoints, and
+                independent review.
+              </p>
+              <p>
+                Yet indiscriminate ceremony fails in the opposite direction, turning judgment into
+                theatre that engineers learn to click through. The goal is calibrated deliberation:
+                match rigor to irreversibility, letting fast work move directly where choices are
+                reversible and spending formal planning, independent verification, and human review
+                where mistakes are expensive to undo.
+              </p>
+              <a class="arrow-link" href="/philosophy/">Read “Fast Models, Slow Engineering” <span aria-hidden="true">→</span></a>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <span class="footer-brand">Deliberate Code</span>
-        <ul class="footer-links">
-          <li><a href="/system2/">System2</a></li>
-          <li><a href="/overlays/">Overlays</a></li>
-          <li><a href="/pi-skills/">Pi Skills</a></li>
-          <li><a href="/philosophy/">Philosophy</a></li>
-          <li><a class="external" href="https://github.com/DeliberateCode" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        </ul>
-        <p class="footer-meta">Open source tools for deliberate software engineering.</p>
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand" href="/"><img src="assets/mark.svg" width="32" height="18" alt="" /><span>Deliberate Code</span></a>
+          <p>Open source tools for deliberate software engineering.</p>
+          <p class="dim">MIT License · System2 Core 1.8</p>
+        </div>
+        <nav aria-label="Documentation">
+          <h2>Documentation</h2>
+          <ul>
+            <li><a href="/system2/">System2</a></li>
+            <li><a href="/overlays/">Overlays</a></li>
+            <li><a href="/philosophy/">Philosophy</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Source">
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/DeliberateCode" target="_blank" rel="noopener noreferrer">github.com/DeliberateCode ↗</a></li>
+            <li><a href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">System2 ↗</a></li>
+            <li><a href="https://github.com/DeliberateCode/System2-OverlayTemplate" target="_blank" rel="noopener noreferrer">System2-OverlayTemplate ↗</a></li>
+            <li><a href="https://github.com/DeliberateCode/System2-Design-Exploration" target="_blank" rel="noopener noreferrer">System2-Design-Exploration ↗</a></li>
+          </ul>
+        </nav>
       </div>
     </footer>
   </body>
