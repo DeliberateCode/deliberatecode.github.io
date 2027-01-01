@@ -1,6 +1,6 @@
 # deliberatecode.github.io
 
-Static site for [Deliberate Code](https://deliberatecode.github.io), hosted on GitHub Pages.
+Static site for [Deliberate Code](https://deliberatecode.ai), served by Cloudflare. The `gh-pages` branch only redirects the old GitHub Pages address.
 
 ## Structure
 
@@ -13,9 +13,10 @@ philosophy/index.html  “Fast Models, Slow Engineering” essay
 css/site.css           Shared design tokens, components, and responsive layout
 js/site.js             Mobile menu, harness filter, and copy buttons
 assets/                Wordmark, brand, and icon files
+wrangler.jsonc         Cloudflare static asset configuration
 ```
 
-The site is plain HTML, CSS, and JavaScript with no build step. Keep GitHub Pages compatibility, use directory-based pages (`project/index.html`), and reuse the shared header/footer pattern.
+The site is plain HTML, CSS, and JavaScript with no build step. Use directory-based pages (`project/index.html`), and reuse the shared header/footer pattern.
 
 ## Local preview
 

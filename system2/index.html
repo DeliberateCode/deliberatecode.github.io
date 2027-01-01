@@ -14,8 +14,8 @@
       content="Give System2 a software task, confirm the scope, let specialist agents implement and check it, then inspect the diff and evidence and decide whether it is ready."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://deliberatecode.github.io/system2/" />
-    <meta property="og:image" content="https://deliberatecode.github.io/assets/apple-touch-icon.png" />
+    <meta property="og:url" content="https://deliberatecode.ai/system2/" />
+    <meta property="og:image" content="https://deliberatecode.ai/assets/apple-touch-icon.png" />
     <meta name="theme-color" content="#070d16" />
     <link rel="icon" href="../assets/favicon-96.png" type="image/png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
@@ -65,7 +65,7 @@
               <a class="btn" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">Repository ↗</a>
             </div>
           </div>
-          <dl class="figures" aria-label="System2 Core 1.7.0 at a glance">
+          <dl class="figures" aria-label="System2 Core at a glance">
             <div><dt>approval gates by default<span>Gate 0 confirms scope. Gate 5 approves shipping. Four planning gates sit between them for work that needs them.</span></dt><dd>2</dd></div>
             <div><dt>specialist roles<span>Used when the change calls for them, or called one at a time.</span></dt><dd>13</dd></div>
             <div><dt>language toolchains<span>Python, TypeScript, Rust, Java, and C++.</span></dt><dd>5</dd></div>
@@ -76,7 +76,7 @@
 
       <section class="section" id="workflow" aria-labelledby="workflow-h">
         <div class="wrap">
-          <p class="sec-bar"><span>What happens</span><span>Core 1.7.0 default path</span></p>
+          <p class="sec-bar"><span>What happens</span><span>Core 1.8 default path</span></p>
           <div class="split split--head">
             <h2 class="title" id="workflow-h">Scope first. Plan only as much as the work needs.</h2>
             <p class="lead">
@@ -119,6 +119,80 @@
               work you authorized, run its checks, and fix failures that stay within scope. Anything
               outside that needs a new decision.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--raised" id="inquiry" aria-labelledby="inquiry-h">
+        <div class="wrap">
+          <p class="sec-bar"><span>Optional judgment</span><span>Inquiry · Monitoring</span></p>
+          <div class="split split--head">
+            <h2 class="title" id="inquiry-h">Question the premise. Watch the work.</h2>
+            <p class="lead">
+              Both are optional, and neither approves anything. Inquiry tests the request before work
+              starts. Monitoring checks a long run while it is under way.
+            </p>
+          </div>
+
+          <div class="option">
+            <div class="option__text">
+              <h3>Deliberate inquiry</h3>
+              <p>
+                A separate interviewer questions the premises, assumptions, and alternatives behind an
+                assignment. Your agent finds the evidence and answers. It asks you only for facts it
+                cannot establish or decisions that are yours.
+              </p>
+              <p>
+                Start it yourself, or let the System2 lead use it when a consequential question
+                remains. Ordinary, reversible choices do not need it.
+              </p>
+            </div>
+            <table class="table table--stack" role="table" aria-label="Deliberate inquiry by harness">
+              <thead role="rowgroup">
+                <tr role="row"><th scope="col" role="columnheader">Harness</th><th scope="col" role="columnheader">Command</th><th scope="col" role="columnheader">Interviewer’s tools</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader">Claude Code</th><td role="cell" data-label="Command"><code>/system2:deliberate-inquiry</code></td><td role="cell" data-label="Tools">None, enforced by Claude Code.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Codex</th><td role="cell" data-label="Command"><code>$system2:deliberate-inquiry</code></td><td role="cell" data-label="Tools">Told not to use tools. Codex does not enforce it.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Pi</th><td role="cell" data-label="Command"><code>/skill:deliberate-inquiry</code></td><td role="cell" data-label="Tools">None, called without tools. Needs Pi 1.10.0 or newer.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Antigravity</th><td role="cell" data-label="Command"><code>/deliberate-inquiry</code></td><td role="cell" data-label="Tools">Messaging and task management only, enforced by Antigravity.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="option" id="monitoring">
+            <div class="option__text">
+              <h3>Monitoring</h3>
+              <p>
+                Add <code class="nowrap">--monitor</code> and a second CLI reviews new tool evidence,
+                every 15 minutes by default. It looks for unnecessary work and a drifting approach,
+                then advises the agent doing the work or the lead.
+              </p>
+              <div class="cmd">
+                <div class="cmd__head"><p>Example for Pi and Antigravity</p><button type="button" class="copy-btn js-only" data-copy="monitor-example"><span>Copy</span><b class="vh"> monitoring example</b></button></div>
+                <pre id="monitor-example"><code><span class="ln">/system2 --monitor claude Review the parser</span></code></pre>
+              </div>
+              <p>
+                Use the same option after <code>/system2:run</code> in Claude Code or
+                <code>$system2:system2</code> in Codex. The monitor can be <code>claude</code>,
+                <code>codex</code>, <code>pi</code>, or <code>agy</code>.
+              </p>
+            </div>
+            <div>
+              <div class="notice notice--stack">
+                <strong>Monitoring sends your work to the monitor’s provider.</strong>
+                <p>
+                  That can include the assignment, code, file contents, errors, and any secrets in
+                  them. There is no secret filter. Reviews also use that provider’s quota.
+                </p>
+              </div>
+              <dl class="terms">
+                <div><dt>Needs</dt><dd>Python 3.11+ and a signed-in monitor CLI. Codex also needs you to review and trust the bundled hooks.</dd></div>
+                <div><dt>Timing</dt><dd>Advice waits for the next point where the agent can receive it, so a short task may finish first.</dd></div>
+                <div><dt>Tested</dt><dd>Live runs cover some agent pairings and versions, not all of them.</dd></div>
+              </dl>
+              <a class="arrow-link" href="https://github.com/DeliberateCode/System2/blob/main/docs/monitoring.md">Monitoring setup and limits <span aria-hidden="true">→</span></a>
+            </div>
           </div>
         </div>
       </section>
@@ -344,7 +418,7 @@ spec/
               <div>
                 <p>Open a project and invoke the skill:</p>
                 <pre class="code"><code>$system2:system2 &lt;your task&gt;</code></pre>
-                <p>Native subagents must be enabled, as they are by default in current Codex releases. Overlay commands require Python 3.11+.</p>
+                <p>Native subagents must be enabled, as they are by default in current Codex releases. Before <a href="#monitoring">monitoring</a>, review the bundled hooks in <code>/hooks</code>. Overlay commands require Python 3.11+.</p>
               </div>
             </section>
             <section id="pi" aria-labelledby="pi-h">
@@ -376,7 +450,7 @@ spec/
               <div>
                 <p>Open a project and start System2:</p>
                 <pre class="code"><code>/system2 &lt;your task&gt;</code></pre>
-                <p>See the full guide for manual installation without the CLI. Overlay commands require Python 3.11+.</p>
+                <p>See the full guide for manual installation without the CLI. Before <a href="#monitoring">monitoring</a>, check that <code>system2-monitor</code> is enabled in <code>/hooks</code>. Overlay commands require Python 3.11+.</p>
               </div>
             </section>
           </div>
@@ -395,7 +469,7 @@ spec/
         <div>
           <a class="brand" href="/"><img src="../assets/mark.svg" width="32" height="18" alt="" /><span>Deliberate Code</span></a>
           <p>Open source tools for deliberate software engineering.</p>
-          <p class="dim">MIT License · System2 Core 1.7.0</p>
+          <p class="dim">MIT License · System2 Core 1.8</p>
         </div>
         <nav aria-label="Documentation">
           <h2>Documentation</h2>

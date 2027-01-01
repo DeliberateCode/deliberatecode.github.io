@@ -6,7 +6,7 @@
     <title>Deliberate Code — Engineering judgment for AI-assisted software development</title>
     <meta
       name="description"
-      content="System2 Core 1.7.0 is an opt-in multi-agent workflow for Claude Code, Codex, Pi, and Antigravity: anchored to the outcome you asked for, with rigor matched to risk and independent verification before you ship."
+      content="System2 is an opt-in multi-agent workflow for Claude Code, Codex, Pi, and Antigravity: anchored to the outcome you asked for, with rigor matched to risk and independent verification before you ship."
     />
     <meta property="og:title" content="Deliberate Code" />
     <meta
@@ -14,8 +14,8 @@
       content="An opt-in multi-agent workflow that anchors work to the requested outcome, matches deliberation to risk, and requires independent verification before you ship."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://deliberatecode.github.io/" />
-    <meta property="og:image" content="https://deliberatecode.github.io/assets/apple-touch-icon.png" />
+    <meta property="og:url" content="https://deliberatecode.ai/" />
+    <meta property="og:image" content="https://deliberatecode.ai/assets/apple-touch-icon.png" />
     <meta name="theme-color" content="#070d16" />
     <link rel="icon" href="assets/favicon-96.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -52,7 +52,7 @@
       <section class="section hero" aria-labelledby="hero-heading">
         <div class="wrap split">
           <div>
-            <p class="eyebrow">Deliberate Code · System2 Core 1.7.0</p>
+            <p class="eyebrow">Deliberate Code · System2 Core 1.8</p>
             <h1 id="hero-heading">Engineering judgment for <span class="nowrap">AI-assisted</span> software development.</h1>
             <p class="lead">
               System2 is an opt-in multi-agent workflow for Claude Code, Codex, Pi, and Antigravity.
@@ -64,8 +64,8 @@
               <a class="btn" href="/system2/">Read the guide</a>
               <a class="btn btn--ghost" href="https://github.com/DeliberateCode/System2" target="_blank" rel="noopener noreferrer">View source ↗</a>
             </div>
-            <dl class="specs" aria-label="System2 Core 1.7.0 specifications">
-              <div><dt>Release</dt><dd>Core 1.7.0</dd></div>
+            <dl class="specs" aria-label="System2 Core specifications">
+              <div><dt>Release</dt><dd>Core 1.8.1</dd></div>
               <div><dt>Harnesses</dt><dd>4 harnesses</dd></div>
               <div><dt>Specialists</dt><dd>13 roles</dd></div>
               <div><dt>Quality runner</dt><dd>5 toolchains</dd></div>
@@ -77,16 +77,21 @@
 
           <figure class="plate" aria-labelledby="fig-01">
             <figcaption class="plate__head">
-              <span id="fig-01">Fig. 01 // System2 Core 1.7.0 topology</span>
+              <span id="fig-01">Fig. 01 // System2 Core 1.8 topology</span>
               <span>Direct path default</span>
             </figcaption>
             <div class="flow">
-              <div class="stage stage--wide">
+              <div class="stage">
                 <b>01</b>
                 <div>
                   <p class="stage__name">Objective</p>
                   <p>Requested outcome, binding obligations, and constraints.</p>
                 </div>
+              </div>
+              <div class="branch">
+                <p class="branch__label">Optional · Before work starts</p>
+                <p class="branch__title">Deliberate inquiry</p>
+                <p>A separate interviewer tests the premise, assumptions, and alternatives.</p>
               </div>
               <div class="stage stage--gate">
                 <b>02</b>
@@ -97,13 +102,9 @@
                 </div>
               </div>
               <div class="branch">
-                <p class="branch__label">Conditional · Core 1.7.0</p>
-                <p class="branch__title">Optional planning (Gates 1–4)</p>
-                <p>Documents on request or when risk warrants them. Gates only when you or a binding obligation requires them.</p>
-                <code>spec/context.md</code><br />
-                <code>spec/requirements.md</code><br />
-                <code>spec/design.md</code><br />
-                <code>spec/tasks.md</code>
+                <p class="branch__label">Optional · Gates 1–4</p>
+                <p class="branch__title">Planning documents</p>
+                <p>Context, requirements, design, or tasks, on request or when risk warrants them. Gates only when you or a binding obligation requires them.</p>
               </div>
               <div class="stage">
                 <b>03</b>
@@ -112,6 +113,11 @@
                   <p><strong>executor</strong>: discovery, reversible design, minimal diff.</p>
                   <p class="dim">Red → Green → Refactor → Verify</p>
                 </div>
+              </div>
+              <div class="branch">
+                <p class="branch__label">Optional · <span class="nowrap">--monitor</span></p>
+                <p class="branch__title">Monitoring</p>
+                <p>A second CLI reviews new work and offers advice, not approval.</p>
               </div>
               <div class="stage stage--loop">
                 <i class="loop-tip" aria-hidden="true"></i>
@@ -139,8 +145,7 @@
             </div>
             <div class="plate__foot">
               <span class="key">Default path</span>
-              <span class="key key--opt">Conditional / feedback</span>
-              <span>Rev eb509678</span>
+              <span class="key key--opt">Optional / feedback</span>
             </div>
           </figure>
         </div>
@@ -154,7 +159,9 @@
             <p class="lead">
               Straightforward changes move directly from confirmed scope to delegated implementation,
               independent verification, and human ship review. Planning artifacts are commissioned only
-              when you ask for them or risk justifies them.
+              when you ask for them or risk justifies them. Two more options,
+              <a href="/system2/#inquiry">inquiry and monitoring</a>, question the premise before
+              work starts and check a long run while it is under way.
             </p>
           </div>
 
@@ -273,7 +280,7 @@
               <button type="button" data-harness-filter="pi" aria-pressed="false">Pi (1.6.0+)</button>
               <button type="button" data-harness-filter="antigravity" aria-pressed="false">Antigravity</button>
             </div>
-            <p>Commands from the Core 1.7.0 documentation</p>
+            <p>Commands from the Core 1.8 documentation</p>
           </div>
 
           <div class="matrix" id="harness-matrix">
@@ -359,7 +366,7 @@
               <div>
                 <p class="sub-label">Layer 01 // Core workflow</p>
                 <h3>System2 Core</h3>
-                <span class="layer__version">Version 1.7.0 · MIT</span>
+                <span class="layer__version">Version 1.8 · MIT</span>
               </div>
               <div class="layer__body">
                 <p>
@@ -471,7 +478,7 @@
         <div>
           <a class="brand" href="/"><img src="assets/mark.svg" width="32" height="18" alt="" /><span>Deliberate Code</span></a>
           <p>Open source tools for deliberate software engineering.</p>
-          <p class="dim">MIT License · System2 Core 1.7.0</p>
+          <p class="dim">MIT License · System2 Core 1.8</p>
         </div>
         <nav aria-label="Documentation">
           <h2>Documentation</h2>

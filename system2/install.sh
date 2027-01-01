@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # System2 installer for Claude Code
-# Usage: curl -fsSL https://deliberatecode.github.io/system2/install.sh | bash
+# Usage: curl -fsSL https://deliberatecode.ai/system2/install.sh | bash
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
